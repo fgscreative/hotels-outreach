@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firn · Alpine Spa &amp; Recovery</title>
 <meta name="claude:search" content="Website of Firn, an adults-only alpine spa and recovery hotel at 1,780 m. Scrolling plays a film from the snowy arrival to the suite, the sky pool and the sauna garden, framed in liquid glass panels with large type and fine grid lines. Sections below show the valley, a recovery ritual slider, the suite with a floor plan, dinner and a booking form. A luxury hotel landing page.">
+<meta name="description" content="Snow outside. Fire inside. Firn is an adults-only alpine spa hotel at 1,780 m in the Eastern Alps, with 28 rooms, a sky pool and a recovery garden of sauna huts.">
+<meta name="theme-color" content="#17232A">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="icons/site.webmanifest">
+<link rel="canonical" href="https://concepts.felipesayao.studio/firn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firn">
+<meta property="og:title" content="Firn · Alpine Spa &amp; Recovery">
+<meta property="og:description" content="Snow outside. Fire inside. Firn is an adults-only alpine spa hotel at 1,780 m in the Eastern Alps, with 28 rooms, a sky pool and a recovery garden of sauna huts.">
+<meta property="og:url" content="https://concepts.felipesayao.studio/firn/">
+<meta property="og:image" content="https://concepts.felipesayao.studio/firn/icons/og-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snow-covered twin summits above a forest at blue hour, with the Firn logo and the line Snow outside. Fire inside.">
+<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firn · Alpine Spa &amp; Recovery">
+<meta name="twitter:description" content="Snow outside. Fire inside. Firn is an adults-only alpine spa hotel at 1,780 m in the Eastern Alps, with 28 rooms, a sky pool and a recovery garden of sauna huts.">
+<meta name="twitter:image" content="https://concepts.felipesayao.studio/firn/icons/og-en.jpg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +143,8 @@ img{display:block;max-width:100%}
 .vin{position:relative;z-index:2;min-height:112vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:110px clamp(18px,3.4vw,52px) 34px;gap:0 24px}
 .vtop{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line2);padding-top:14px}
 .vbig{position:absolute;left:0;right:0;top:16vh;text-align:center;font-weight:200;font-size:min(36vw,72vh);line-height:.8;letter-spacing:.02em;color:rgba(233,237,240,.5);mix-blend-mode:overlay;pointer-events:none;z-index:1}
+.gfx-on .word .wi,.gfx-on .sword .wi{color:transparent;text-shadow:none}
+.gfx-on .vbig{color:transparent}
 .vbig2{color:rgba(233,237,240,.14);mix-blend-mode:normal}
 .vl{grid-column:1;align-self:center;display:grid;gap:22px}
 .vl p{margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2}
@@ -716,7 +738,7 @@ function drawFilm(i0,f,p){const a=nearest(i0);if(a<0)return false;const A=bmp.ge
  ctx.fillStyle='#0f181d';ctx.fillRect(0,0,cv.width,cv.height);
  blurBg(ctx,cv.width,cv.height,imgs,small,sctx);
  framed(ctx,D,F,imgs,26);grid(ctx,D,cv.width,cv.height,F,p);
- if(LG0)LG0.markChanged(cv);return true}
+ window.__ft=(window.__ft||0)+1;if(LG0)LG0.markChanged(cv);return true}
 
 /* ---------- chapter UI ---------- */
 const card=document.getElementById('gCard'),ci=document.getElementById('ci'),facts=document.getElementById('facts'),wsub=document.getElementById('wsub').querySelector('span');
@@ -813,7 +835,7 @@ function clipSuite(){const r=sword.getBoundingClientRect(),f=sfig.getBoundingCli
  sword.style.setProperty('--clip',`inset(${f.top-r.top}px ${r.right-f.right}px ${r.bottom-f.bottom}px ${f.left-r.left}px round 26px)`)}
 
 /* ---------- language ---------- */
-function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='de'?T.de:EN;headSplits.forEach(x=>x.revert());headSplits=[];
+function setLang(l){lang=l;document.documentElement.lang=l;document.title=l==='de'?'Firn · Alpines Spa & Erholung':'Firn · Alpine Spa & Recovery';{const m=document.querySelector('meta[name=description]');if(m){m.dataset.en=m.dataset.en||m.content;m.content=l==='de'?'Draußen Schnee. Drinnen Feuer. Firn ist ein Spa-Hotel ab 16 auf 1.780 m in den Ostalpen, mit 28 Zimmern, Sky Pool und einem Erholungsgarten mit Saunahütten.':m.dataset.en}}const d=l==='de'?T.de:EN;headSplits.forEach(x=>x.revert());headSplits=[];
  document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});
  document.querySelectorAll('[data-ta]').forEach(e=>{const v=d[e.dataset.ta];if(v==null)return;e.hasAttribute('alt')?e.setAttribute('alt',v):e.setAttribute('aria-label',v)});
  document.querySelectorAll('[data-n=alt]').forEach(e=>e.textContent=l==='de'?'1.780 m':'1,780 m');
@@ -885,6 +907,49 @@ setupScroll();clipSuite();
 requestAnimationFrame(frame);requestAnimationFrame(rLoop);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{clipWord();clipSuite();initGlass()});
 }
+</script>
+<script type="module">
+// Liquid glass type + droplet (js/glassfx.js): the big words refract the picture beneath them.
+import {glass,textMask,textSig} from './js/glassfx.js';
+const G=[],ms={x:-1,y:-1,t:0};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ms.x=e.clientX;ms.y=e.clientY;ms.t=performance.now()}},{passive:true});
+try{
+ const stage=document.getElementById('stage'),cv=document.getElementById('cv'),wi=document.querySelector('#word .wi');
+ const sv=k=>parseFloat(stage.style.getPropertyValue(k))||0;
+ const fr=()=>{const r=stage.getBoundingClientRect();return {left:r.left+sv('--fx'),top:r.top+sv('--fy'),width:sv('--fw'),height:sv('--fh'),r:26}};
+ G.push(glass({parent:document.getElementById('o0'),before:document.getElementById('wsub'),z:0,
+  source:()=>({el:cv,rect:cv.getBoundingClientRect(),fit:'fill',key:window.__ft}),
+  sig:()=>textSig(wi)+sv('--fx')+sv('--fw'),mask:(c,s,h)=>textMask(wi,c,s,h,fr()),look:{refr:30,bump:10,tint:.08}}));
+ const vbig=document.getElementById('vbig'),vbg=document.getElementById('vbg');
+ G.push(glass({parent:document.getElementById('valley'),before:vbig.nextSibling,z:1,
+  source:()=>({el:vbg,rect:vbg.getBoundingClientRect(),fit:'cover',key:vbg.currentSrc}),
+  sig:()=>textSig(vbig),mask:(c,s,h)=>textMask(vbig,c,s,h),look:{refr:34,bump:12,tint:.06,blur:6}}));
+ const swi=document.querySelector('#sword .wi'),simg=document.getElementById('simg'),sfig=document.getElementById('sfig');
+ G.push(glass({parent:document.getElementById('rooms'),before:document.getElementById('sword').nextSibling,z:2,
+  area:()=>sfig.getBoundingClientRect(),
+  source:()=>({el:simg,rect:simg.getBoundingClientRect(),fit:'cover',key:simg.currentSrc}),
+  sig:()=>textSig(swi),mask:(c,s,h)=>{const r=sfig.getBoundingClientRect();return textMask(swi,c,s,h,{left:r.left,top:r.top,width:r.width,height:r.height,r:26})},look:{refr:30,bump:10,tint:.08}}));
+ // droplet: follows the mouse over the picture, drifts slowly on touch screens
+ function drop(sec,el,fit,keyf){const d={x:0,y:0,v:0,on:false};
+  return glass({parent:sec,before:el.nextSibling,z:0,
+   source:()=>({el,rect:el.getBoundingClientRect(),fit,key:keyf()}),
+   mask:(c,s,h,now)=>{const t=now/1000,R=Math.min(h.width,h.height)*.13;
+    const inside=ms.x>=h.left&&ms.x<=h.right&&ms.y>=h.top&&ms.y<=h.bottom&&now-ms.t<4000;
+    const tx=inside?ms.x-h.left:h.width*(.62+.16*Math.sin(t*.23)),ty=inside?ms.y-h.top:h.height*(.42+.12*Math.sin(t*.31+1));
+    if(!d.on){d.x=tx;d.y=ty;d.on=true}const vx=(tx-d.x)*.08,vy=(ty-d.y)*.08;d.x+=vx;d.y+=vy;
+    const sp=Math.min(1,Math.hypot(vx,vy)/30),ang=Math.atan2(vy,vx);
+    c.save();c.translate(d.x*s,d.y*s);c.rotate(ang);c.beginPath();
+    for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,w=1+.05*Math.sin(a*3+t*1.7)+.035*Math.sin(a*5-t*1.3);c.lineTo(Math.cos(a)*R*s*w*(1+sp*.35),Math.sin(a)*R*s*w*(1-sp*.18))}
+    c.fill();c.restore();
+    const r2=R*.28;c.beginPath();c.arc((d.x-vx*5+R*1.15)*s,(d.y-vy*5+R*.9)*s,r2*s,0,7);c.fill();return true},
+   look:{refr:42,bump:7,tint:.05,blur:16}})}
+ const dsec=document.getElementById('stories'),dbg=document.getElementById('dbg');
+ G.push(drop(dsec,dbg,'cover',()=>dbg.currentSrc));
+ const cv3=document.getElementById('cv3');let bk=0;new ResizeObserver(()=>bk++).observe(cv3);
+ G.push(drop(document.getElementById('g2'),cv3,'fill',()=>bk+':'+cv3.width));
+ if(G.filter(Boolean).length){document.documentElement.classList.add('gfx-on');window.__gfx=G.filter(Boolean).length}
+}catch(e){console.warn('glass off',e);G.forEach(g=>g&&g.kill());document.documentElement.classList.remove('gfx-on')}
+(function loop(now){requestAnimationFrame(loop);for(const g of G)g&&g.render(now)})(performance.now());
 </script>
 </body>
 </html>
