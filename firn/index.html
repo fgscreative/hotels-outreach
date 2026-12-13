@@ -802,7 +802,7 @@ function rDraw(){const A=rIm[rAct],P=rIm[rFrom];const imgs=[[P.complete&&P.natur
  c2.fillStyle='#0f181d';c2.fillRect(0,0,cv2.width,cv2.height);blurBg(c2,cv2.width,cv2.height,imgs,sm2,s2);framed(c2,D,RF,imgs,26);
  c2.strokeStyle='rgba(233,237,240,.13)';c2.lineWidth=1;c2.beginPath();const y=Math.round((RF.y+RF.h*.5)*D)+.5;c2.moveTo(0,y);c2.lineTo(cv2.width,y);const x=Math.round((RF.x+RF.w)*D)+.5;c2.moveTo(x,0);c2.lineTo(x,cv2.height);c2.stroke();
  if(W2>900){c2.strokeStyle='rgba(159,201,209,.3)';c2.lineWidth=D;const cx=(RF.x+RF.w)*D,cy=(RF.y+RF.h*.5)*D;for(const r of [.3,.48]){c2.beginPath();c2.arc(cx,cy,RF.h*r*D,0,Math.PI*2);c2.stroke()}}
- window.__ft2=(window.__ft2||0)+1;window.__RF=RF;if(LG1)LG1.markChanged(cv2)}
+ if(LG1)LG1.markChanged(cv2)}
 const rK=document.getElementById('rK'),rH=document.getElementById('rH'),rP=document.getElementById('rP');
 function rText(){const it=RIT[lang][rAct];rK.textContent=`0${rAct+1} · ${it[0]}`;rH.textContent=it[1];rP.textContent=it[2]}
 function rSet(i){if(i===rAct)return;rFrom=rAct;rAct=i;rMix=0;rText();placeTh();
@@ -905,49 +905,6 @@ setupScroll();clipSuite();
 requestAnimationFrame(frame);requestAnimationFrame(rLoop);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{clipWord();clipSuite();initGlass()});
 }
-</script>
-<script type="module">
-// Liquid glass droplets (js/glassfx.js) on the scroll film frame and the full-bleed banners. Type stays untouched.
-import {glass} from './js/glassfx.js';
-const G=[],ms={x:-1,y:-1,t:0};
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ms.x=e.clientX;ms.y=e.clientY;ms.t=performance.now()}},{passive:true});
-// droplet: follows the mouse over the picture, drifts slowly on touch screens
-function drop({parent,before,el,fit,key,area,rad=0,seed=0,z=0}){const d={x:0,y:0,v:0,on:false};
- return glass({parent,before,z,area,
-  source:()=>({el,rect:el.getBoundingClientRect(),fit,key:key()}),
-  mask:(c,s,h,now)=>{const t=now/1000+seed,R=Math.min(h.width,h.height)*.13;
-   c.save();if(rad){c.beginPath();c.roundRect?c.roundRect(0,0,h.width*s,h.height*s,rad*s):c.rect(0,0,h.width*s,h.height*s);c.clip()}
-   const inside=ms.x>=h.left&&ms.x<=h.right&&ms.y>=h.top&&ms.y<=h.bottom&&now-ms.t<4000;
-   const tx=inside?ms.x-h.left:h.width*(.62+.16*Math.sin(t*.23)),ty=inside?ms.y-h.top:h.height*(.42+.12*Math.sin(t*.31+1));
-   if(!d.on){d.x=tx;d.y=ty;d.on=true}const vx=(tx-d.x)*.08,vy=(ty-d.y)*.08;d.x+=vx;d.y+=vy;
-   const sp=Math.min(1,Math.hypot(vx,vy)/30),ang=Math.atan2(vy,vx);
-   c.save();c.translate(d.x*s,d.y*s);c.rotate(ang);c.beginPath();
-   for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,w=1+.05*Math.sin(a*3+t*1.7)+.035*Math.sin(a*5-t*1.3);c.lineTo(Math.cos(a)*R*s*w*(1+sp*.35),Math.sin(a)*R*s*w*(1-sp*.18))}
-   c.fill();c.restore();
-   const r2=R*.28;c.beginPath();c.arc((d.x-vx*5+R*1.15)*s,(d.y-vy*5+R*.9)*s,r2*s,0,7);c.fill();c.restore();return true},
-  look:{refr:42,bump:7,tint:.05,blur:16}})}
-try{
- // 1 scroll film: inside the framed picture only
- const stage=document.getElementById('stage'),cv=document.getElementById('cv');
- const sv=k=>parseFloat(stage.style.getPropertyValue(k))||0;
- G.push(drop({parent:document.getElementById('g0'),before:cv.nextSibling,el:cv,fit:'fill',key:()=>window.__ft,rad:26,
-  area:()=>{const r=stage.getBoundingClientRect();return new DOMRect(r.left+sv('--fx'),r.top+sv('--fy'),sv('--fw'),sv('--fh'))}}));
- // 2 valley banner
- const vbg=document.getElementById('vbg');
- G.push(drop({parent:document.getElementById('valley'),before:vbg.nextSibling,el:vbg,fit:'cover',key:()=>vbg.currentSrc,seed:7}));
- // 3 spa ritual: inside its framed picture
- const cv2=document.getElementById('cv2'),rst=document.getElementById('rstage');
- G.push(drop({parent:document.getElementById('g1'),before:cv2.nextSibling,el:cv2,fit:'fill',key:()=>window.__ft2,rad:26,seed:3,
-  area:()=>{const F=window.__RF;if(!F)return null;const r=rst.getBoundingClientRect();return new DOMRect(r.left+F.x,r.top+F.y,F.w,F.h)}}));
- // 4 dinner banner
- const dbg=document.getElementById('dbg');
- G.push(drop({parent:document.getElementById('stories'),before:dbg.nextSibling,el:dbg,fit:'cover',key:()=>dbg.currentSrc,seed:11}));
- // 5 booking banner
- const cv3=document.getElementById('cv3');let bk=0;new ResizeObserver(()=>bk++).observe(cv3);
- G.push(drop({parent:document.getElementById('g2'),before:cv3.nextSibling,el:cv3,fit:'fill',key:()=>bk+':'+cv3.width,seed:5}));
- window.__gfx=G.filter(Boolean).length;
-}catch(e){console.warn('glass off',e);G.forEach(g=>g&&g.kill())}
-(function loop(now){requestAnimationFrame(loop);for(const g of G)g&&g.render(now)})(performance.now());
 </script>
 </body>
 </html>
