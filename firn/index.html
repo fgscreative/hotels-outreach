@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firn · Alpine Spa &amp; Recovery</title>
+<meta name="claude:search" content="Website of Firn, an adults-only alpine spa and recovery hotel at 1,780 m. Scrolling plays a film from the snowy arrival to the suite, the sky pool and the sauna garden, framed in liquid glass panels with large type and fine grid lines. Sections below show the valley, a recovery ritual slider, the suite with a floor plan, dinner and a booking form. A luxury hotel landing page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/poster.webp">
+<style>
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+:root{--night:#17232A;--deep:#0f181d;--snow:#E9EDF0;--slate:#4A5E62;--blue:#46607F;--wood:#6C5F4F;--ember:#E39A4E;--ice:#9fc9d1;
+--line:rgba(233,237,240,.16);--line2:rgba(233,237,240,.32);--mute:rgba(233,237,240,.66);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--snow);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.it{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ember);color:var(--night);border:0;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.28);opacity:0;transition:opacity .45s cubic-bezier(.2,.8,.2,1)}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::before,.btn:focus-visible::before{opacity:1}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(330%) skewX(-18deg)}
+.btn:hover{box-shadow:0 10px 34px rgba(227,154,78,.32)}
+.btn.ghost::before{background:linear-gradient(180deg,rgba(233,237,240,.2),rgba(233,237,240,.06) 60%,rgba(233,237,240,.12))}
+.btn.ghost::after{background:linear-gradient(100deg,transparent,rgba(233,237,240,.28),transparent)}
+.btn.ghost:hover{border-color:rgba(233,237,240,.55);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--snow);border:1px solid var(--line2)}
+/* liquid glass: CSS look until the WebGL glass takes over */
+.glass{position:absolute;border-radius:28px;background:rgba(233,237,240,.07);-webkit-backdrop-filter:blur(5px) saturate(1.7) brightness(1.08);backdrop-filter:blur(5px) saturate(1.7) brightness(1.08);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.28)}
+.lg-on .lgr>.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.glass>*{position:relative}
+.glass>canvas{position:absolute}
+
+/* ---------- film ---------- */
+.film{position:relative;height:1050vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
+.lgr{position:absolute;inset:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{position:absolute;inset:0;background:var(--deep) url(i/poster.webp) center/cover;filter:blur(30px) brightness(.6);transform:scale(1.1);transition:opacity .8s}
+.poster.off{opacity:0}
+.over{position:absolute;inset:0;pointer-events:none;z-index:3}
+.over a,.over button{pointer-events:auto}
+/* left rail */
+.rail{position:absolute;left:0;top:0;bottom:0;width:var(--fx);padding:30px 28px 26px 32px;display:flex;flex-direction:column}
+.rail .logo{width:min(200px,100%);color:var(--snow);display:block}
+.rail .logo svg{width:100%;height:auto;display:block}
+.rail .tag{margin:14px 0 0;color:var(--mute);font-size:11px;letter-spacing:.22em;text-transform:uppercase;line-height:1.9}
+.idx{margin-top:auto;margin-bottom:auto;display:grid;gap:4px}
+.idx button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:14px;padding:4px 0;color:rgba(233,237,240,.42);transition:color .4s}
+.idx button b{font-weight:200;font-size:22px;line-height:1;transition:font-size .6s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums}
+.idx button span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.idx button.on{color:var(--snow)}
+.idx button.on b{font-size:64px}
+.idx button:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.data{display:grid;gap:0;border-top:1px solid var(--line2)}
+.data div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.data div span{color:var(--mute)}
+/* big chapter word */
+.word{position:absolute;left:var(--wx);top:var(--wy);font-weight:500;font-size:var(--ws);line-height:.84;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+.word .wo,.word .wi{display:block}
+.word .wo{color:rgba(233,237,240,.2)}
+.word .wi{position:absolute;inset:0;color:#fff;clip-path:var(--clip);text-shadow:0 10px 60px rgba(0,0,0,.18)}
+.word .ch{display:inline-block;will-change:transform}
+.wsub{position:absolute;left:calc(var(--fx) + 30px);top:calc(var(--wy) + var(--ws)*.9 + 14px);color:var(--snow);font-size:12px;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.wsub i{display:block;width:44px;height:1px;background:var(--snow);opacity:.7}
+/* facts bottom-right inside frame */
+.facts{position:absolute;right:calc(var(--sw) - var(--fx) - var(--fw) + 30px);bottom:132px;transition:opacity .4s;width:200px;text-align:right}
+.facts div{padding:8px 0;border-top:1px solid var(--line2);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.facts div b{display:block;font-weight:300;font-size:22px;letter-spacing:.02em;text-transform:none;line-height:1.2}
+.facts div span{color:var(--mute)}
+.hint{position:absolute;left:calc(var(--fx) + var(--fw)/2);bottom:calc(var(--sh) - var(--fy) - var(--fh) + 22px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.hint i{display:block;width:1px;height:40px;background:linear-gradient(var(--snow),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hint.off{opacity:0}
+.nofacts .facts{opacity:0}
+.prog,.ptrack{position:absolute;left:calc(var(--fx) + 30px);top:calc(var(--fy) + var(--fh) - 14px);height:2px;border-radius:2px}
+.ptrack{width:calc(var(--fw) - 60px);background:rgba(233,237,240,.14)}
+.prog{width:calc((var(--fw) - 60px)*var(--p,0));background:var(--ember);box-shadow:0 0 12px rgba(227,154,78,.6)}
+.load{position:absolute;right:calc(var(--sw) - var(--fx) - var(--fw) + 30px);top:calc(var(--fy) + 92px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:opacity .6s}
+.load.off{opacity:0}
+/* glass parts in the stage */
+#gNav{top:calc(var(--fy) + 18px);right:calc(var(--sw) - var(--fx) - var(--fw) + 18px);height:56px;padding:0 8px 0 26px;display:flex;align-items:center;gap:26px;border-radius:28px;z-index:4}
+#gNav a.nl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;opacity:.92}
+#gNav a.nl:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.lang{background:none;border:0;cursor:pointer;font-size:12px;letter-spacing:.16em;padding:10px 4px;min-height:44px;color:var(--mute)}
+.lang b{color:var(--snow);font-weight:600}
+#gNav .btn{min-height:40px;padding:0 18px}
+#gCard{left:calc(var(--fx) + 26px);bottom:calc(var(--sh) - var(--fy) - var(--fh) + 26px);width:min(520px,calc(var(--fw) - 52px));padding:28px 30px 26px;z-index:4;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+#gCard.intro{width:min(660px,calc(var(--fw) - 52px))}
+#gCard .k{color:var(--ember);margin:0 0 12px;text-shadow:none}
+#gCard h1,#gCard h2{margin:0;font-weight:300;font-size:clamp(30px,3.3vw,50px);line-height:1.04;letter-spacing:-.01em}
+#gCard h1{font-size:clamp(36px,4.2vw,64px)}
+#gCard p{margin:12px 0 0;color:rgba(233,237,240,.88);max-width:44ch;font-size:15.5px;line-height:1.6}
+#gCard .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+#gCard .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0;margin-top:22px;border:1px solid var(--line2);border-radius:999px;align-items:center;padding:5px 5px 5px 0}
+.bk label{display:block;padding:4px 18px;border-right:1px solid var(--line)}
+.bk label span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.bk label b{display:block;font-weight:400;font-size:15px;white-space:nowrap}
+.bk .btn{min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0;max-width:52ch}
+.lenses{position:absolute;right:calc(var(--sw) - var(--fx) - var(--fw) + 34px);top:calc(var(--fy) + var(--fh)*.5);display:contents}
+.lens{width:var(--ls);height:var(--ls);border-radius:50%;padding:6px;border:0;cursor:pointer;right:calc(var(--sw) - var(--fx) - var(--fw) + 34px + (78px - var(--ls))/2);z-index:4;transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),right .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1)}
+.lens img{width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:.92}
+.lens .lt{position:absolute;right:calc(100% + 16px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .4s;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.lens.on .lt{opacity:1}
+
+/* ---------- valley (poster) ---------- */
+.valley{position:relative;min-height:112vh;overflow:hidden;background:var(--deep)}
+.valley .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.valley:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,29,.6),rgba(15,24,29,.15) 30%,rgba(15,24,29,.35) 62%,rgba(15,24,29,.9)),linear-gradient(90deg,rgba(15,24,29,.45),transparent 30%,transparent 70%,rgba(15,24,29,.5))}
+.vin{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.vin{position:relative;z-index:2;min-height:112vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:110px clamp(18px,3.4vw,52px) 34px;gap:0 24px}
+.vtop{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line2);padding-top:14px}
+.vbig{position:absolute;left:0;right:0;top:16vh;text-align:center;font-weight:200;font-size:min(36vw,72vh);line-height:.8;letter-spacing:.02em;color:rgba(233,237,240,.5);mix-blend-mode:overlay;pointer-events:none;z-index:1}
+.vbig2{color:rgba(233,237,240,.14);mix-blend-mode:normal}
+.vl{grid-column:1;align-self:center;display:grid;gap:22px}
+.vl p{margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2}
+.vl .ln{width:24px;height:1px;background:var(--snow)}
+.vr{grid-column:3;align-self:center;text-align:right;display:grid}
+.vr div{padding:10px 0;border-top:1px solid var(--line2);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.vr div b{display:block;font-weight:300;font-size:26px;letter-spacing:.01em;text-transform:none}
+.vmap{width:150px;margin:18px 0 0 auto;color:var(--snow)}
+.vbot{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-top:1px solid var(--line2);padding-top:16px;margin-top:30px}
+.vbot p{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.vbot p:last-child{text-align:right}
+.badge{width:118px;height:118px;position:relative;margin:-90px 30px 0;color:var(--snow)}
+.badge svg.ring{position:absolute;inset:0;animation:spin 40s linear infinite}
+.badge .m{position:absolute;inset:34px;display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vintro{grid-column:2;align-self:end;justify-self:center;text-align:center;max-width:560px;margin-bottom:6vh}
+.vintro h2{margin:0;font-weight:300;font-size:clamp(32px,3.6vw,52px);line-height:1.05}
+.vintro p{margin:14px auto 0;color:rgba(233,237,240,.88);max-width:46ch}
+
+/* ---------- ritual slider ---------- */
+.ritual{position:relative;height:520vh;background:var(--deep)}
+.rstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv2{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rover{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rhead{position:absolute;left:clamp(18px,3.4vw,52px);top:clamp(90px,13vh,130px);max-width:30vw}
+.rhead .cap{color:var(--ember)}
+.rhead h2{margin:10px 0 0;font-weight:500;font-size:clamp(38px,min(6vw,11vh),96px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.rnum{position:absolute;left:clamp(18px,3.4vw,52px);top:50%;display:grid;gap:2px;font-weight:200}
+.rnum span{font-size:22px;line-height:1.1;color:rgba(233,237,240,.38);transition:all .5s}
+.rnum span.on{font-size:58px;color:var(--snow)}
+.rthumbs{position:absolute;inset:0}
+.rth{width:var(--ts);height:var(--ts);border-radius:50%;padding:5px;right:clamp(18px,3.4vw,52px);border:0;cursor:pointer;z-index:4;transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),right .6s}
+.rth img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#rCard{left:calc(var(--rx) + 28px);bottom:calc(var(--rh) - var(--ry) - var(--rhh) + 28px);width:min(400px,calc(var(--rw) - 56px));padding:24px 26px 22px;z-index:4;text-shadow:0 1px 16px rgba(0,0,0,.35)}
+#rCard .k{color:var(--ember);margin:0}
+#rCard h3{margin:8px 0 0;font-weight:300;font-size:clamp(28px,2.6vw,40px);line-height:1.05;padding-left:16px;border-left:1px solid var(--snow)}
+#rCard p{margin:10px 0 0;color:rgba(233,237,240,.88);font-size:15px}
+.rline{position:absolute;right:calc(clamp(18px,3.4vw,52px) + 39px);top:18vh;bottom:18vh;width:1px;background:var(--line2)}
+
+/* ---------- suite ---------- */
+.suite{position:relative;padding:130px clamp(18px,3.4vw,52px) 110px;background:var(--night);overflow:hidden}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start;position:relative}
+.sfig{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.sfig img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.sfig figcaption{position:absolute;left:22px;bottom:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.sword{position:absolute;left:-1vw;top:44px;font-weight:500;font-size:min(19vw,300px);line-height:.8;text-transform:uppercase;letter-spacing:-.01em;pointer-events:none;z-index:2;white-space:nowrap}
+.sword .wo{color:rgba(233,237,240,.1);display:block}
+.sword .wi{position:absolute;inset:0;color:#fff;clip-path:var(--clip);mix-blend-mode:normal}
+.stext .cap{color:var(--ember)}
+.stext h2{margin:12px 0 0;font-weight:300;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.01em}
+.stext>p{color:rgba(233,237,240,.86);max-width:48ch;margin:18px 0 0}
+.spec{margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--line2)}
+.spec li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec li span:first-child{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.planwrap{margin-top:110px;display:grid;row-gap:0;grid-template-columns:minmax(260px,.62fr) minmax(0,1.6fr);gap:clamp(24px,4vw,70px);align-items:stretch;border-top:1px solid var(--line2);padding-top:28px}
+.pleg{display:flex;flex-direction:column;gap:0}
+.pleg .cap{color:var(--ember)}
+.pleg h3{margin:12px 0 0;font-weight:300;font-size:clamp(34px,3.4vw,56px);line-height:1;letter-spacing:-.01em}
+.pleg>p{color:rgba(233,237,240,.82);margin:16px 0 0;max-width:42ch;font-size:15px}
+.plist{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line2)}
+.plist li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s;outline:none}
+.plist li b{font-weight:200;font-size:22px;font-variant-numeric:tabular-nums;color:rgba(233,237,240,.5);transition:color .3s}
+.plist li em{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;display:block}
+.plist li small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.plist li.on{background:linear-gradient(90deg,rgba(227,154,78,.14),transparent);padding-left:10px}
+.plist li.on b{color:var(--ember)}
+.pkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.pkey span{display:flex;align-items:center;gap:8px}.pkey em{font-style:normal}
+.pkey i{display:block;width:26px;height:0;border-top:3px solid var(--ember)}
+.pkey i.kc{border-top:3px dashed var(--ember)}.pkey i.kw{border-top:5px solid var(--snow)}
+.pleg .btn{align-self:flex-start;margin-top:auto}
+.pfig{position:relative;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:26px;background:radial-gradient(120% 90% at 70% 30%,rgba(70,96,127,.22),rgba(15,24,29,.0) 70%),rgba(15,24,29,.45);padding:22px 22px 14px;overflow:hidden;color:var(--snow)}
+.phint{display:none;color:var(--ember);margin:2px 0 4px}
+.ptop{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
+.pc{position:absolute;width:14px;height:14px;border:0 solid rgba(233,237,240,.55)}
+.pc.tl{left:10px;top:10px;border-left-width:1px;border-top-width:1px}.pc.tr{right:10px;top:10px;border-right-width:1px;border-top-width:1px}
+.pc.bl{left:10px;bottom:10px;border-left-width:1px;border-bottom-width:1px}.pc.br{right:10px;bottom:10px;border-right-width:1px;border-bottom-width:1px}
+.pscroll{overflow:hidden;flex:1;display:flex;align-items:center}
+.pscroll>svg{flex:1}
+#planSvg{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);font-family:Jost,system-ui,sans-serif;overflow:visible}
+#planSvg .pw{stroke:var(--snow)}#planSvg .pw2{stroke:rgba(233,237,240,.75)}
+#planSvg .hs{cursor:pointer;outline:none}
+#planSvg .hc{fill:rgba(15,24,29,.82);stroke:var(--ember);stroke-width:2.5;transition:fill .3s}
+#planSvg .hr{fill:none;stroke:var(--ember);stroke-width:1.5;opacity:.5;transform-box:fill-box;transform-origin:center;animation:hpulse 2.6s ease-out infinite}
+#planSvg .hn{fill:var(--snow);font-size:20px;font-weight:500;pointer-events:none}
+#planSvg .hl{fill:var(--snow);font-size:15px;letter-spacing:2.6px;font-weight:500;opacity:0;transition:opacity .3s;paint-order:stroke;stroke:rgba(15,24,29,.85);stroke-width:5px;pointer-events:none}
+#planSvg .hs.on .hc{fill:var(--ember)}#planSvg .hs.on .hn{fill:var(--night)}#planSvg .hs.on .hl{opacity:1}
+#planSvg.lab .hl{opacity:.92}
+#planSvg .hs.on .hl{fill:var(--ember)}
+@keyframes hpulse{0%{transform:scale(.7);opacity:.7}80%,100%{transform:scale(1.5);opacity:0}}
+#planSvg .fire{animation:flick 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flick{0%{opacity:.75;transform:scale(.96)}50%{opacity:1}100%{opacity:.85;transform:scale(1.04)}}
+.srow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.gal{margin-top:80px;position:relative}
+.ghead{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line2);padding-top:14px;margin-bottom:22px}
+.ghead .ctl{display:flex;gap:10px}
+.ghead .ctl button{position:relative;width:52px;height:52px;border-radius:50%;cursor:pointer;border:0;font-size:20px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(62vw,880px);margin:0;scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden}
+.track figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.track figcaption{position:absolute;left:18px;bottom:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+/* ---------- dinner ---------- */
+.dinner{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.dinner .bg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.dinner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,24,29,.85),rgba(15,24,29,.2) 60%,rgba(15,24,29,.1)),linear-gradient(0deg,rgba(15,24,29,.8),transparent 50%)}
+.din{position:relative;z-index:2;width:100%;padding:0 clamp(18px,3.4vw,52px) 110px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;align-items:end}
+.din .cap{color:var(--ember)}
+.din h2{margin:10px 0 0;font-weight:500;font-size:clamp(42px,min(8.4vw,15vh),150px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase}
+.din p{color:rgba(233,237,240,.88);max-width:44ch;margin:18px 0 0}
+.dfacts{border-top:1px solid var(--line2)}
+.dfacts div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.dfacts div span:last-child{color:var(--mute);text-align:right}
+
+/* ---------- book ---------- */
+.book{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--deep)}
+#cv3{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bover{position:absolute;inset:0;z-index:3;pointer-events:none;padding:110px clamp(18px,3.4vw,52px) 40px;display:flex;flex-direction:column}
+.bover .cap{color:var(--ember)}
+.bover h2{margin:12px 0 0;font-weight:500;font-size:clamp(40px,min(7.4vw,12.5vh),138px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;max-width:14ch}
+.bover p{margin:16px 0 0;color:rgba(233,237,240,.9);max-width:46ch}
+#gForm{left:clamp(18px,3.4vw,52px);bottom:40px;width:min(780px,calc(100vw - 36px));padding:20px 22px;z-index:4}
+#gForm form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+#gForm label{display:grid;gap:6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#gForm input,#gForm select{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--snow);background:rgba(15,24,29,.35);border:1px solid var(--line2);border-radius:14px;min-height:46px;padding:0 12px;color-scheme:dark}
+#gForm .note{grid-column:1/-1;margin:4px 0 0}
+
+/* ---------- footer ---------- */
+footer{padding:70px clamp(18px,3.4vw,52px) 30px;background:var(--deep)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px;border-top:1px solid var(--line2);padding-top:30px}
+.fgrid .logo{width:220px;color:var(--snow)}
+.fgrid .logo svg{width:100%;height:auto}
+.fgrid p{margin:0 0 12px;color:var(--mute);font-size:14px;max-width:44ch}
+.fgrid .line{font-size:clamp(24px,2.4vw,34px);font-weight:300;color:var(--snow);line-height:1.15}
+.fnav{display:grid;gap:10px;align-content:start}.fnav a{text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}.fnav a:hover{color:var(--ember)}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* fixed header after the film */
+.hdr{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:24px;height:56px;padding:0 8px 0 22px;border-radius:28px;transition:transform .5s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100vw - 24px)}
+.hdr.on{transform:translate(-50%,0)}
+.hdr .logo{width:120px;color:var(--snow);display:block}
+.hdr .logo svg{width:100%;height:auto;display:block}
+.hdr a.nl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.hdr .btn{min-height:40px;padding:0 18px}
+.glass.css{position:fixed;background:rgba(23,35,42,.32)}
+.dock{position:fixed;right:var(--dr,44px);bottom:var(--db,44px);z-index:21;padding:6px;border-radius:999px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,right .5s,bottom .5s}
+.dock.on{opacity:1;transform:none}
+.dock a{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 6px;border-radius:999px;background:var(--snow);color:var(--night);text-decoration:none;font-size:15px;font-weight:500;letter-spacing:.01em;box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.6);transition:transform .3s,box-shadow .3s}
+.dock a:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 0 4px rgba(227,154,78,.45)}
+.dock .av{position:relative;width:44px;height:44px;flex:none}
+.dock .av img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.dock .av:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ember);animation:pulse 2.4s infinite}
+.dock .av i{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#5fd38d;border:2px solid var(--snow)}
+@keyframes pulse{0%{transform:scale(.92);opacity:1}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+
+@media (max-width:900px){
+ .rail{display:none}
+ .word{font-weight:500}
+ .wsub{left:calc(var(--fx) + 18px)}
+ .facts,.lens,.hint{display:none}
+ #gNav{left:calc(var(--fx) + 10px);right:calc(var(--sw) - var(--fx) - var(--fw) + 10px);top:calc(var(--fy) + 10px);gap:10px;padding:0 6px 0 16px;justify-content:space-between}
+ #gNav a.nl{display:none}
+ #gNav .mlogo{display:block!important;width:92px;color:var(--snow)}
+ #gNav .mlogo svg{width:100%;height:auto;display:block}
+ #gCard,#gCard.intro{left:calc(var(--fx) + 10px);width:calc(var(--fw) - 20px);bottom:calc(var(--sh) - var(--fy) - var(--fh) + 10px);padding:20px 20px 18px}
+ #gCard p{font-size:14.5px}
+ .bk{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:18px;padding:4px}
+ .bk label{padding:6px 10px}.bk label:nth-child(3){border-right:0}
+ .bk .btn{grid-column:1/-1;justify-content:center;margin-top:4px}
+ .vin{grid-template-columns:1fr;padding-top:90px}
+ .vl,.vr,.vintro{grid-column:1}
+ .vl{display:none}
+ .vr{grid-template-columns:1fr 1fr;gap:0 18px;text-align:left;align-self:end}
+ .vmap{display:none}
+ .vintro{margin:0 0 20px;text-align:left;justify-self:start}
+ .vbot{grid-template-columns:1fr 1fr}.badge{display:none}
+ .rhead{max-width:none;right:18px;top:80px}
+ .rnum{display:none}
+ .rline{display:none}
+ #rCard{left:calc(var(--rx) + 12px);width:calc(var(--rw) - 24px);bottom:calc(var(--rh) - var(--ry) - var(--rhh) + 12px);padding:18px}
+ .sgrid{grid-template-columns:1fr}
+ .planwrap{grid-template-columns:1fr;margin-top:80px;row-gap:0}
+ .pleg{display:contents}
+ .pfig{order:1;margin:22px 0 0}
+ .plist{order:2}.pkey{order:3}.pleg .btn{order:4;margin-top:0}
+ .ptop .cap:last-child{display:none}
+ .phint{display:block}
+ .pscroll{overflow-x:auto;margin:0 -22px;padding:0 22px;scrollbar-width:none}
+ #planSvg{min-width:780px}
+ .pfig{padding:18px 22px 10px}
+ .sword{top:80px;font-size:26vw}
+ .track figure{flex-basis:84vw}
+ .din{grid-template-columns:1fr}
+ #gForm{bottom:16px;left:12px;width:calc(100vw - 24px)}
+ #gForm form{grid-template-columns:1fr 1fr}
+ #gForm form label:first-child{grid-column:1/-1}
+ #gForm .btn{grid-column:1/-1;justify-content:center}
+ .bover{padding-top:90px}
+ .fgrid{grid-template-columns:1fr}
+ .hdr a.nl{display:none}
+ .dock a{padding:0 6px}.dock .dl{display:none}
+ .rhead h2{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr glass css" id="hdr">
+ <a class="logo" href="#top" aria-label="Firn, Alpine Spa &amp; Recovery"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 210" xmlns:c2pa="http://c2pa.org/manifest"><rect x="62.08" y="147.36" width="156.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="66.80" y="140.64" width="146.80" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="71.52" y="133.92" width="137.60" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="76.32" y="127.20" width="128.24" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="81.04" y="120.48" width="119.04" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="85.76" y="113.76" width="109.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="90.48" y="107.04" width="100.56" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="95.28" y="100.32" width="91.28" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="98.72" y="93.60" width="40.48" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="146.24" y="93.60" width="35.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="102.24" y="86.88" width="33.52" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="152.64" y="86.88" width="24.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="105.76" y="80.16" width="26.64" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="159.04" y="80.16" width="14.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="109.28" y="73.44" width="19.68" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="112.72" y="66.72" width="12.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="116.24" y="60.00" width="5.92" height="2.40" rx="1.20" fill="currentColor"/><path d="M319.1479602432251 118.003125Q318.9967883682251 113.983125 317.20968887448316 111.17722961425781Q315.42258938074116 108.37133422851562 311.969994776249 106.90679920077324Q308.5174001717568 105.44226417303085 303.41459827171553 105.44226417303085H295.58090213775637V104.55773582696914H303.4132195128323Q308.5174001717568 104.55773582696914 311.969994776249 103.25184044122696Q315.42258938074116 101.94594505548477 317.20968887448316 99.29163450624029Q318.9967883682251 96.6373239569958 319.1479602432251 92.61573852539061H320.0654629158974V118.003125ZM337.90158206939697 59.75999999999999V84.36H336.9997744393349Q336.8486025643349 77.94 334.68958621978766 72.55033996582031Q332.53056987524036 67.16067993164062 328.08779808839324 63.91045166015624Q323.64502630154607 60.66022338867187 316.66595697140474 60.66022338867187H298.4282385253906V148.85977661132813H310.41095924139023V149.76H275.0V148.85977661132813H285.76281159175073V60.66022338867187H275.0V59.75999999999999Z M392.54 149.76V148.85977661132813H405.7027332638227V60.66022338867187H392.54V59.75999999999999H432.75095924139026V60.66022338867187H418.3522348676462V148.85977661132813H432.75095924139026V149.76Z M507.5631684827805 103.925078458786V103.32508723497389H525.4612519229469Q531.2225011238002 103.32508723497389 535.2250963870954 100.8120130097866Q539.2276916503906 98.2989387845993 541.3024963378907 93.56289677230791Q543.3773010253907 88.82685476001652 543.3773010253907 82.18463069200516Q543.3773010253907 75.54384944200515 541.3024963378907 70.71242968082427Q539.2276916503906 65.88100991964339 535.2164173669165 63.27061665415763Q531.2051430834424 60.66022338867187 525.4608029913903 60.66022338867187H485.96000000000004V59.75999999999999H525.9659631146887Q535.1766314395078 59.75999999999999 542.064830496699 62.121837852001185Q548.9530295538902 64.48367570400238 552.7620052683353 69.43415319800377Q556.5709809827805 74.38463069200515 556.5709809827805 82.18463069200516Q556.5709809827805 89.98463069200514 553.0027973890305 94.77050658055128Q549.4346137952805 99.55638246909743 542.6045232029726 101.74073046394172Q535.7744326106646 103.925078458786 525.9647092413903 103.925078458786ZM485.96000000000004 149.76V148.85977661132813H524.5851135253906V149.76ZM498.9223400878907 149.2815930175781V60.33416147947311H511.5693967413903V149.2815930175781ZM555.3647092413903 150.410390625Q549.9935373663902 150.410390625 546.9852756476403 148.46724344960546Q543.9770139288903 146.5240962742109 542.6015842413904 143.2213398109841Q541.2261545538903 139.91858334775725 540.8709592413902 135.8126050672393Q540.5157639288902 131.7066267867214 540.4582834601403 127.32348233026616Q540.4008029913903 122.94033787381093 539.9959201788903 118.834359593293Q539.5910373663903 114.72838131277507 538.1711936163903 111.42257875765675Q536.7513498663902 108.11677620253843 533.6160946142429 106.17183553378722Q530.4808393620956 104.226894865036 524.9601867059516 104.226894865036H507.5631684827805V103.66621493339538H528.5709592413903Q537.2574858999253 103.66621493339538 542.3669999659062 106.12868906736372Q547.4765140318871 108.59116320133208 550.0091662406921 112.6351408624649Q552.5418184494972 116.67911852359771 553.3822531354427 121.5244338440895Q554.2226878213883 126.3697491645813 554.2641359221935 131.21506448507307Q554.3055840229988 136.06037980556488 554.4515029489994 140.1043574666977Q554.597421875 144.1483351278305 555.7313017642498 146.61080926179886Q556.8651816534997 149.0732833957672 559.9933438014984 149.0732833957672Q561.9133438014985 149.0732833957672 563.547620881796 148.65501339554785Q565.1818979620934 148.23674339532852 566.424618678093 147.63674339532852L566.7693967413903 148.41855102539063Q565.3293967413903 149.19855102539063 562.3961526393891 149.80447082519532Q559.4629085373879 150.410390625 555.3647092413903 150.410390625Z M632.2299951171875 59.75999999999999V148.85977661132813H646.5534593701364V149.76H619.2800000000001V148.85977661132813H631.2920446777345V60.66022338867187H619.2800000000001V59.75999999999999ZM703.7200722789764 59.75999999999999V60.66022338867187H691.1027929949761V150.95999999999998H689.9183238545097L631.6022641730309 59.75999999999999H646.7739357781411L690.1821218395233 129.36758795499802V60.65965773786046H676.0384166455269V59.75999999999999Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0M2U1NzIwMy1jOTM3LTRiMGItOWU4Yi04NGE4Y2JlY2U4MmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLn5yut+ZCnYFUh2hF0Ql1cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOWUwZTY2OS1hMjUwLTQ2NTMtYmEzNi1iOWQ3ZDJkNDA0NTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon//lH3tVtHvCamjMe4vy4AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUa7/puQkzUACk8REyy9OMMwj7q+8DiiKo848r4ujRYqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAYqPW95jPrlqqX+oCHddV4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINZ/kzQzfdvmDoto2Ua6ygXd4yT1Xcy//h+2ATS0rP7SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzZTU3MjAzLWM5MzctNGIwYi05ZThiLTg0YThjYmVjZTgyYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcyNjA5Y2JkLTI0OGItNDFhMC04ZTY2LTc5MDgzMmZhN2Y1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBRrv+m5CTNQAKTxETLL04wzCPur7wOKIqjzjyvi6NFiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIdEllWkG4LjUDO38wC0tfiK7JA/QKrqxtXZ2PzQFAb6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3Ruh8u/DzLQbsvNzd4yGldqhipUN+f/Kbp0NZSAp4Ot0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHoUAJyCiJp8PaHCo2/BlXNNlsh8PumeW4E6icLKG4UqV91gAqBRt6cISxvFhFkn4dnBUOTaLTMDxTo1vRohuTo=</c2pa:manifest></metadata></svg></a>
+ <a class="nl" href="#rooms" data-t="navRooms">Rooms</a>
+ <a class="nl" href="#spa" data-t="navSpa">Spa &amp; Recovery</a>
+ <a class="nl" href="#stories" data-t="navStories">Stories</a>
+ <button class="lang" type="button" data-lang aria-label="Sprache wechseln / switch language"><b>EN</b> / DE</button>
+ <a class="btn" href="#book" data-t="book">Book</a>
+</header>
+
+<section class="film" id="top" aria-label="Scroll film: arrival, Firn Suite, Sky Pool, Recovery Garden">
+ <div class="stage" id="stage">
+  <div class="poster" id="poster"></div>
+  <div class="lgr" id="g0">
+   <canvas id="cv" aria-hidden="true"></canvas>
+   <nav class="glass" id="gNav" aria-label="Main">
+    <span class="mlogo" style="display:none" aria-hidden="true"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 210" xmlns:c2pa="http://c2pa.org/manifest"><rect x="62.08" y="147.36" width="156.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="66.80" y="140.64" width="146.80" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="71.52" y="133.92" width="137.60" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="76.32" y="127.20" width="128.24" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="81.04" y="120.48" width="119.04" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="85.76" y="113.76" width="109.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="90.48" y="107.04" width="100.56" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="95.28" y="100.32" width="91.28" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="98.72" y="93.60" width="40.48" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="146.24" y="93.60" width="35.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="102.24" y="86.88" width="33.52" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="152.64" y="86.88" width="24.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="105.76" y="80.16" width="26.64" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="159.04" y="80.16" width="14.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="109.28" y="73.44" width="19.68" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="112.72" y="66.72" width="12.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="116.24" y="60.00" width="5.92" height="2.40" rx="1.20" fill="currentColor"/><path d="M319.1479602432251 118.003125Q318.9967883682251 113.983125 317.20968887448316 111.17722961425781Q315.42258938074116 108.37133422851562 311.969994776249 106.90679920077324Q308.5174001717568 105.44226417303085 303.41459827171553 105.44226417303085H295.58090213775637V104.55773582696914H303.4132195128323Q308.5174001717568 104.55773582696914 311.969994776249 103.25184044122696Q315.42258938074116 101.94594505548477 317.20968887448316 99.29163450624029Q318.9967883682251 96.6373239569958 319.1479602432251 92.61573852539061H320.0654629158974V118.003125ZM337.90158206939697 59.75999999999999V84.36H336.9997744393349Q336.8486025643349 77.94 334.68958621978766 72.55033996582031Q332.53056987524036 67.16067993164062 328.08779808839324 63.91045166015624Q323.64502630154607 60.66022338867187 316.66595697140474 60.66022338867187H298.4282385253906V148.85977661132813H310.41095924139023V149.76H275.0V148.85977661132813H285.76281159175073V60.66022338867187H275.0V59.75999999999999Z M392.54 149.76V148.85977661132813H405.7027332638227V60.66022338867187H392.54V59.75999999999999H432.75095924139026V60.66022338867187H418.3522348676462V148.85977661132813H432.75095924139026V149.76Z M507.5631684827805 103.925078458786V103.32508723497389H525.4612519229469Q531.2225011238002 103.32508723497389 535.2250963870954 100.8120130097866Q539.2276916503906 98.2989387845993 541.3024963378907 93.56289677230791Q543.3773010253907 88.82685476001652 543.3773010253907 82.18463069200516Q543.3773010253907 75.54384944200515 541.3024963378907 70.71242968082427Q539.2276916503906 65.88100991964339 535.2164173669165 63.27061665415763Q531.2051430834424 60.66022338867187 525.4608029913903 60.66022338867187H485.96000000000004V59.75999999999999H525.9659631146887Q535.1766314395078 59.75999999999999 542.064830496699 62.121837852001185Q548.9530295538902 64.48367570400238 552.7620052683353 69.43415319800377Q556.5709809827805 74.38463069200515 556.5709809827805 82.18463069200516Q556.5709809827805 89.98463069200514 553.0027973890305 94.77050658055128Q549.4346137952805 99.55638246909743 542.6045232029726 101.74073046394172Q535.7744326106646 103.925078458786 525.9647092413903 103.925078458786ZM485.96000000000004 149.76V148.85977661132813H524.5851135253906V149.76ZM498.9223400878907 149.2815930175781V60.33416147947311H511.5693967413903V149.2815930175781ZM555.3647092413903 150.410390625Q549.9935373663902 150.410390625 546.9852756476403 148.46724344960546Q543.9770139288903 146.5240962742109 542.6015842413904 143.2213398109841Q541.2261545538903 139.91858334775725 540.8709592413902 135.8126050672393Q540.5157639288902 131.7066267867214 540.4582834601403 127.32348233026616Q540.4008029913903 122.94033787381093 539.9959201788903 118.834359593293Q539.5910373663903 114.72838131277507 538.1711936163903 111.42257875765675Q536.7513498663902 108.11677620253843 533.6160946142429 106.17183553378722Q530.4808393620956 104.226894865036 524.9601867059516 104.226894865036H507.5631684827805V103.66621493339538H528.5709592413903Q537.2574858999253 103.66621493339538 542.3669999659062 106.12868906736372Q547.4765140318871 108.59116320133208 550.0091662406921 112.6351408624649Q552.5418184494972 116.67911852359771 553.3822531354427 121.5244338440895Q554.2226878213883 126.3697491645813 554.2641359221935 131.21506448507307Q554.3055840229988 136.06037980556488 554.4515029489994 140.1043574666977Q554.597421875 144.1483351278305 555.7313017642498 146.61080926179886Q556.8651816534997 149.0732833957672 559.9933438014984 149.0732833957672Q561.9133438014985 149.0732833957672 563.547620881796 148.65501339554785Q565.1818979620934 148.23674339532852 566.424618678093 147.63674339532852L566.7693967413903 148.41855102539063Q565.3293967413903 149.19855102539063 562.3961526393891 149.80447082519532Q559.4629085373879 150.410390625 555.3647092413903 150.410390625Z M632.2299951171875 59.75999999999999V148.85977661132813H646.5534593701364V149.76H619.2800000000001V148.85977661132813H631.2920446777345V60.66022338867187H619.2800000000001V59.75999999999999ZM703.7200722789764 59.75999999999999V60.66022338867187H691.1027929949761V150.95999999999998H689.9183238545097L631.6022641730309 59.75999999999999H646.7739357781411L690.1821218395233 129.36758795499802V60.65965773786046H676.0384166455269V59.75999999999999Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0M2U1NzIwMy1jOTM3LTRiMGItOWU4Yi04NGE4Y2JlY2U4MmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLn5yut+ZCnYFUh2hF0Ql1cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOWUwZTY2OS1hMjUwLTQ2NTMtYmEzNi1iOWQ3ZDJkNDA0NTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon//lH3tVtHvCamjMe4vy4AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUa7/puQkzUACk8REyy9OMMwj7q+8DiiKo848r4ujRYqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAYqPW95jPrlqqX+oCHddV4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINZ/kzQzfdvmDoto2Ua6ygXd4yT1Xcy//h+2ATS0rP7SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzZTU3MjAzLWM5MzctNGIwYi05ZThiLTg0YThjYmVjZTgyYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcyNjA5Y2JkLTI0OGItNDFhMC04ZTY2LTc5MDgzMmZhN2Y1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBRrv+m5CTNQAKTxETLL04wzCPur7wOKIqjzjyvi6NFiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIdEllWkG4LjUDO38wC0tfiK7JA/QKrqxtXZ2PzQFAb6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3Ruh8u/DzLQbsvNzd4yGldqhipUN+f/Kbp0NZSAp4Ot0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHoUAJyCiJp8PaHCo2/BlXNNlsh8PumeW4E6icLKG4UqV91gAqBRt6cISxvFhFkn4dnBUOTaLTMDxTo1vRohuTo=</c2pa:manifest></metadata></svg></span>
+    <a class="nl" href="#rooms" data-t="navRooms">Rooms</a>
+    <a class="nl" href="#spa" data-t="navSpa">Spa &amp; Recovery</a>
+    <a class="nl" href="#stories" data-t="navStories">Stories</a>
+    <button class="lang" type="button" data-lang aria-label="Sprache wechseln / switch language"><b>EN</b> / DE</button>
+    <a class="btn" href="#book" data-t="book">Book</a>
+   </nav>
+   <div class="glass intro" id="gCard"><div class="ci" id="ci" aria-live="polite"></div></div>
+   <button class="glass lens" type="button" data-ch="0" aria-label="Arrive"><img src="i/th1.webp" alt=""><span class="lt" data-t="r1">Arrive</span></button>
+   <button class="glass lens" type="button" data-ch="1" aria-label="Firn Suite"><img src="i/th2.webp" alt=""><span class="lt" data-t="r2">Firn Suite</span></button>
+   <button class="glass lens" type="button" data-ch="2" aria-label="Sky Pool"><img src="i/th3.webp" alt=""><span class="lt" data-t="r3">Sky Pool</span></button>
+   <button class="glass lens" type="button" data-ch="3" aria-label="Recovery Garden"><img src="i/th4.webp" alt=""><span class="lt" data-t="r4">Recovery Garden</span></button>
+  </div>
+  <div class="over" id="o0">
+   <div class="rail">
+    <a class="logo" href="#top" aria-label="Firn"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 210" xmlns:c2pa="http://c2pa.org/manifest"><rect x="62.08" y="147.36" width="156.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="66.80" y="140.64" width="146.80" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="71.52" y="133.92" width="137.60" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="76.32" y="127.20" width="128.24" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="81.04" y="120.48" width="119.04" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="85.76" y="113.76" width="109.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="90.48" y="107.04" width="100.56" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="95.28" y="100.32" width="91.28" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="98.72" y="93.60" width="40.48" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="146.24" y="93.60" width="35.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="102.24" y="86.88" width="33.52" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="152.64" y="86.88" width="24.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="105.76" y="80.16" width="26.64" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="159.04" y="80.16" width="14.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="109.28" y="73.44" width="19.68" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="112.72" y="66.72" width="12.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="116.24" y="60.00" width="5.92" height="2.40" rx="1.20" fill="currentColor"/><path d="M319.1479602432251 118.003125Q318.9967883682251 113.983125 317.20968887448316 111.17722961425781Q315.42258938074116 108.37133422851562 311.969994776249 106.90679920077324Q308.5174001717568 105.44226417303085 303.41459827171553 105.44226417303085H295.58090213775637V104.55773582696914H303.4132195128323Q308.5174001717568 104.55773582696914 311.969994776249 103.25184044122696Q315.42258938074116 101.94594505548477 317.20968887448316 99.29163450624029Q318.9967883682251 96.6373239569958 319.1479602432251 92.61573852539061H320.0654629158974V118.003125ZM337.90158206939697 59.75999999999999V84.36H336.9997744393349Q336.8486025643349 77.94 334.68958621978766 72.55033996582031Q332.53056987524036 67.16067993164062 328.08779808839324 63.91045166015624Q323.64502630154607 60.66022338867187 316.66595697140474 60.66022338867187H298.4282385253906V148.85977661132813H310.41095924139023V149.76H275.0V148.85977661132813H285.76281159175073V60.66022338867187H275.0V59.75999999999999Z M392.54 149.76V148.85977661132813H405.7027332638227V60.66022338867187H392.54V59.75999999999999H432.75095924139026V60.66022338867187H418.3522348676462V148.85977661132813H432.75095924139026V149.76Z M507.5631684827805 103.925078458786V103.32508723497389H525.4612519229469Q531.2225011238002 103.32508723497389 535.2250963870954 100.8120130097866Q539.2276916503906 98.2989387845993 541.3024963378907 93.56289677230791Q543.3773010253907 88.82685476001652 543.3773010253907 82.18463069200516Q543.3773010253907 75.54384944200515 541.3024963378907 70.71242968082427Q539.2276916503906 65.88100991964339 535.2164173669165 63.27061665415763Q531.2051430834424 60.66022338867187 525.4608029913903 60.66022338867187H485.96000000000004V59.75999999999999H525.9659631146887Q535.1766314395078 59.75999999999999 542.064830496699 62.121837852001185Q548.9530295538902 64.48367570400238 552.7620052683353 69.43415319800377Q556.5709809827805 74.38463069200515 556.5709809827805 82.18463069200516Q556.5709809827805 89.98463069200514 553.0027973890305 94.77050658055128Q549.4346137952805 99.55638246909743 542.6045232029726 101.74073046394172Q535.7744326106646 103.925078458786 525.9647092413903 103.925078458786ZM485.96000000000004 149.76V148.85977661132813H524.5851135253906V149.76ZM498.9223400878907 149.2815930175781V60.33416147947311H511.5693967413903V149.2815930175781ZM555.3647092413903 150.410390625Q549.9935373663902 150.410390625 546.9852756476403 148.46724344960546Q543.9770139288903 146.5240962742109 542.6015842413904 143.2213398109841Q541.2261545538903 139.91858334775725 540.8709592413902 135.8126050672393Q540.5157639288902 131.7066267867214 540.4582834601403 127.32348233026616Q540.4008029913903 122.94033787381093 539.9959201788903 118.834359593293Q539.5910373663903 114.72838131277507 538.1711936163903 111.42257875765675Q536.7513498663902 108.11677620253843 533.6160946142429 106.17183553378722Q530.4808393620956 104.226894865036 524.9601867059516 104.226894865036H507.5631684827805V103.66621493339538H528.5709592413903Q537.2574858999253 103.66621493339538 542.3669999659062 106.12868906736372Q547.4765140318871 108.59116320133208 550.0091662406921 112.6351408624649Q552.5418184494972 116.67911852359771 553.3822531354427 121.5244338440895Q554.2226878213883 126.3697491645813 554.2641359221935 131.21506448507307Q554.3055840229988 136.06037980556488 554.4515029489994 140.1043574666977Q554.597421875 144.1483351278305 555.7313017642498 146.61080926179886Q556.8651816534997 149.0732833957672 559.9933438014984 149.0732833957672Q561.9133438014985 149.0732833957672 563.547620881796 148.65501339554785Q565.1818979620934 148.23674339532852 566.424618678093 147.63674339532852L566.7693967413903 148.41855102539063Q565.3293967413903 149.19855102539063 562.3961526393891 149.80447082519532Q559.4629085373879 150.410390625 555.3647092413903 150.410390625Z M632.2299951171875 59.75999999999999V148.85977661132813H646.5534593701364V149.76H619.2800000000001V148.85977661132813H631.2920446777345V60.66022338867187H619.2800000000001V59.75999999999999ZM703.7200722789764 59.75999999999999V60.66022338867187H691.1027929949761V150.95999999999998H689.9183238545097L631.6022641730309 59.75999999999999H646.7739357781411L690.1821218395233 129.36758795499802V60.65965773786046H676.0384166455269V59.75999999999999Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0M2U1NzIwMy1jOTM3LTRiMGItOWU4Yi04NGE4Y2JlY2U4MmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLn5yut+ZCnYFUh2hF0Ql1cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOWUwZTY2OS1hMjUwLTQ2NTMtYmEzNi1iOWQ3ZDJkNDA0NTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon//lH3tVtHvCamjMe4vy4AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUa7/puQkzUACk8REyy9OMMwj7q+8DiiKo848r4ujRYqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAYqPW95jPrlqqX+oCHddV4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINZ/kzQzfdvmDoto2Ua6ygXd4yT1Xcy//h+2ATS0rP7SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzZTU3MjAzLWM5MzctNGIwYi05ZThiLTg0YThjYmVjZTgyYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcyNjA5Y2JkLTI0OGItNDFhMC04ZTY2LTc5MDgzMmZhN2Y1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBRrv+m5CTNQAKTxETLL04wzCPur7wOKIqjzjyvi6NFiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIdEllWkG4LjUDO38wC0tfiK7JA/QKrqxtXZ2PzQFAb6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3Ruh8u/DzLQbsvNzd4yGldqhipUN+f/Kbp0NZSAp4Ot0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHoUAJyCiJp8PaHCo2/BlXNNlsh8PumeW4E6icLKG4UqV91gAqBRt6cISxvFhFkn4dnBUOTaLTMDxTo1vRohuTo=</c2pa:manifest></metadata></svg></a>
+    <p class="tag" data-t="tag">Alpine spa &amp; recovery<br>Adults only · 28 rooms</p>
+    <div class="idx" id="idx">
+     <button type="button" data-ch="0"><b>01</b><span data-t="r1">Arrive</span></button>
+     <button type="button" data-ch="1"><b>02</b><span data-t="r2">Firn Suite</span></button>
+     <button type="button" data-ch="2"><b>03</b><span data-t="r3">Sky Pool</span></button>
+     <button type="button" data-ch="3"><b>04</b><span data-t="r4">Recovery Garden</span></button>
+    </div>
+    <div class="data">
+     <div><span data-t="dAlt">Altitude</span><b data-n="alt">1,780 m</b></div>
+     <div><span data-t="dTemp">Today</span><b>−8 °C</b></div>
+     <div><span data-t="dSnow">Snow</span><b>84 cm</b></div>
+     <div><span data-t="dSun">Sunrise</span><b>07:58</b></div>
+    </div>
+   </div>
+   <div class="word" id="word" aria-hidden="true"><span class="wo"></span><span class="wi"></span></div>
+   <div class="wsub" id="wsub" aria-hidden="true"><i></i><span></span></div>
+   <div class="facts" id="facts"></div>
+   <div class="hint" id="hint"><span data-t="scroll">Scroll to arrive</span><i></i></div>
+   <div class="load" id="load"><span data-t="loading">Preparing the film</span> <b id="pct">0</b>%</div>
+   <div class="ptrack"></div><div class="prog" id="prog"></div>
+  </div>
+ </div>
+</section>
+
+<section class="valley" id="valley" aria-label="The valley">
+ <img class="bg" id="vbg" src="i/valley.webp" srcset="i/valley-1200.webp 1200w, i/valley.webp 2400w" sizes="100vw" width="2400" height="1348" alt="Aerial view of a snowy massif above a forest, the hotel small in the trees with steam rising" data-ta="vAlt" loading="lazy">
+ <div class="vbig" aria-hidden="true" id="vbig">FIRN</div>
+ <div class="vin">
+  <div class="vtop"><span class="cap" data-t="vT1">Somewhere in the Eastern Alps</span><span class="cap" data-t="vT2">Two summits, one house</span></div>
+  <div class="vl">
+   <div class="ln"></div>
+   <p data-t="vL1">The last house<br>at the end<br>of the road</p>
+   <div class="ln"></div>
+   <p data-t="vL2">Larch · granite<br>fire · snow</p>
+  </div>
+  <div class="vintro">
+   <h2 class="split" data-t="vH">Where the road ends, the quiet starts.</h2>
+   <p data-t="vP">Firn sits alone below two summits, a short walk from where the car stays. Twenty-eight rooms, one long table, and a garden of saunas in the snow.</p>
+  </div>
+  <div class="vr">
+   <div><span data-t="dAlt">Altitude</span><b data-n="alt">1,780 m</b></div>
+   <div><span data-t="vRooms">Rooms</span><b>28</b></div>
+   <div><span data-t="vGuests">Guests</span><b data-t="vGuestsB">Adults from 16</b></div>
+   <div><span data-t="vSeason">Season</span><b data-t="vSeasonB">Open through winter</b></div>
+   <svg class="vmap" viewBox="0 0 150 170" fill="none" stroke="currentColor" stroke-width="1" aria-label="Line map of the valley with the road ending at the house" role="img">
+    <path d="M10 160 C40 130 30 100 58 82 S96 40 120 12" stroke-opacity=".9"/>
+    <path d="M22 166 C52 140 46 108 72 92 S112 52 138 22" stroke-opacity=".35"/>
+    <path d="M30 168 C48 150 52 128 64 112" stroke-dasharray="3 3"/>
+    <path d="M86 46 l10 -18 l10 18 M100 40 l8 -14 l8 14" stroke-opacity=".8"/>
+    <circle cx="66" cy="108" r="3.5" fill="currentColor"/><circle cx="66" cy="108" r="9" stroke-opacity=".5"/>
+    <text x="78" y="112" fill="currentColor" stroke="none" font-size="8" letter-spacing="1.5">FIRN</text>
+    <text x="104" y="58" fill="currentColor" stroke="none" font-size="6" letter-spacing="1" opacity=".7" data-t="vMapS">TWO SUMMITS</text>
+   </svg>
+  </div>
+  <div class="vbot">
+   <p data-t="vB1">Snow outside. Fire inside.</p>
+   <div class="badge" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-opacity=".3"/><text font-size="8.6" letter-spacing="3.1" fill="currentColor"><textPath href="#circ">FIRN · ALPINE SPA &amp; RECOVERY · 1780 M · </textPath></text></svg>
+    <div class="m"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" xmlns:c2pa="http://c2pa.org/manifest"><rect x="44.16" y="272.32" width="312.00" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="53.60" y="258.88" width="293.60" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="63.04" y="245.44" width="275.20" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="72.64" y="232.00" width="256.48" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="82.08" y="218.56" width="238.08" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="91.52" y="205.12" width="219.68" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="100.96" y="191.68" width="201.12" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="110.56" y="178.24" width="182.56" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="117.44" y="164.80" width="80.96" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="212.48" y="164.80" width="71.68" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="124.48" y="151.36" width="67.04" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="225.28" y="151.36" width="49.76" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="131.52" y="137.92" width="53.28" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="238.08" y="137.92" width="28.00" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="138.56" y="124.48" width="39.36" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="145.44" y="111.04" width="25.76" height="4.80" rx="2.40" fill="currentColor"/>
+<rect x="152.48" y="97.60" width="11.84" height="4.80" rx="2.40" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NjEzY2EzZS0wMjUzLTQyZWQtOTNjNS0zZWYwOTdjMmJjYjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC3N1g7bfJ9WM5H4mbYOO1QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyN2U4YjRlMC03YzQ3LTRkZDgtOWIxNS05MDQ4MzhlNWJhNGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoilZpv/cAgd3c/eky9CaRYwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg9vLkXpl0sUpVazl2gX+J8SqTNQB2QqrZF69LlI+YXMSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK2j8LZWY4Bxd+zX63ssMp8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJOEozDd8QnV9ouQWyfKUHAre24wDEWHX/Jlcp2r2gFZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQYZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2MTNjYTNlLTAyNTMtNDJlZC05M2M1LTNlZjA5N2MyYmNiMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZiMWQ1ZTdjLWIwMWYtNGUwOC1hZjZjLTZjNzc5ODhiNjRmMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD28uRemXSxSlVrOXaBf4nxKpM1AHZCqtkXr0uUj5hcxKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggyY/5ey8YG3a8JQx3ToEaTw2x0s6yR+sph1R59Z3gq/yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggqKyrZ85hPLuLlZ6x4FPFIOp84Me2FwpwYDrfNXhGRV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKKB5oac/7/oAifRLhYPlym5Xn34SL56OvG7JcpZ1JDzyUg0UAjHONVeWPOiSrSBzuEB65rgSanipCjJ+gYNiDI=</c2pa:manifest></metadata></svg></div>
+   </div>
+   <p data-t="vB2">Open through winter · Adults only</p>
+  </div>
+ </div>
+</section>
+
+<section class="ritual" id="spa" aria-label="Spa and recovery ritual">
+ <div class="rstage" id="rstage">
+  <div class="lgr" id="g1">
+   <canvas id="cv2" aria-hidden="true"></canvas>
+   <div class="glass" id="rCard"><p class="k cap" id="rK"></p><h3 id="rH"></h3><p id="rP"></p></div>
+  </div>
+  <div class="rover">
+   <div class="rhead"><span class="cap" data-t="spaEy">Spa &amp; Recovery</span><h2 class="split" data-t="spaH">Cold. Heat. Rest.</h2></div>
+   <div class="rnum" id="rnum"></div>
+   <div class="rline"></div>
+  </div>
+ </div>
+</section>
+
+<section class="suite" id="rooms" aria-label="The Firn Suite">
+ <div class="sword" id="sword" aria-hidden="true"><span class="wo">Suite</span><span class="wi">Suite</span></div>
+ <div class="sgrid">
+  <figure class="sfig" id="sfig" style="margin:0"><img id="simg" src="i/suite-hero.webp" width="1400" height="1750" loading="lazy" alt="A guest in a white robe at the suite's glass wall, looking out at the summits in first light" data-ta="sAlt"><figcaption data-t="sCap">07:58 · First light on the face</figcaption></figure>
+  <div class="stext">
+   <span class="cap" data-t="roomEy">Rooms · 02</span>
+   <h2 class="split" data-t="suiteH">The Firn Suite</h2>
+   <p data-t="suiteP">The corner of the house, made for slow mornings. Dark larch, old oak and granite, with the mountain filling the whole south wall.</p>
+   <ul class="spec">
+    <li><span data-t="f1a">Size</span><span>64 m²</span></li>
+    <li><span data-t="f2a">Fire</span><span data-t="f2b">Open granite fireplace</span></li>
+    <li><span data-t="f3a">Bath</span><span data-t="f3b">Freestanding granite bath, rain shower</span></li>
+    <li><span data-t="f4a">Sauna</span><span data-t="f4b">Private larch sauna</span></li>
+    <li><span data-t="f5a">Outside</span><span data-t="f5b">Balcony facing the two summits</span></li>
+    <li><span data-t="f6a">Guests</span><span data-t="m2">2 guests · from 3 nights</span></li>
+   </ul>
+   <div class="srow"><a class="btn" href="#book" data-t="bookSuite">Book this suite</a><a class="btn ghost" href="#spa" data-t="ritual">See the ritual</a></div>
+  </div>
+ </div>
+ <div class="planwrap" id="planwrap">
+  <div class="pleg">
+   <span class="cap" data-t="planEy">Floor plan · 64 m²</span>
+   <h3 class="split" data-t="planH">The suite from above</h3>
+   <p data-t="planP">The corner of the house, glass on two sides. The copper line is the camera path of chapter 02 in the film above. Every number is a stop on the walk.</p>
+   <ol class="plist" id="plist"><li data-k="1" tabindex="0"><b>01</b><span><em data-t="pl1">Fire</em><small data-t="pl1s">Open granite fireplace with a log niche</small></span></li><li data-k="2" tabindex="0"><b>02</b><span><em data-t="pl2">Tea by the glass</em><small data-t="pl2s">Leather armchair, oak table, first light</small></span></li><li data-k="3" tabindex="0"><b>03</b><span><em data-t="pl3">The glass wall</em><small data-t="pl3s">Eight metres of glass facing the two summits</small></span></li><li data-k="4" tabindex="0"><b>04</b><span><em data-t="pl4">Bed</em><small data-t="pl4s">King-size, facing the mountain</small></span></li><li data-k="5" tabindex="0"><b>05</b><span><em data-t="pl5">Granite bath</em><small data-t="pl5s">Freestanding, in the glass corner</small></span></li><li data-k="6" tabindex="0"><b>06</b><span><em data-t="pl6">Sauna</em><small data-t="pl6s">Private larch sauna with a glass front</small></span></li><li data-k="7" tabindex="0"><b>07</b><span><em data-t="pl7">Rain shower</em><small data-t="pl7s">Next to the sauna, for the cold part</small></span></li><li data-k="8" tabindex="0"><b>08</b><span><em data-t="pl8">Balcony</em><small data-t="pl8s">Bench with sheepskins, logs for the fire</small></span></li></ol>
+   <div class="pkey"><span><i class="kg"></i><em data-t="kGlass">Glass</em></span><span><i class="kc"></i><em data-t="kCam">Film camera path</em></span><span><i class="kw"></i><em data-t="kWall">Walls</em></span></div>
+   <button class="btn ghost" type="button" id="planPlay" data-t="planPlay">Replay the walk in the film</button>
+  </div>
+  <div class="pfig" id="pfig"><span class="pc tl"></span><span class="pc tr"></span><span class="pc bl"></span><span class="pc br"></span>
+   <div class="ptop"><span class="cap" data-t="planT2">The Firn Suite · Level 2</span><span class="cap">64 m² + 16 m²</span></div>
+   <span class="phint cap" data-t="planSwipe">Swipe to see the whole suite →</span><div class="pscroll"><!--PLAN--><svg id="planSvg" class="lab" viewBox="-140 -120 1300 1040" role="img" aria-label="Floor plan of the Firn Suite: fireplace, tea table by the glass, bed, granite bath, sauna, rain shower, wardrobe, WC and balcony, with the camera path of the film" data-ta="planAlt"><defs><pattern id="pgrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(233,237,240,.07)" stroke-width="1"/></pattern><pattern id="phatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="rgba(233,237,240,.35)" stroke-width="1"/></pattern><pattern id="pwood" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H14" stroke="rgba(227,154,78,.35)" stroke-width="1"/></pattern><pattern id="pdeck" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 10H20" stroke="rgba(233,237,240,.08)" stroke-width="1"/></pattern><radialGradient id="gfire"><stop offset="0" stop-color="#E39A4E" stop-opacity=".55"/><stop offset="1" stop-color="#E39A4E" stop-opacity="0"/></radialGradient><radialGradient id="gc0" gradientUnits="userSpaceOnUse" cx="300" cy="590" r="160"><stop offset="0" stop-color="#E39A4E" stop-opacity=".42"/><stop offset="1" stop-color="#E39A4E" stop-opacity="0"/></radialGradient><radialGradient id="gc1" gradientUnits="userSpaceOnUse" cx="440" cy="250" r="170"><stop offset="0" stop-color="#E39A4E" stop-opacity=".42"/><stop offset="1" stop-color="#E39A4E" stop-opacity="0"/></radialGradient></defs><rect x="-140" y="-120" width="1300" height="1040" fill="url(#pgrid)"/><g transform="matrix(0,1,-1,0,800,0)" fill="none" stroke="currentColor"><g class="pf"><rect x="0" y="-200" width="800" height="200" fill="url(#pdeck)" stroke="none"/><path d="M0 -200H800" stroke-width="3" stroke-opacity=".7"/><rect x="-4" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="96" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="196" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="296" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="396" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="496" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="596" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="696" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><rect x="796" y="-204" width="8" height="8" fill="currentColor" stroke="none" opacity=".7"/><path d="M0 -200V0M800 -200V0" stroke-width="2" stroke-opacity=".5"/><rect x="300" y="-160" width="240" height="44" rx="4" stroke-opacity=".8"/><path d="M315 -150q30 -12 60 0t50 6q-10 20 -55 18q-50 0 -55 -24z" fill="rgba(233,237,240,.16)" stroke-opacity=".6"/><path d="M430 -152q32 -10 70 2q20 8 10 22q-40 10 -80 -2q-15 -12 0 -22z" fill="rgba(233,237,240,.16)" stroke-opacity=".6"/><rect x="90" y="-176" width="120" height="50" fill="url(#pwood)" stroke-opacity=".7"/><circle cx="108" cy="-162" r="9" stroke-opacity=".45"/><circle cx="108" cy="-140" r="9" stroke-opacity=".45"/><circle cx="132" cy="-162" r="9" stroke-opacity=".45"/><circle cx="132" cy="-140" r="9" stroke-opacity=".45"/><circle cx="156" cy="-162" r="9" stroke-opacity=".45"/><circle cx="156" cy="-140" r="9" stroke-opacity=".45"/><circle cx="180" cy="-162" r="9" stroke-opacity=".45"/><circle cx="180" cy="-140" r="9" stroke-opacity=".45"/></g><g class="pw" stroke-width="12" stroke-linecap="square"><path d="M0 0V800H130" pathLength="1"/><path d="M220 800H800V270" pathLength="1"/></g><g class="pg" stroke="#E39A4E"><path d="M0 0H800V270" stroke-width="5" pathLength="1"/><path d="M0 -9V9" stroke-width="3"/><path d="M200 -9V9" stroke-width="3"/><path d="M400 -9V9" stroke-width="3"/><path d="M600 -9V9" stroke-width="3"/><path d="M800 -9V9" stroke-width="3"/><path d="M791 135H809" stroke-width="3"/></g><g class="pw2" stroke-width="7"><path d="M620 620H800" pathLength="1"/><path d="M620 620V650M620 740V800" pathLength="1"/><path d="M350 662H610" stroke-width="10" pathLength="1"/></g><g class="pf" stroke-width="2"><rect x="6" y="110" width="70" height="230" fill="url(#phatch)" stroke-opacity=".9"/><rect x="46" y="160" width="30" height="110" fill="rgba(15,24,29,.9)" stroke-opacity=".9"/><circle cx="110" cy="215" r="120" fill="url(#gfire)" stroke="none" class="fire"/><ellipse cx="62" cy="200" rx="7" ry="14" fill="#E39A4E" stroke="none" opacity=".9"/><ellipse cx="64" cy="228" rx="6" ry="11" fill="#E39A4E" stroke="none" opacity=".7"/><ellipse cx="60" cy="176" rx="5" ry="9" fill="#E39A4E" stroke="none" opacity=".55"/><rect x="46" y="285" width="30" height="45" fill="url(#pwood)" stroke-opacity=".7"/><rect x="76" y="130" width="54" height="200" stroke-opacity=".55" stroke-dasharray="6 5"/><rect x="150" y="215" width="270" height="250" rx="6" stroke-opacity=".35" stroke-dasharray="2 6"/><g transform="rotate(-28 170 400)"><rect x="125" y="355" width="96" height="92" rx="16" stroke-opacity=".9"/><path d="M137 367h72v20h-72z" stroke-opacity=".5"/><path d="M125 380h-0M141 447v-60M205 447v-60" stroke-opacity=".5"/><path d="M150 357q20 30 8 90" stroke-opacity=".45" stroke-dasharray="3 4"/></g><circle cx="265" cy="330" r="52" stroke-opacity=".9"/><circle cx="265" cy="330" r="44" stroke-opacity=".3"/><circle cx="258" cy="324" r="11" fill="rgba(233,237,240,.25)" stroke-opacity=".8"/><circle cx="286" cy="340" r="5" stroke-opacity=".7"/><circle cx="244" cy="348" r="5" stroke-opacity=".7"/><ellipse cx="300" cy="56" rx="22" ry="11" fill="rgba(233,237,240,.45)" stroke="none" class="guest"/><circle cx="300" cy="56" r="8.5" fill="#E9EDF0" stroke="none"/><rect x="390" y="420" width="180" height="210" rx="6" stroke-opacity=".95"/><rect x="402" y="592" width="74" height="30" rx="8" stroke-opacity=".6"/><rect x="484" y="592" width="74" height="30" rx="8" stroke-opacity=".6"/><path d="M390 500H570" stroke-opacity=".6"/><path d="M390 470H570" stroke-opacity=".3"/><rect x="346" y="600" width="38" height="44" rx="4" stroke-opacity=".7"/><rect x="576" y="600" width="38" height="44" rx="4" stroke-opacity=".7"/><circle cx="365" cy="622" r="8" stroke="#E39A4E" stroke-opacity=".8"/><circle cx="595" cy="622" r="8" stroke="#E39A4E" stroke-opacity=".8"/><ellipse cx="680" cy="150" rx="88" ry="52" fill="rgba(70,96,127,.18)" stroke-opacity=".95"/><ellipse cx="680" cy="150" rx="72" ry="38" stroke-opacity=".55"/><circle cx="582" cy="150" r="6" fill="currentColor" stroke="none"/><path d="M582 150h14" stroke-width="3"/><path class="steam" d="M650 140q10 -12 0 -24t0 -24M686 146q10 -12 0 -24t0 -24M716 140q10 -12 0 -24" stroke-opacity=".35"/><rect x="640" y="290" width="154" height="180" fill="url(#pwood)" stroke="none"/><path d="M640 290H794M640 470H794" stroke-width="6" stroke-opacity=".85"/><path d="M640 290V470" stroke="#E39A4E" stroke-width="3.5"/><rect x="730" y="298" width="58" height="164" stroke-opacity=".8"/><rect x="690" y="298" width="40" height="164" stroke-opacity=".5"/><rect x="650" y="300" width="30" height="30" fill="url(#phatch)" stroke-opacity=".8"/><path d="M640 480V610" stroke="#E39A4E" stroke-width="3" stroke-opacity=".8"/><rect x="650" y="490" width="140" height="115" stroke-opacity=".35" stroke-dasharray="4 4"/><circle cx="720" cy="548" r="26" stroke-opacity=".8"/><circle cx="736.0" cy="548.0" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="731.3" cy="559.3" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="720.0" cy="564.0" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="708.7" cy="559.3" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="704.0" cy="548.0" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="708.7" cy="536.7" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="720.0" cy="532.0" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="731.3" cy="536.7" r="2" fill="currentColor" stroke="none" opacity=".7"/><rect x="640" y="745" width="150" height="46" rx="4" stroke-opacity=".8"/><ellipse cx="680" cy="768" rx="20" ry="13" stroke-opacity=".6"/><ellipse cx="750" cy="768" rx="20" ry="13" stroke-opacity=".6"/><rect x="770" y="640" width="24" height="40" rx="3" stroke-opacity=".7"/><ellipse cx="760" cy="660" rx="16" ry="22" stroke-opacity=".7"/><path d="M620 650H700A80 80 0 0 1 620 730" stroke-opacity=".45" stroke-dasharray="3 4"/><rect x="10" y="560" width="64" height="230" stroke-opacity=".8"/><path d="M20 590H64" stroke-opacity=".35"/><path d="M20 616H64" stroke-opacity=".35"/><path d="M20 642H64" stroke-opacity=".35"/><path d="M20 668H64" stroke-opacity=".35"/><path d="M20 694H64" stroke-opacity=".35"/><path d="M20 720H64" stroke-opacity=".35"/><path d="M20 746H64" stroke-opacity=".35"/><path d="M20 772H64" stroke-opacity=".35"/><path d="M130 800V710A90 90 0 0 1 220 800" stroke-opacity=".6" stroke-dasharray="3 4"/><path d="M130 800V710" stroke-width="3" stroke-opacity=".9"/></g><g class="pcam"><path class="cone c0" d="M300 590L222 455A156 156 0 0 1 378 455Z" fill="url(#gc0)" stroke="none"/><path class="cpath" d="M300 590C300 440 318 320 440 250" stroke="#E39A4E" stroke-width="4" stroke-dasharray="14 10" pathLength="1"/><circle cx="300" cy="590" r="11" fill="#E39A4E" stroke="none"/><path class="cone c1" d="M440 250L566 136A170 170 0 0 1 590 330Z" fill="url(#gc1)" stroke="none"/><path d="M456 241L439 266L426 243Z" fill="#E39A4E" stroke="none" class="carr"/></g></g><g class="pdim" stroke="rgba(233,237,240,.45)" fill="rgba(233,237,240,.6)" font-size="15" letter-spacing="2"><path d="M0 -60H800M0 -70V-50M800 -70V-50M1000 -70V-50M800 -60H1000" fill="none"/><text x="400" y="-72" text-anchor="middle" stroke="none" data-t="dim8">8.00 M</text><text x="900" y="-72" text-anchor="middle" stroke="none" data-t="dim2">2.00 M</text><path d="M-60 0V800M-70 0H-50M-70 800H-50" fill="none"/><text x="-72" y="400" text-anchor="middle" stroke="none" transform="rotate(-90 -72 400)" data-t="dim8">8.00 M</text><g transform="translate(0 868)"><path d="M0 0H300" stroke-width="2" fill="none"/><path d="M0 -8V8" fill="none"/><path d="M100 -8V8" fill="none"/><path d="M200 -8V8" fill="none"/><path d="M300 -8V8" fill="none"/><rect x="0" y="-4" width="100" height="8" stroke="none"/><rect x="200" y="-4" width="100" height="8" stroke="none"/><text x="0" y="30" stroke="none">0</text><text x="100" y="30" stroke="none" text-anchor="middle">1</text><text x="200" y="30" stroke="none" text-anchor="middle">2</text><text x="300" y="30" stroke="none" text-anchor="middle">3 M</text></g><g transform="translate(1080 860)"><circle r="34" fill="none"/><path d="M-30 0L14 -11V11Z" stroke="none" fill="#E39A4E"/><path d="M14 -11L30 0L14 11Z" stroke="none" fill="rgba(233,237,240,.4)"/><text x="-56" y="5" stroke="none" text-anchor="middle" fill="#E39A4E">N</text></g></g><g class="plab" fill="rgba(233,237,240,.62)" font-size="14" letter-spacing="2.4"><text x="900" y="40" text-anchor="middle" data-t="plBalc">BALCONY · 16 M²</text><text x="782" y="210" text-anchor="middle" fill="#E39A4E" transform="rotate(90 782 210)" data-t="plGlass">GLASS WALL</text><text x="1000" y="-20" text-anchor="end" data-t="plSouth">SOUTH · TWO SUMMITS</text><text x="-22" y="175" text-anchor="middle" transform="rotate(-90 -22 175)" data-t="plEntry">ENTRY</text><text x="125" y="102" text-anchor="middle" data-t="plWard">WARDROBE</text><text x="88" y="750" text-anchor="middle" data-t="plWC">WC</text><text x="192" y="305" text-anchor="end" fill="#E39A4E" data-t="plCam">FILM · CH. 02</text></g><g class="phot"><g class="hs" data-k="1" tabindex="0" role="button" transform="translate(575 105)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">1</text><text class="hl" x="0" y="54" text-anchor="middle" data-t="phFire">FIRE</text></g><g class="hs" data-k="2" tabindex="0" role="button" transform="translate(470 265)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">2</text><text class="hl" x="0" y="64" text-anchor="middle" data-t="phTea">TEA BY THE GLASS</text></g><g class="hs" data-k="3" tabindex="0" role="button" transform="translate(760 520)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">3</text><text class="hl" x="-36" y="6" text-anchor="end" data-t="phGlass">THE GLASS WALL</text></g><g class="hs" data-k="4" tabindex="0" role="button" transform="translate(270 480)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">4</text><text class="hl" x="34" y="6" text-anchor="start" data-t="phBed">BED</text></g><g class="hs" data-k="5" tabindex="0" role="button" transform="translate(650 680)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">5</text><text class="hl" x="0" y="-104" text-anchor="middle" data-t="phBath">GRANITE BATH</text></g><g class="hs" data-k="6" tabindex="0" role="button" transform="translate(420 740)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">6</text><text class="hl" x="0" y="-34" text-anchor="middle" data-t="phSauna">SAUNA</text></g><g class="hs" data-k="7" tabindex="0" role="button" transform="translate(252 720)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">7</text><text class="hl" x="0" y="-36" text-anchor="middle" data-t="phShower">RAIN SHOWER</text></g><g class="hs" data-k="8" tabindex="0" role="button" transform="translate(938 420)"><circle class="hr" r="30"/><circle class="hc" r="20"/><text class="hn" y="7" text-anchor="middle">8</text><text class="hl" x="0" y="54" text-anchor="middle" data-t="phBalc">BALCONY BENCH</text></g></g></svg><!--/PLAN--></div>
+  </div>
+ </div>
+ <div class="gal">
+  <div class="ghead"><span class="cap" data-t="galT">Inside the suite</span><div class="ctl"><button class="glass" type="button" id="gPrev" aria-label="Previous image">←</button><button class="glass" type="button" id="gNext" aria-label="Next image">→</button></div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Suite images">
+   <figure><img src="i/suite-17.webp" srcset="i/suite-17-1000.webp 1000w, i/suite-17.webp 2000w" sizes="(max-width:900px) 84vw, 62vw" width="2000" height="1123" loading="lazy" alt="The suite with the fireplace, sauna and glass wall" data-ta="v1Alt"><figcaption data-t="g1">Fire, sauna, glass</figcaption></figure>
+   <figure><img src="i/suite-21.webp" srcset="i/suite-21-1000.webp 1000w, i/suite-21.webp 2000w" sizes="(max-width:900px) 84vw, 62vw" width="2000" height="1123" loading="lazy" alt="The bed facing the window, the granite bath steaming" data-ta="v2Alt"><figcaption data-t="g2">The bath by the window</figcaption></figure>
+   <figure><img src="i/suite-19.webp" srcset="i/suite-19-1000.webp 1000w, i/suite-19.webp 2000w" sizes="(max-width:900px) 84vw, 62vw" width="2000" height="1123" loading="lazy" alt="Leather chair and teapot by the window, snow on the balcony" data-ta="v3Alt"><figcaption data-t="g3">Tea before breakfast</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="dinner" id="stories" aria-label="Dinner by the fire">
+ <img class="bg" id="dbg" src="i/dinner.webp" width="1800" height="1010" loading="lazy" alt="A long oak table by the fireplace, wine glasses and a steaming pot, snow outside the window" data-ta="dAltImg">
+ <div class="din">
+  <div><span class="cap" data-t="dinEy">Stories · Dinner</span><h2 class="split" data-t="dinH">Dinner by the fire.</h2><p data-t="dinP">One long oak table, what the valley gives in winter, and nowhere else to be.</p></div>
+  <div class="dfacts">
+   <div><span data-t="df1a">Table</span><span data-t="df1b">One, long, oak</span></div>
+   <div><span data-t="df2a">Kitchen</span><span data-t="df2b">What the valley gives in winter</span></div>
+   <div><span data-t="df3a">Dress code</span><span data-t="df3b">Whatever is warm</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="book" aria-label="Book">
+ <div class="lgr" id="g2">
+  <canvas id="cv3" aria-hidden="true"></canvas>
+  <div class="glass" id="gForm">
+   <form id="bform">
+    <label><span data-t="fArr">Arrival</span><input type="date" id="fDate"></label>
+    <label><span data-t="fNights">Nights</span><select><option>3</option><option>4</option><option>5</option><option>7</option></select></label>
+    <label><span data-t="fGuests">Guests</span><select><option>2</option><option>1</option></select></label>
+    <button class="btn" type="submit" data-t="avail">Check availability</button>
+    <p class="note" id="bnote" hidden data-t="bookNote">Thank you. We will check these dates and come back to you within a day.</p>
+   </form>
+  </div>
+ </div>
+ <div class="bover">
+  <span class="cap" data-t="bookEy">Winter at 1,780 m</span>
+  <h2 class="split" data-t="bookH">Come up before the snow melts.</h2>
+  <p data-t="bookP">28 rooms, adults only from 16, open through the winter.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="fgrid">
+  <div><a class="logo" href="#top" aria-label="Firn"><svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 210" xmlns:c2pa="http://c2pa.org/manifest"><rect x="62.08" y="147.36" width="156.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="66.80" y="140.64" width="146.80" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="71.52" y="133.92" width="137.60" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="76.32" y="127.20" width="128.24" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="81.04" y="120.48" width="119.04" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="85.76" y="113.76" width="109.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="90.48" y="107.04" width="100.56" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="95.28" y="100.32" width="91.28" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="98.72" y="93.60" width="40.48" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="146.24" y="93.60" width="35.84" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="102.24" y="86.88" width="33.52" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="152.64" y="86.88" width="24.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="105.76" y="80.16" width="26.64" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="159.04" y="80.16" width="14.00" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="109.28" y="73.44" width="19.68" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="112.72" y="66.72" width="12.88" height="2.40" rx="1.20" fill="currentColor"/>
+<rect x="116.24" y="60.00" width="5.92" height="2.40" rx="1.20" fill="currentColor"/><path d="M319.1479602432251 118.003125Q318.9967883682251 113.983125 317.20968887448316 111.17722961425781Q315.42258938074116 108.37133422851562 311.969994776249 106.90679920077324Q308.5174001717568 105.44226417303085 303.41459827171553 105.44226417303085H295.58090213775637V104.55773582696914H303.4132195128323Q308.5174001717568 104.55773582696914 311.969994776249 103.25184044122696Q315.42258938074116 101.94594505548477 317.20968887448316 99.29163450624029Q318.9967883682251 96.6373239569958 319.1479602432251 92.61573852539061H320.0654629158974V118.003125ZM337.90158206939697 59.75999999999999V84.36H336.9997744393349Q336.8486025643349 77.94 334.68958621978766 72.55033996582031Q332.53056987524036 67.16067993164062 328.08779808839324 63.91045166015624Q323.64502630154607 60.66022338867187 316.66595697140474 60.66022338867187H298.4282385253906V148.85977661132813H310.41095924139023V149.76H275.0V148.85977661132813H285.76281159175073V60.66022338867187H275.0V59.75999999999999Z M392.54 149.76V148.85977661132813H405.7027332638227V60.66022338867187H392.54V59.75999999999999H432.75095924139026V60.66022338867187H418.3522348676462V148.85977661132813H432.75095924139026V149.76Z M507.5631684827805 103.925078458786V103.32508723497389H525.4612519229469Q531.2225011238002 103.32508723497389 535.2250963870954 100.8120130097866Q539.2276916503906 98.2989387845993 541.3024963378907 93.56289677230791Q543.3773010253907 88.82685476001652 543.3773010253907 82.18463069200516Q543.3773010253907 75.54384944200515 541.3024963378907 70.71242968082427Q539.2276916503906 65.88100991964339 535.2164173669165 63.27061665415763Q531.2051430834424 60.66022338867187 525.4608029913903 60.66022338867187H485.96000000000004V59.75999999999999H525.9659631146887Q535.1766314395078 59.75999999999999 542.064830496699 62.121837852001185Q548.9530295538902 64.48367570400238 552.7620052683353 69.43415319800377Q556.5709809827805 74.38463069200515 556.5709809827805 82.18463069200516Q556.5709809827805 89.98463069200514 553.0027973890305 94.77050658055128Q549.4346137952805 99.55638246909743 542.6045232029726 101.74073046394172Q535.7744326106646 103.925078458786 525.9647092413903 103.925078458786ZM485.96000000000004 149.76V148.85977661132813H524.5851135253906V149.76ZM498.9223400878907 149.2815930175781V60.33416147947311H511.5693967413903V149.2815930175781ZM555.3647092413903 150.410390625Q549.9935373663902 150.410390625 546.9852756476403 148.46724344960546Q543.9770139288903 146.5240962742109 542.6015842413904 143.2213398109841Q541.2261545538903 139.91858334775725 540.8709592413902 135.8126050672393Q540.5157639288902 131.7066267867214 540.4582834601403 127.32348233026616Q540.4008029913903 122.94033787381093 539.9959201788903 118.834359593293Q539.5910373663903 114.72838131277507 538.1711936163903 111.42257875765675Q536.7513498663902 108.11677620253843 533.6160946142429 106.17183553378722Q530.4808393620956 104.226894865036 524.9601867059516 104.226894865036H507.5631684827805V103.66621493339538H528.5709592413903Q537.2574858999253 103.66621493339538 542.3669999659062 106.12868906736372Q547.4765140318871 108.59116320133208 550.0091662406921 112.6351408624649Q552.5418184494972 116.67911852359771 553.3822531354427 121.5244338440895Q554.2226878213883 126.3697491645813 554.2641359221935 131.21506448507307Q554.3055840229988 136.06037980556488 554.4515029489994 140.1043574666977Q554.597421875 144.1483351278305 555.7313017642498 146.61080926179886Q556.8651816534997 149.0732833957672 559.9933438014984 149.0732833957672Q561.9133438014985 149.0732833957672 563.547620881796 148.65501339554785Q565.1818979620934 148.23674339532852 566.424618678093 147.63674339532852L566.7693967413903 148.41855102539063Q565.3293967413903 149.19855102539063 562.3961526393891 149.80447082519532Q559.4629085373879 150.410390625 555.3647092413903 150.410390625Z M632.2299951171875 59.75999999999999V148.85977661132813H646.5534593701364V149.76H619.2800000000001V148.85977661132813H631.2920446777345V60.66022338867187H619.2800000000001V59.75999999999999ZM703.7200722789764 59.75999999999999V60.66022338867187H691.1027929949761V150.95999999999998H689.9183238545097L631.6022641730309 59.75999999999999H646.7739357781411L690.1821218395233 129.36758795499802V60.65965773786046H676.0384166455269V59.75999999999999Z" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0M2U1NzIwMy1jOTM3LTRiMGItOWU4Yi04NGE4Y2JlY2U4MmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLn5yut+ZCnYFUh2hF0Ql1cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOWUwZTY2OS1hMjUwLTQ2NTMtYmEzNi1iOWQ3ZDJkNDA0NTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon//lH3tVtHvCamjMe4vy4AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUa7/puQkzUACk8REyy9OMMwj7q+8DiiKo848r4ujRYqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAYqPW95jPrlqqX+oCHddV4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINZ/kzQzfdvmDoto2Ua6ygXd4yT1Xcy//h+2ATS0rP7SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzZTU3MjAzLWM5MzctNGIwYi05ZThiLTg0YThjYmVjZTgyYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcyNjA5Y2JkLTI0OGItNDFhMC04ZTY2LTc5MDgzMmZhN2Y1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBRrv+m5CTNQAKTxETLL04wzCPur7wOKIqjzjyvi6NFiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIdEllWkG4LjUDO38wC0tfiK7JA/QKrqxtXZ2PzQFAb6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3Ruh8u/DzLQbsvNzd4yGldqhipUN+f/Kbp0NZSAp4Ot0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHoUAJyCiJp8PaHCo2/BlXNNlsh8PumeW4E6icLKG4UqV91gAqBRt6cISxvFhFkn4dnBUOTaLTMDxTo1vRohuTo=</c2pa:manifest></metadata></svg></a><p class="line" style="margin-top:26px" data-t="fLine">Draußen Schnee. Drinnen Feuer.</p></div>
+  <nav class="fnav" aria-label="Footer"><a href="#rooms" data-t="navRooms">Rooms</a><a href="#spa" data-t="navSpa">Spa &amp; Recovery</a><a href="#stories" data-t="navStories">Stories</a><a href="#book" data-t="book">Book</a></nav>
+  <div><p data-t="fInfo">Alpine spa &amp; recovery at 1,780 m.<br>28 rooms, adults only from 16.<br>Open through the winter.</p></div>
+ </div>
+ <div class="fbot"><span>© 2026 Firn · Alpine Spa &amp; Recovery</span><span data-t="fLegal">Imprint · Privacy · Terms</span></div>
+</footer>
+
+<div class="dock glass css" id="dock"><a rel="noopener" target="_blank" href="https://calendar.app.google/KugJdBdkAysxdA6m8"><span class="av"><img src="i/felipe.webp" width="44" height="44" alt=""><i></i></span><span class="dl" data-t="dockB">1:1 Call with Felipe</span></a></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const SRC={"N": 777, "R": [[0, 216], [217, 432], [433, 559], [560, 776]], "hi": ["film/hi-0.zip", "film/hi-1.zip", "film/hi-2.zip", "film/hi-3.zip", "film/hi-4.zip", "film/hi-5.zip", "film/hi-6.zip"], "mid": ["film/mid-0.zip", "film/mid-1.zip", "film/mid-2.zip", "film/mid-3.zip", "film/mid-4.zip"], "lo": ["film/lo-0.zip", "film/lo-1.zip", "film/lo-2.zip", "film/lo-3.zip"]};
+const RM=false; // effects stay on by design
+const hasG=!!window.gsap;if(hasG){gsap.registerPlugin(ScrollTrigger,SplitText)}
+
+/* ---------- copy ---------- */
+const CH={en:[
+ {w:'Arrive',k:'01 · Arrive',t:'The road ends in the snow.',p:'A remote valley at 1,780 m, the house lit long before you reach it. Leave the car below, the evening starts here.',b:'Check dates',h:'#book',s:'Blue hour',f:[['1,780 m','Altitude'],['28','Rooms'],['16+','Adults only']]},
+ {w:'Suite',k:'02 · Firn Suite',t:'Wake up to the face.',p:'64 m² in the corner of the house: an open fire, a granite bath, your own sauna and a wall of glass onto the summits.',b:'Book this suite',h:'#rooms',m:'2 guests · from 3 nights',s:'First light',f:[['64 m²','Size'],['Fire','Open granite'],['Sauna','Private larch']]},
+ {w:'Pool',k:'03 · Sky Pool',t:'Warm water, cold air.',p:'The pool runs out through the glass to an infinity edge above the valley. At sunrise the mountain lies in the water.',b:'Check dates',h:'#book',s:'Sunrise 07:58',f:[['Infinity','Edge'],['Warm','Water'],['−8 °C','Air']]},
+ {w:'Garden',k:'04 · Recovery Garden',t:'Cold. Heat. Rest.',p:'Four sauna huts, a steaming pool and a wooden tub of ice water in the snow. Repeat until the day goes quiet.',b:'See the ritual',h:'#spa',s:'Late morning',f:[['4','Sauna huts'],['Ice','Tub'],['Steam','Pool']]}],
+de:[
+ {w:'Ankunft',k:'01 · Ankommen',t:'Die Straße endet im Schnee.',p:'Ein abgelegenes Tal auf 1.780 m, das Haus leuchtet lange bevor du es erreichst. Das Auto bleibt unten, der Abend beginnt hier.',b:'Termine prüfen',h:'#book',s:'Blaue Stunde',f:[['1.780 m','Höhe'],['28','Zimmer'],['16+','Nur Erwachsene']]},
+ {w:'Suite',k:'02 · Firn Suite',t:'Aufwachen vor der Wand.',p:'64 m² in der Ecke des Hauses: offenes Feuer, eine Granitwanne, eine eigene Sauna und eine Glaswand zu den Gipfeln.',b:'Diese Suite buchen',h:'#rooms',m:'2 Gäste · ab 3 Nächten',s:'Erstes Licht',f:[['64 m²','Größe'],['Feuer','Offener Granit'],['Sauna','Eigene Lärche']]},
+ {w:'Pool',k:'03 · Sky Pool',t:'Warmes Wasser, kalte Luft.',p:'Der Pool läuft durch das Glas hinaus bis zur Infinity-Kante über dem Tal. Bei Sonnenaufgang liegt der Berg im Wasser.',b:'Termine prüfen',h:'#book',s:'Sonnenaufgang 07:58',f:[['Infinity','Kante'],['Warm','Wasser'],['−8 °C','Luft']]},
+ {w:'Garten',k:'04 · Recovery Garden',t:'Kälte. Wärme. Ruhe.',p:'Vier Saunahütten, ein dampfender Pool und ein Holzbottich mit Eiswasser im Schnee. Wiederholen, bis der Tag still wird.',b:'Zum Ritual',h:'#spa',s:'Später Vormittag',f:[['4','Saunahütten'],['Eis','Bottich'],['Dampf','Pool']]}]};
+const INTRO={en:{w:'Firn',k:'Alpine spa & recovery · 1,780 m',t:'Snow outside.<br>Fire inside.',a:'Arrival',ad:'18 Jan',n:'Nights',nd:'3',g:'Guests',gd:'2 adults',b:'Check availability',s:'Adults only · 28 rooms',f:[['−8 °C','Today'],['84 cm','Snow'],['07:58','Sunrise']]},
+ de:{w:'Firn',k:'Alpines Spa & Erholung · 1.780 m',t:'Draußen Schnee.<br>Drinnen Feuer.',a:'Anreise',ad:'18. Jan',n:'Nächte',nd:'3',g:'Gäste',gd:'2 Erwachsene',b:'Verfügbarkeit prüfen',s:'Nur Erwachsene · 28 Zimmer',f:[['−8 °C','Heute'],['84 cm','Schnee'],['07:58','Sonnenaufgang']]}};
+const RIT={en:[['Cold','The ice tub','A wooden tub of ice water set into the snow. Two minutes, breathe slowly, then out.'],['Heat','Larch saunas','Four wood-fired larch sauna huts in the garden. Water on the stones, then the snow.'],['Rest','The quiet room','A quiet room, a fire and a pot of tea. Nothing to do until dinner.'],['Warm water','Sky Pool','The pool runs out through the glass to an infinity edge above the valley.'],['Repeat','Recovery Garden','A steaming pool between the huts. Repeat until the day goes quiet.']],
+ de:[['Kälte','Der Eisbottich','Ein Holzbottich mit Eiswasser im Schnee. Zwei Minuten, langsam atmen, dann raus.'],['Wärme','Lärchensaunen','Vier holzbefeuerte Saunahütten aus Lärche im Garten. Wasser auf die Steine, dann in den Schnee.'],['Ruhe','Der stille Raum','Ein stiller Raum, ein Feuer und eine Kanne Tee. Nichts zu tun bis zum Abendessen.'],['Warmes Wasser','Sky Pool','Der Pool läuft durch das Glas hinaus bis zur Infinity-Kante über dem Tal.'],['Wiederholen','Recovery Garden','Ein dampfender Pool zwischen den Hütten. Wiederholen, bis der Tag still wird.']]};
+const RIMG=['i/r-cold.webp','i/r-heat.webp','i/r-rest.webp','i/r-pool.webp','i/r-garden.webp'];
+const T={de:{navRooms:"Zimmer",navSpa:"Spa & Erholung",navStories:"Geschichten",book:"Buchen",tag:"Alpines Spa & Erholung<br>Nur Erwachsene · 28 Zimmer",
+r1:"Ankommen",r2:"Firn Suite",r3:"Sky Pool",r4:"Recovery Garden",dAlt:"Höhe",dTemp:"Heute",dSnow:"Schnee",dSun:"Sonnenaufgang",scroll:"Scrollen zum Ankommen",loading:"Film wird geladen",
+vT1:"Irgendwo in den Ostalpen",vT2:"Zwei Gipfel, ein Haus",vL1:"Das letzte Haus<br>am Ende<br>der Straße",vL2:"Lärche · Granit<br>Feuer · Schnee",vH:"Wo die Straße endet, beginnt die Stille.",vP:"Firn liegt allein unter zwei Gipfeln, ein kurzer Weg von dort, wo das Auto bleibt. Achtundzwanzig Zimmer, ein langer Tisch und ein Garten voller Saunen im Schnee.",
+vRooms:"Zimmer",vGuests:"Gäste",vGuestsB:"Erwachsene ab 16",vSeason:"Saison",vSeasonB:"Den ganzen Winter offen",vMapS:"ZWEI GIPFEL",vB1:"Draußen Schnee. Drinnen Feuer.",vB2:"Den ganzen Winter offen · Nur Erwachsene",vAlt:"Luftbild eines verschneiten Massivs über einem Wald, das Hotel klein zwischen den Bäumen, Dampf steigt auf",
+spaEy:"Spa & Erholung",spaH:"Kälte. Wärme. Ruhe.",roomEy:"Zimmer · 02",suiteH:"Die Firn Suite",suiteP:"Die Ecke des Hauses, gemacht für langsame Morgen. Dunkle Lärche, alte Eiche und Granit, und der Berg füllt die ganze Südwand.",
+sAlt:"Ein Gast im weißen Bademantel an der Glaswand der Suite, Blick auf die Gipfel im ersten Licht",sCap:"07:58 · Erstes Licht an der Wand",
+f1a:"Größe",f2a:"Feuer",f2b:"Offener Granitkamin",f3a:"Bad",f3b:"Freistehende Granitwanne, Regendusche",f4a:"Sauna",f4b:"Eigene Lärchensauna",f5a:"Draußen",f5b:"Balkon mit Blick auf die zwei Gipfel",f6a:"Gäste",m2:"2 Gäste · ab 3 Nächten",
+planT:"Grundriss",planEy:"Grundriss · 64 m²",planH:"Die Suite von oben",planP:"Die Ecke des Hauses, Glas an zwei Seiten. Die kupferne Linie ist der Kameraweg von Kapitel 02 im Film oben. Jede Zahl ist ein Halt auf dem Weg.",planT2:"Die Firn Suite · Ebene 2",kGlass:"Glas",kCam:"Kameraweg im Film",kWall:"Wände",planPlay:"Den Weg im Film ansehen",planSwipe:"Wischen für die ganze Suite →",pl1:"Kamin",pl1s:"Offener Granitkamin mit Holznische",pl2:"Tee am Glas",pl2s:"Ledersessel, Eichentisch, erstes Licht",pl3:"Die Glaswand",pl3s:"Acht Meter Glas zu den zwei Gipfeln",pl4:"Bett",pl4s:"Kingsize, mit Blick auf den Berg",pl5:"Granitwanne",pl5s:"Freistehend, in der Glasecke",pl6:"Sauna",pl6s:"Private Lärchensauna mit Glasfront",pl7:"Regendusche",pl7s:"Neben der Sauna, für den kalten Teil",pl8:"Balkon",pl8s:"Bank mit Schaffellen, Holz für den Kamin",phFire:"KAMIN",phTea:"TEE AM GLAS",phGlass:"DIE GLASWAND",phBed:"BETT",phBath:"GRANITWANNE",phSauna:"SAUNA",phShower:"REGENDUSCHE",phBalc:"BALKONBANK",plBalc:"BALKON · 16 M²",plGlass:"GLASWAND",plSouth:"SÜDEN · ZWEI GIPFEL",plEntry:"EINGANG",plWard:"SCHRANK",plWC:"WC",plCam:"FILM · KAP. 02",dim8:"8,00 M",dim2:"2,00 M",planAlt:"Grundriss der Firn Suite: Kamin, Tee am Glas, Bett, Granitwanne, Sauna, Regendusche, Schrank, WC und Balkon, mit dem Kameraweg des Films",pFire:"KAMIN",pBed:"BETT",pBath:"WANNE",pSauna:"SAUNA",pSit:"SITZECKE",pGlass:"GLASWAND",pBalc:"BALKON",
+bookSuite:"Diese Suite buchen",ritual:"Zum Ritual",galT:"In der Suite",g1:"Feuer, Sauna, Glas",g2:"Die Wanne am Fenster",g3:"Tee vor dem Frühstück",
+v1Alt:"Die Suite mit Kamin, Sauna und Glaswand",v2Alt:"Das Bett mit Blick zum Fenster, die Granitwanne dampft",v3Alt:"Ledersessel und Teekanne am Fenster, Schnee auf dem Balkon",
+dinEy:"Geschichten · Abendessen",dinH:"Abendessen am Feuer.",dinP:"Ein langer Eichentisch, das, was das Tal im Winter hergibt, und kein anderer Ort, an dem man sein müsste.",dAltImg:"Ein langer Eichentisch am Kamin, Weingläser und ein dampfender Topf, draußen Schnee",
+df1a:"Tisch",df1b:"Einer, lang, Eiche",df2a:"Küche",df2b:"Was das Tal im Winter hergibt",df3a:"Dresscode",df3b:"Was warm hält",
+bookEy:"Winter auf 1.780 m",bookH:"Komm hinauf, bevor der Schnee schmilzt.",bookP:"28 Zimmer, Erwachsene ab 16, den ganzen Winter geöffnet.",fArr:"Anreise",fNights:"Nächte",fGuests:"Gäste",avail:"Verfügbarkeit prüfen",
+bookNote:"Danke. Wir prüfen diese Daten und melden uns innerhalb eines Tages.",
+fLine:"Snow outside. Fire inside.",fInfo:"Alpines Spa & Erholung auf 1.780 m.<br>28 Zimmer, Erwachsene ab 16.<br>Den ganzen Winter geöffnet.",fLegal:"Impressum · Datenschutz · AGB",dockB:"1:1-Call mit Felipe"}};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);document.querySelectorAll('[data-ta]').forEach(e=>EN[e.dataset.ta]=e.getAttribute('alt')||e.getAttribute('aria-label'));
+let lang='en';
+
+/* ---------- stage geometry ---------- */
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});
+const N=SRC.N,R=SRC.R,B=[R[0][0],R[1][0],R[2][0],R[3][0],N-1];
+let W=0,H=0,D=1,F={x:0,y:0,w:0,h:0};
+const small=document.createElement('canvas'),sctx=small.getContext('2d');
+function geom(){W=innerWidth;H=stage.clientHeight;D=Math.min(devicePixelRatio||1,2);
+ cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ if(W>900){const fx=Math.round(Math.max(270,W*.22));F={x:fx,y:18,w:W-fx-18,h:H-36}}else{F={x:10,y:10,w:W-20,h:H-20}}
+ const s=stage.style;s.setProperty('--fx',F.x+'px');s.setProperty('--fy',F.y+'px');s.setProperty('--fw',F.w+'px');s.setProperty('--fh',F.h+'px');s.setProperty('--sw',W+'px');s.setProperty('--sh',H+'px');
+ const ws=W>900?Math.min(W*.14,H*.3):Math.min(W*.24,H*.16);s.setProperty('--ws',ws+'px');
+ s.setProperty('--wx',(W>900?F.x-ws*.82:F.x+16)+'px');s.setProperty('--wy',(W>900?F.y+Math.max(F.h*.17,160):F.y+86)+'px');
+ small.width=Math.max(40,Math.round(W/14));small.height=Math.max(24,Math.round(H/14));
+ clipWord();placeLenses();dirty=true}
+
+/* split word: solid inside the frame, faint outside */
+const word=document.getElementById('word'),wo=word.querySelector('.wo'),wi=word.querySelector('.wi');
+function clipWord(){const r=word.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+ const t=F.y-(r.top-sr.top),l=F.x-(r.left-sr.left),b=(r.bottom-sr.top)-(F.y+F.h),rt=(r.right-sr.left)-(F.x+F.w);
+ word.style.setProperty('--clip',`inset(${t}px ${rt}px ${b}px ${l}px round 26px)`)}
+
+/* ---------- frames ---------- */
+const lite=innerWidth<820||(navigator.connection&&navigator.connection.saveData);
+const px=innerWidth*Math.min(devicePixelRatio||1,2);
+const tier=lite?'lo':(px>1700?'hi':'mid'),CACHE=tier==='hi'?44:tier==='mid'?60:32;
+const blobs=new Array(N).fill(null),bmp=new Map(),pending=new Set();
+let cur=0,target=0,dirty=true,last=performance.now();
+function unzip(buf){const v=new DataView(buf),out=[];let o=0;
+ while(o+30<=buf.byteLength&&v.getUint32(o,true)===0x04034b50){const sz=v.getUint32(o+18,true),nl=v.getUint16(o+26,true),xl=v.getUint16(o+28,true);
+  const name=new TextDecoder().decode(new Uint8Array(buf,o+30,nl));out.push([parseInt(name,10),new Blob([new Uint8Array(buf,o+30+nl+xl,sz)],{type:'image/webp'})]);o+=30+nl+xl+sz}
+ return out}
+async function getBundle(url,onp){const r=await fetch(url);const tot=+r.headers.get('content-length')||0;
+ if(!r.body||!tot)return await r.arrayBuffer();
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(got/tot)}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return all.buffer}
+const load=document.getElementById('load'),pct=document.getElementById('pct'),poster=document.getElementById('poster');
+(async()=>{const L=SRC[tier];for(let k=0;k<L.length;k++){
+ const buf=await getBundle(L[k],k===0?f=>{pct.textContent=Math.round(f*100)}:null);
+ for(const [i,b] of unzip(buf))blobs[i]=b;
+ if(k===0){load.classList.add('off');dirty=true;want()}}})().catch(e=>{console.error(e);load.classList.add('off')});
+function want(){const c=Math.round(cur),dir=target>=cur?1:-1,list=[c];for(let d=1;d<CACHE/2;d++)list.push(c+d*dir,c-d*dir);
+ for(const j of list){if(j<0||j>=N||!blobs[j]||bmp.has(j)||pending.has(j))continue;if(pending.size>5)break;
+  pending.add(j);createImageBitmap(blobs[j]).then(b=>{pending.delete(j);bmp.set(j,b);evict();dirty=true}).catch(()=>pending.delete(j))}}
+function evict(){if(bmp.size<=CACHE)return;const ks=[...bmp.keys()].sort((a,b)=>Math.abs(b-cur)-Math.abs(a-cur));while(bmp.size>CACHE){const k=ks.shift();bmp.get(k).close();bmp.delete(k)}}
+function nearest(i){for(let d=0;d<N;d++){if(bmp.has(i-d))return i-d;if(bmp.has(i+d))return i+d}return -1}
+
+/* ---------- drawing (shared by the three glass scenes) ---------- */
+function cover(c,img,x,y,w,h){const iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function blurBg(c,cw,ch,imgs,sm,sc){sc.globalAlpha=1;for(const [im,a] of imgs){if(!im)continue;sc.globalAlpha=a;cover(sc,im,0,0,sm.width,sm.height)}sc.globalAlpha=1;
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(sm,0,0,cw,ch);c.fillStyle='rgba(15,24,29,.42)';c.fillRect(0,0,cw,ch)}
+function framed(c,d,fr,imgs,rad){c.save();rr(c,fr.x*d,fr.y*d,fr.w*d,fr.h*d,rad*d);c.clip();for(const [im,a] of imgs){if(!im)continue;c.globalAlpha=a;cover(c,im,fr.x*d,fr.y*d,fr.w*d,fr.h*d)}c.globalAlpha=1;c.restore();
+ c.strokeStyle='rgba(233,237,240,.38)';c.lineWidth=1*d;rr(c,fr.x*d+.5,fr.y*d+.5,fr.w*d-1,fr.h*d-1,rad*d);c.stroke()}
+function grid(c,d,cw,ch,fr,p){c.strokeStyle='rgba(233,237,240,.13)';c.lineWidth=1;
+ const xs=[fr.x+fr.w*.34,fr.x+fr.w*.67],ys=[fr.y+fr.h*.62];c.beginPath();
+ for(const x of xs){c.moveTo(Math.round(x*d)+.5,0);c.lineTo(Math.round(x*d)+.5,ch)}for(const y of ys){c.moveTo(0,Math.round(y*d)+.5);c.lineTo(cw,Math.round(y*d)+.5)}c.stroke();
+ c.strokeStyle='rgba(233,237,240,.6)';c.beginPath();for(const x of xs)for(const y of ys){const X=x*d,Y=y*d,s=5*d;c.moveTo(X-s,Y);c.lineTo(X+s,Y);c.moveTo(X,Y-s);c.lineTo(X,Y+s)}c.stroke();
+ if(W>900){const cx=(fr.x+fr.w-60)*d,cy=(fr.y+fr.h*.5)*d;c.strokeStyle='rgba(159,201,209,.32)';c.lineWidth=1*d;
+  for(const r of [.2,.33]){c.beginPath();c.arc(cx,cy,fr.h*r*d*(1+p*.06),0,Math.PI*2);c.stroke()}
+  c.setLineDash([2*d,6*d]);c.beginPath();c.arc(cx,cy,fr.h*.44*d,-Math.PI/2+p*2,Math.PI*1.1+p*2);c.stroke();c.setLineDash([])}}
+let LG0=null;
+function drawFilm(i0,f,p){const a=nearest(i0);if(a<0)return false;const A=bmp.get(a),Bm=(a===i0&&f>.02&&bmp.has(i0+1))?bmp.get(i0+1):null;
+ const imgs=Bm?[[A,1],[Bm,f]]:[[A,1]];
+ ctx.fillStyle='#0f181d';ctx.fillRect(0,0,cv.width,cv.height);
+ blurBg(ctx,cv.width,cv.height,imgs,small,sctx);
+ framed(ctx,D,F,imgs,26);grid(ctx,D,cv.width,cv.height,F,p);
+ if(LG0)LG0.markChanged(cv);return true}
+
+/* ---------- chapter UI ---------- */
+const card=document.getElementById('gCard'),ci=document.getElementById('ci'),facts=document.getElementById('facts'),wsub=document.getElementById('wsub').querySelector('span');
+const idxB=[...document.querySelectorAll('#idx button')],lenses=[...document.querySelectorAll('.lens')],hint=document.getElementById('hint'),prog=document.getElementById('prog');
+let chap=-2,splits=[];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function cardHTML(c){if(c<0){const I=INTRO[lang];return `<p class="k cap">${esc(I.k)}</p><h1>${I.t}</h1>
+ <div class="bk"><label><span>${esc(I.a)}</span><b>${esc(I.ad)}</b></label><label><span>${esc(I.n)}</span><b>${esc(I.nd)}</b></label><label><span>${esc(I.g)}</span><b>${esc(I.gd)}</b></label><a class="btn" href="#book">${esc(I.b)}</a></div>`}
+ const C=CH[lang][c];return `<p class="k cap">${esc(C.k)}</p><h2>${esc(C.t)}</h2><p>${esc(C.p)}</p><div class="row"><a class="btn" href="${C.h}">${esc(C.b)}</a>${C.m?`<span class="meta">${esc(C.m)}</span>`:''}</div>`}
+function setWord(txt){splits.forEach(s=>s.revert());splits=[];wo.textContent=txt;wi.textContent=txt;
+ if(hasG&&!RM){const a=new SplitText(wo,{type:'chars',charsClass:'ch'}),b=new SplitText(wi,{type:'chars',charsClass:'ch'});splits=[a,b];
+  const o={yPercent:105,opacity:0,rotate:4},t={yPercent:0,opacity:1,rotate:0,duration:1.1,ease:'expo.out',stagger:.045};
+  gsap.fromTo(a.chars,o,t);gsap.fromTo(b.chars,o,t)}
+ requestAnimationFrame(clipWord)}
+function setChapter(c,force){if(c===chap&&!force)return;chap=c;
+ const C=c<0?INTRO[lang]:CH[lang][c];setWord(C.w);wsub.textContent=C.s;
+ card.classList.toggle('intro',c<0);ci.innerHTML=cardHTML(c);
+ facts.innerHTML=C.f.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ if(hasG&&!RM){gsap.from(ci.children,{y:22,opacity:0,duration:.8,ease:'power3.out',stagger:.07});gsap.from(facts.children,{x:20,opacity:0,duration:.7,ease:'power3.out',stagger:.08});gsap.from(wsub.parentNode,{x:-24,opacity:0,duration:.8,ease:'power3.out'})}
+ idxB.forEach((b,i)=>b.classList.toggle('on',i===Math.max(0,c)));lenses.forEach((b,i)=>b.classList.toggle('on',i===c));placeLenses()}
+function placeLenses(){const big=W>1300?96:84,sm=54,gap=16;const act=Math.max(0,chap);const tot=big+sm*3+gap*3;
+ const top=F.y+100;let bot=H-132-200-24;const fit=bot-top>=tot;stage.classList.toggle('nofacts',!fit);if(!fit)bot=H-120;
+ let y=Math.max(top,top+(bot-top-tot)/2);
+ lenses.forEach((b,i)=>{const s=i===act?big:sm;b.style.setProperty('--ls',s+'px');b.style.top=y+'px';y+=s+gap})}
+function goCh(i){const r=document.getElementById('top').getBoundingClientRect(),span=r.height-innerHeight;const p=(i+.42)/4;go(scrollY+r.top+span*p)}
+idxB.concat(lenses).forEach(b=>b.addEventListener('click',()=>goCh(+b.dataset.ch)));
+
+/* ---------- scroll loop ---------- */
+const film=document.getElementById('top'),hdr=document.getElementById('hdr'),dock=document.getElementById('dock');
+function prog01(){const r=film.getBoundingClientRect(),span=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
+function fmap(p){const x=Math.min(3.9999,p*4),c=Math.floor(x);return B[c]+(x-c)*(B[c+1]-B[c])}
+const dwell={arrive:0,suite:0,pool:0,garden:0},names=Object.keys(dwell);window.__dwell=dwell;
+function frame(t){const dt=Math.min(.1,(t-last)/1000);last=t;
+ const p=prog01(),ip=Math.min(1,p/.035);target=fmap(p);
+ const c=p<.03?-1:Math.min(3,Math.floor(p*4));setChapter(c);if(c>=0&&p<1)dwell[names[c]]+=dt;
+ hint.classList.toggle('off',p>.01);prog.style.setProperty('--p',p);
+ const past=film.getBoundingClientRect().bottom<innerHeight*.5;hdr.classList.toggle('on',past);
+ const br=bsec.getBoundingClientRect(),inBook=W<=900&&br.top<innerHeight*.7&&br.bottom>0;
+ dock.classList.toggle('on',W>900?(p>.03||past):(past&&!inBook));
+ const dpos=W>900&&!past?44:16;dock.style.setProperty('--dr',dpos+'px');dock.style.setProperty('--db',dpos+'px');
+ const k=1-Math.pow(.0008,dt),nc=cur+(target-cur)*k;
+ if(Math.abs(nc-cur)>1e-3||dirty){cur=Math.abs(target-nc)<.15?target:nc;want();
+  const rest=cur===target,i0=rest?Math.round(cur):Math.floor(cur),f=rest?0:cur-i0;
+  if(drawFilm(i0,f,p)){poster.classList.add('off');dirty=false}}
+ requestAnimationFrame(frame)}
+
+/* ---------- ritual scene ---------- */
+const cv2=document.getElementById('cv2'),c2=cv2.getContext('2d',{alpha:false}),rst=document.getElementById('rstage'),rsec=document.getElementById('spa');
+const sm2=document.createElement('canvas'),s2=sm2.getContext('2d');
+const rIm=RIMG.map(s=>{const im=new Image();im.decoding='async';im.src=s;im.onload=()=>{rDirty=true};return im});
+let RF={x:0,y:0,w:0,h:0},rAct=0,rFrom=0,rMix=1,rDirty=true,LG1=null,W2=0,H2=0;
+const rnum=document.getElementById('rnum');rnum.innerHTML=RIMG.map((_,i)=>`<span>0${i+1}</span>`).join('');
+const g1=document.getElementById('g1');
+const rth=RIMG.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='glass rth';b.innerHTML=`<img src="${s}" alt="">`;b.setAttribute('aria-label',RIT.en[i][1]);b.addEventListener('click',()=>{const r=rsec.getBoundingClientRect(),span=r.height-innerHeight;go(scrollY+r.top+span*((i+.5)/5))});g1.appendChild(b);return b});
+function rGeom(){W2=innerWidth;H2=rst.clientHeight;cv2.width=Math.round(W2*D);cv2.height=Math.round(H2*D);
+ if(W2>900){const w=Math.min(W2*.46,H2*.9);RF={x:Math.round(W2*.36),y:Math.round(H2*.12),w:Math.round(w),h:Math.round(H2*.76)}}else{RF={x:12,y:Math.round(H2*.36),w:W2-24,h:Math.round(H2*.6)}}
+ const s=rst.style;s.setProperty('--rx',RF.x+'px');s.setProperty('--ry',RF.y+'px');s.setProperty('--rw',RF.w+'px');s.setProperty('--rhh',RF.h+'px');s.setProperty('--rh',H2+'px');
+ sm2.width=Math.max(40,Math.round(W2/14));sm2.height=Math.max(24,Math.round(H2/14));placeTh();rDirty=true}
+function placeTh(){const mob=W2<=900,big=mob?64:110,sm=mob?40:58,gap=mob?10:18;
+ if(mob){let x=12;rth.forEach((b,i)=>{const s=i===rAct?big:sm;b.style.setProperty('--ts',s+'px');b.style.top=(RF.y-big-14+(big-s)/2)+'px';b.style.right='auto';b.style.left=x+'px';x+=s+gap});return}
+ const tot=big+sm*4+gap*4;let y=H2/2-tot/2;rth.forEach((b,i)=>{const s=i===rAct?big:sm;b.style.setProperty('--ts',s+'px');b.style.top=y+'px';b.style.right=`calc(clamp(18px,3.4vw,52px) + ${(110-s)/2}px)`;y+=s+gap})}
+function rDraw(){const A=rIm[rAct],P=rIm[rFrom];const imgs=[[P.complete&&P.naturalWidth?P:null,1],[A.complete&&A.naturalWidth?A:null,rMix]];
+ c2.fillStyle='#0f181d';c2.fillRect(0,0,cv2.width,cv2.height);blurBg(c2,cv2.width,cv2.height,imgs,sm2,s2);framed(c2,D,RF,imgs,26);
+ c2.strokeStyle='rgba(233,237,240,.13)';c2.lineWidth=1;c2.beginPath();const y=Math.round((RF.y+RF.h*.5)*D)+.5;c2.moveTo(0,y);c2.lineTo(cv2.width,y);const x=Math.round((RF.x+RF.w)*D)+.5;c2.moveTo(x,0);c2.lineTo(x,cv2.height);c2.stroke();
+ if(W2>900){c2.strokeStyle='rgba(159,201,209,.3)';c2.lineWidth=D;const cx=(RF.x+RF.w)*D,cy=(RF.y+RF.h*.5)*D;for(const r of [.3,.48]){c2.beginPath();c2.arc(cx,cy,RF.h*r*D,0,Math.PI*2);c2.stroke()}}
+ if(LG1)LG1.markChanged(cv2)}
+const rK=document.getElementById('rK'),rH=document.getElementById('rH'),rP=document.getElementById('rP');
+function rText(){const it=RIT[lang][rAct];rK.textContent=`0${rAct+1} · ${it[0]}`;rH.textContent=it[1];rP.textContent=it[2]}
+function rSet(i){if(i===rAct)return;rFrom=rAct;rAct=i;rMix=0;rText();placeTh();
+ [...rnum.children].forEach((s,k)=>s.classList.toggle('on',k===i));
+ if(hasG&&!RM){gsap.to({v:0},{v:1,duration:.9,ease:'power2.inOut',onUpdate(){rMix=this.targets()[0].v;rDirty=true}});gsap.from([rK,rH,rP],{y:16,opacity:0,stagger:.06,duration:.6,ease:'power3.out'})}else{rMix=1;rDirty=true}}
+rnum.children[0].classList.add('on');rText();
+function rLoop(){const r=rsec.getBoundingClientRect(),span=r.height-innerHeight;const p=Math.min(.9999,Math.max(0,-r.top/span));
+ if(r.top<innerHeight&&r.bottom>0){rSet(Math.floor(p*5));if(rDirty){rDraw();rDirty=false}}requestAnimationFrame(rLoop)}
+
+/* ---------- book scene ---------- */
+const cv3=document.getElementById('cv3'),c3=cv3.getContext('2d',{alpha:false}),bsec=document.getElementById('book');let LG2=null;
+const kImg=new Image();kImg.src='i/key.webp';kImg.onload=()=>bDraw();
+function bDraw(){const w=innerWidth,h=bsec.clientHeight;cv3.width=Math.round(w*D);cv3.height=Math.round(h*D);c3.fillStyle='#0f181d';c3.fillRect(0,0,cv3.width,cv3.height);
+ if(kImg.naturalWidth){cover(c3,kImg,0,0,cv3.width,cv3.height);const g=c3.createLinearGradient(0,0,cv3.width,0);g.addColorStop(0,'rgba(15,24,29,.82)');g.addColorStop(.6,'rgba(15,24,29,.25)');g.addColorStop(1,'rgba(15,24,29,.1)');c3.fillStyle=g;c3.fillRect(0,0,cv3.width,cv3.height)}
+ if(LG2)LG2.markChanged(cv3)}
+const fd=document.getElementById('fDate');{const d=new Date();d.setDate(d.getDate()+30);fd.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+document.getElementById('bform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('bnote').hidden=false});
+
+/* gallery */
+const track=document.getElementById('track');
+function gStep(d){const f=track.querySelector('figure');track.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})}
+document.getElementById('gPrev').addEventListener('click',()=>gStep(-1));document.getElementById('gNext').addEventListener('click',()=>gStep(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gStep(-1)}});
+
+/* suite split word */
+const sword=document.getElementById('sword'),sfig=document.getElementById('sfig');
+function clipSuite(){const r=sword.getBoundingClientRect(),f=sfig.getBoundingClientRect();
+ sword.style.setProperty('--clip',`inset(${f.top-r.top}px ${r.right-f.right}px ${r.bottom-f.bottom}px ${f.left-r.left}px round 26px)`)}
+
+/* ---------- language ---------- */
+function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='de'?T.de:EN;headSplits.forEach(x=>x.revert());headSplits=[];
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});
+ document.querySelectorAll('[data-ta]').forEach(e=>{const v=d[e.dataset.ta];if(v==null)return;e.hasAttribute('alt')?e.setAttribute('alt',v):e.setAttribute('aria-label',v)});
+ document.querySelectorAll('[data-n=alt]').forEach(e=>e.textContent=l==='de'?'1.780 m':'1,780 m');
+ document.querySelectorAll('[data-lang]').forEach(b=>b.innerHTML=l==='de'?'EN / <b>DE</b>':'<b>EN</b> / DE');
+ setChapter(chap,true);rText();setupSplits()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(lang==='en'?'de':'en')));
+
+/* ---------- smooth scroll (Lenis) ---------- */
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:0},autoRaf:false});
+ if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+function go(y){lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})}
+
+/* ---------- scroll effects (GSAP) ---------- */
+let headSplits=[];
+function setupSplits(){if(!hasG||RM)return;headSplits.forEach(s=>s.revert());headSplits=[];
+ document.querySelectorAll('.split').forEach(el=>{headSplits.push(SplitText.create(el,{type:'lines,words',mask:'lines',linesClass:'ln2',autoSplit:true,
+  onSplit(self){return gsap.from(self.words,{yPercent:110,opacity:0,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}})}}))})}
+function setupScroll(){if(!hasG||RM)return;
+ gsap.fromTo('#vbg',{yPercent:-6,scale:1.14},{yPercent:6,scale:1.04,ease:'none',scrollTrigger:{trigger:'#valley',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.fromTo('#vbig',{letterSpacing:'.3em',yPercent:20,opacity:0},{letterSpacing:'.02em',yPercent:-8,opacity:1,ease:'none',scrollTrigger:{trigger:'#valley',start:'top 80%',end:'center center',scrub:true}});
+ gsap.from('.vr>div,.vl>*',{x:i=>i%2?30:-30,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#valley',start:'top 40%'}});
+ gsap.fromTo('#simg',{yPercent:-9},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#sfig',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.fromTo('#sword',{xPercent:-6},{xPercent:4,ease:'none',scrollTrigger:{trigger:'#rooms',start:'top bottom',end:'bottom top',scrub:true,onUpdate:clipSuite}});
+ gsap.from('.spec li',{opacity:0,x:24,stagger:.06,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.spec',start:'top 85%'}});
+ const ptl=gsap.timeline({scrollTrigger:{trigger:'#pfig',start:'top 75%'}});
+ ptl.fromTo('#planSvg .pw path,#planSvg .pg path[pathLength],#planSvg .pw2 path',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.4,ease:'power2.inOut',stagger:.08})
+  .from('#planSvg .pg>path:not([pathLength])',{opacity:0,duration:.4,stagger:.04},'-=.6')
+  .from('#planSvg .pf>*',{opacity:0,duration:.6,stagger:.012,ease:'power1.out'},'-=.5')
+  .from('#planSvg .plab text,#planSvg .pdim',{opacity:0,duration:.6,stagger:.04},'-=.4')
+  .fromTo('#planSvg .cpath',{strokeDasharray:'0 1'},{strokeDasharray:'1 0',duration:1.6,ease:'power2.inOut'},'-=.3')
+  .from('#planSvg .cone,#planSvg .carr',{opacity:0,duration:.6,stagger:.3},'-=1.2')
+  .from('#planSvg .hs',{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(2)',stagger:.08},'-=.4');
+ gsap.from('.plist li',{opacity:0,x:-16,duration:.5,stagger:.05,scrollTrigger:{trigger:'.plist',start:'top 88%'}});
+ gsap.fromTo('#dbg',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'#stories',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from('.dfacts div',{opacity:0,y:20,stagger:.08,duration:.7,scrollTrigger:{trigger:'.dfacts',start:'top 90%'}})}
+
+/* ---------- floor plan ---------- */
+(function(){const wrap=document.getElementById('planwrap');if(!wrap)return;
+ const lis=[...wrap.querySelectorAll('.plist li')],hs=[...wrap.querySelectorAll('#planSvg .hs')];let pin=0;
+ function on(k){lis.forEach(l=>l.classList.toggle('on',l.dataset.k==k));hs.forEach(h=>h.classList.toggle('on',h.dataset.k==k))}
+ [...lis,...hs].forEach(e=>{e.addEventListener('mouseenter',()=>on(e.dataset.k));e.addEventListener('mouseleave',()=>on(pin));e.addEventListener('focus',()=>on(e.dataset.k));
+  e.addEventListener('click',()=>{pin=pin==e.dataset.k?0:e.dataset.k;on(pin)});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click()}})});
+ document.getElementById('planPlay').addEventListener('click',()=>{const r=document.getElementById('top').getBoundingClientRect(),span=r.height-innerHeight;go(scrollY+r.top+span*(1.02/4))});
+})();
+
+/* ---------- liquid glass ---------- */
+async function initGlass(){try{
+ const gl=document.createElement('canvas').getContext('webgl');if(!gl)throw new Error('no webgl');
+ const {LiquidGlass}=await import('./js/liquidglass.js');
+ const base={blurAmount:.08,refraction:.8,chromAberration:.07,edgeHighlight:.14,specular:.4,fresnel:1,distortion:0,zRadius:26,brightness:-.03,saturation:.2,shadowOpacity:.3,shadowSpread:16,shadowOffsetY:6};
+ const cfg=(el,o)=>el.dataset.config=JSON.stringify(Object.assign({},base,o));
+ cfg(document.getElementById('gNav'),{cornerRadius:28,zRadius:24,blurAmount:.05});
+ cfg(card,{cornerRadius:28,blurAmount:.14,brightness:-.06});
+ lenses.forEach(b=>cfg(b,{cornerRadius:60,zRadius:60,bevelMode:1,refraction:1,button:true,blurAmount:0}));
+ LG0=await LiquidGlass.init({root:document.getElementById('g0'),glassElements:[document.getElementById('gNav'),card,...lenses]});
+ cfg(document.getElementById('rCard'),{cornerRadius:26,blurAmount:.14,brightness:-.06});
+ rth.forEach(b=>cfg(b,{cornerRadius:60,zRadius:60,bevelMode:1,refraction:1,button:true}));
+ LG1=await LiquidGlass.init({root:g1,glassElements:[document.getElementById('rCard'),...rth]});
+ cfg(document.getElementById('gForm'),{cornerRadius:28,blurAmount:.18,brightness:-.05});
+ LG2=await LiquidGlass.init({root:document.getElementById('g2'),glassElements:[document.getElementById('gForm')]});
+ document.documentElement.classList.add('lg-on');dirty=true;rDirty=true;bDraw();window.__lg='on';
+}catch(e){console.warn('glass fallback',e);window.__lg='css:'+e.message}}
+
+addEventListener('resize',()=>{geom();rGeom();bDraw();clipSuite()});
+geom();rGeom();setChapter(-1,true);
+if((navigator.language||'').toLowerCase().startsWith('de'))setLang('de');else setupSplits();
+setupScroll();clipSuite();
+requestAnimationFrame(frame);requestAnimationFrame(rLoop);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{clipWord();clipSuite();initGlass()});
+}
+</script>
+</body>
+</html>
