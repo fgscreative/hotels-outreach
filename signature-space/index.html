@@ -80,7 +80,20 @@ html[data-btn=ink] .btn:not(.ghost){--hov:var(--ink)}
 .nav nav a.l:hover{opacity:1}
 .lang{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;opacity:.85}
 .nav .btn{padding:10px 18px;font-size:14px}
-@media(max-width:860px){.nav nav a.l{display:none}.nav .btn{display:none}}
+@media(max-width:860px){.nav nav a.l{display:none}}
+@media(max-width:1060px){.nav .btn{display:none}}
+.sbar{display:none}
+@media(max-width:1060px){
+.sbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 18px;border-radius:999px;color:var(--snow);
+ background:rgba(15,24,29,.72);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(233,237,240,.14);
+ transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.sbar.on{transform:none;opacity:1;pointer-events:auto}
+.sbar .sb-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.sbar b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar small{font-size:12px;color:rgba(233,237,240,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .btn{flex:none;padding:12px 20px;font-size:15px}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media(min-width:600px) and (max-width:1060px){.sbar{left:50%;right:auto;width:min(560px,calc(100% - 40px));transform:translate(-50%,calc(100% + 24px))}.sbar.on{transform:translate(-50%,0)}}
 
 /* hero */
 .hero{background:var(--ink2);color:var(--snow);position:relative;overflow:hidden;padding:128px 0 84px}
@@ -587,6 +600,7 @@ footer a:hover{color:var(--snow)}
 </section>
 </main>
 
+<div class="sbar" id="sbar" aria-hidden="true"><div class="sb-t"><b data-i="sbT">Free preview chapter</b><small data-i="sbS">From your own photos, free</small></div><a class="btn" href="#preview" tabindex="-1" data-i="sbB">Get my preview</a></div>
 <footer>
  <div class="wrap">
   <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
@@ -598,7 +612,7 @@ footer a:hover{color:var(--snow)}
 <script>
 (()=>{
 /* ---------- copy (DE) ---------- */
-const DE={navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",
+const DE={navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",sbT:"Gratis-Vorschaukapitel",sbS:"Aus Ihren Fotos, kostenlos",sbB:"Vorschau anfragen",
 heroK:"Signature Space · für Hotels und Ferienhäuser",heroH:'Ihre Zimmer als Film, durch den Ihre Gäste <em class="s">scrollen</em>.',
 heroP:"Aus Ihren vorhandenen Fotos und Filmen mache ich eine geführte Reise durch Ihr Haus, Zimmer für Zimmer, bis zum Buchungsknopf. Als Scroll-Film für jedes Handy oder als 3D-Raum, den Ihre Gäste betreten.",
 heroB1:"Kostenlose Vorschau-Szene anfragen",heroB2:"Den Film ansehen",
@@ -718,6 +732,11 @@ function calLoad(){if(CAL.done)return;CAL.done=true;const w=document.getElementB
 /* ---------- smooth scroll ---------- */
 let lenis=null;
 if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-56}});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
+/* sticky CTA bar (phones and tablets): shows after the hero, hides while the preview section is on screen */
+(function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;
+ const set=()=>{const on=pastHero&&!atForm;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1};
+ new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
+ new IntersectionObserver(e=>{atForm=e[0].isIntersecting;set()},{rootMargin:'0px 0px -20% 0px'}).observe(document.getElementById('preview'))})();
 function go(y){lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}
 
 /* ---------- nav ---------- */
