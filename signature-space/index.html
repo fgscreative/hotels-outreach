@@ -323,6 +323,7 @@ textarea{min-height:100px;resize:vertical}
 .chk{grid-column:1/-1;flex-direction:row!important;align-items:flex-start;gap:12px!important;font-size:14px!important;letter-spacing:0!important;line-height:1.45}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ember)}
 .chk a{color:var(--snow)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 form .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
 .fmsg{grid-column:1/-1;font-size:14px;color:var(--ember);min-height:1em}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:36px}.cal{padding:18px 16px 14px}.cal-fr{height:720px}form{grid-template-columns:1fr;padding:18px}.p3{grid-template-columns:1fr}}
@@ -568,6 +569,7 @@ footer a:hover{color:var(--snow)}
     <label class="w"><span data-i="fMsg">Which space should the preview show? (optional)</span><textarea name="msg"></textarea></label>
     <label class="chk"><input type="checkbox" name="rights" required><span data-i="fRights">We own or may use the photos and film on our website, and allow Felipe Sayao Studio to use them for this private preview.</span></label>
     <label class="chk"><input type="checkbox" name="consent" required><span data-i="fConsent">I agree that Felipe Sayao Studio may contact me by email about this preview. I can withdraw this at any time. Details in the <a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit" data-i="fBtn">Request my free preview</button>
     <p class="fmsg" id="fmsg" role="status"></p>
    </form>
@@ -648,8 +650,8 @@ fBtn:"Meine Gratis-Vorschau anfragen",ftPriv:"Datenschutz"};
 const HC={en:[["01 · Arrive","The road ends in the snow.","Check dates"],["02 · Firn Suite","Wake up to the face.","Book this suite"],["03 · Sky Pool","Warm water, cold air.","Check dates"],["04 · Recovery Garden","Cold. Heat. Rest.","See the ritual"]],
 de:[["01 · Ankommen","Die Straße endet im Schnee.","Termine prüfen"],["02 · Firn Suite","Aufwachen vor der Wand.","Diese Suite buchen"],["03 · Sky Pool","Warmes Wasser, kalte Luft.","Termine prüfen"],["04 · Recovery Garden","Kälte. Wärme. Ruhe.","Zum Ritual"]]};
 const HREF=["../firn/#book","../firn/#rooms","../firn/#book","../firn/#spa"];
-const MSG={en:["Please fill in the required fields and tick both boxes.","Your email app opens with the request filled in. Send it, and I'll reply within two working days."],
-de:["Bitte füllen Sie die Pflichtfelder aus und setzen Sie beide Häkchen.","Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage. Senden Sie sie ab, ich antworte innerhalb von zwei Werktagen."]};
+const MSG={en:["Please fill in the required fields and tick both boxes.","Your email app opens with the request filled in. Send it, and I'll reply within two working days.","Sending…","Thank you, your request is with me. I'll reply within two working days."],
+de:["Bitte füllen Sie die Pflichtfelder aus und setzen Sie beide Häkchen.","Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage. Senden Sie sie ab, ich antworte innerhalb von zwei Werktagen.","Wird gesendet…","Danke, Ihre Anfrage ist bei mir. Ich antworte innerhalb von zwei Werktagen."]};
 const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.innerHTML);
 document.querySelectorAll('[data-ia]').forEach(e=>EN[e.dataset.ia]=e.getAttribute('alt'));
 let lang='en',chap=-1;
@@ -714,15 +716,24 @@ function navState(){nav.classList.toggle('solid',scrollY>inside.offsetTop-70)}
 
 /* ---------- form: opens a prefilled email to Felipe ---------- */
 const form=document.getElementById('form');
-form.addEventListener('submit',e=>{e.preventDefault();
+/* form delivery: Web3Forms sends each entry to hello@felipesayao.studio; with no key set (or on a network error) it falls back to mailto */
+const FORM={url:'https://api.web3forms.com/submit',key:''};
+form.addEventListener('submit',async e=>{e.preventDefault();
  if(!form.checkValidity()){fmsg.textContent=MSG[lang][0];form.reportValidity();return}
- const d=new FormData(form),L=lang==='de';
+ const d=new FormData(form),L=lang==='de';if(d.get('botcheck'))return;
  const body=['Hotel: '+d.get('hotel'),'Website: '+d.get('web'),'Name: '+d.get('name'),(L?'Rolle: ':'Role: ')+(d.get('role')||'-'),'E-Mail: '+d.get('email'),'',(L?'Raum für die Vorschau: ':'Space for the preview: ')+(d.get('msg')||'-'),'',
   (L?'Rechte an den Medien bestätigt, Einwilligung zur Kontaktaufnahme per E-Mail erteilt.':'Media rights confirmed, consent to be contacted by email given.')].join('\n');
  const subj=(L?'Signature Space Vorschau: ':'Signature Space preview: ')+d.get('hotel');
- window.__mailto='mailto:hello@felipesayao.studio?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
- location.href=window.__mailto;
- fmsg.textContent=MSG[lang][1]});
+ const mailto=()=>{window.__mailto='mailto:hello@felipesayao.studio?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);location.href=window.__mailto;fmsg.textContent=MSG[lang][1]};
+ if(!FORM.key){mailto();return}
+ const btn=form.querySelector('button[type=submit]');btn.disabled=true;fmsg.textContent=MSG[lang][2];
+ try{const r=await fetch(FORM.url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:FORM.key,subject:subj,from_name:'Signature Space · '+d.get('name'),replyto:d.get('email'),
+    Hotel:d.get('hotel'),Website:d.get('web'),Name:d.get('name'),Role:d.get('role')||'-',Email:d.get('email'),'Space for the preview':d.get('msg')||'-',
+    'Media rights':'confirmed','Consent to email contact':'given',Language:lang,Page:location.href,botcheck:''})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+  window.__sent=true;form.reset();fmsg.textContent=MSG[lang][3]}
+ catch(_){mailto()}finally{btn.disabled=false}});
 
 /* ---------- hero visual canvas ---------- */
 const hv=document.getElementById('hv'),hctx=hv.getContext('2d');let LGH=null;
