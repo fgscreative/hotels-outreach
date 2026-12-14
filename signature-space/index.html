@@ -717,7 +717,7 @@ function navState(){nav.classList.toggle('solid',scrollY>inside.offsetTop-70)}
 /* ---------- form: opens a prefilled email to Felipe ---------- */
 const form=document.getElementById('form');
 /* form delivery: Web3Forms sends each entry to hello@felipesayao.studio; with no key set (or on a network error) it falls back to mailto */
-const FORM={url:'https://api.web3forms.com/submit',key:''};
+const FORM={url:'https://api.web3forms.com/submit',key:'dae81bb7-61ce-478e-82b1-54c511a82156'};
 form.addEventListener('submit',async e=>{e.preventDefault();
  if(!form.checkValidity()){fmsg.textContent=MSG[lang][0];form.reportValidity();return}
  const d=new FormData(form),L=lang==='de';if(d.get('botcheck'))return;
