@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Space · Felipe Sayao Studio</title>
+<meta name="description" content="Your rooms, as a film your guests scroll through. Signature Space turns the photos and film your hotel already has into a guided journey that ends at the booking button.">
+<link rel="icon" href="../firn/icons/favicon-32.png">
+<style>
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 600;font-display:swap;src:url(../firn/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 600;font-display:swap;src:url(../firn/fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(../firn/fonts/bodonimoda-latin.woff2) format('woff2')}
+:root{--ink:#17232A;--ink2:#0f181d;--snow:#E9EDF0;--paper:#F4F2EE;--slate:#4A5E62;--mute:#5d6a70;--line:rgba(23,35,42,.14);--ember:#E39A4E;--blue:#46607F;--r:22px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Jost,system-ui,sans-serif;font-weight:350;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+em.s{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.cap{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:24px;font-weight:400;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:16px;padding:15px 24px;border-radius:999px;background:var(--ember);color:var(--ink);text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#eaa962}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;color:var(--snow);transition:background .3s,color .3s}
+.nav.solid{background:rgba(244,242,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-weight:500;letter-spacing:.02em}
+.brand span{font-size:12px;opacity:.7;letter-spacing:.14em;text-transform:uppercase}
+.nav nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.nav nav a.l{text-decoration:none;opacity:.85}
+.nav nav a.l:hover{opacity:1}
+.lang{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;opacity:.85}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.nav nav a.l{display:none}.nav .btn{display:none}}
+
+/* hero */
+.hero{background:var(--ink2);color:var(--snow);position:relative;overflow:hidden;padding:150px 0 90px}
+.hero:before{content:"";position:absolute;inset:0;background:url(../firn/i/poster.webp) center/cover;opacity:.38;filter:saturate(.8)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,29,.55),rgba(15,24,29,.25) 40%,#0f181d 98%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,7.4vw,104px);max-width:13ch;margin:18px 0 26px}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);max-width:560px;color:rgba(233,237,240,.86);font-weight:300}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .ctas .ghost{color:var(--snow)}
+.pts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:56px;font-size:14px;color:rgba(233,237,240,.75)}
+.pts span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-right:9px;vertical-align:2px}
+
+/* film */
+.film{background:var(--ink2);color:var(--snow);height:520vh;position:relative}
+.film .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:34px;align-items:center;padding:84px 28px 28px}
+.frame{position:relative;height:100%;max-height:calc(100svh - 112px);border-radius:var(--r);overflow:hidden;background:#0b1216;box-shadow:0 0 0 1px rgba(233,237,240,.18)}
+.frame canvas,.frame .poster{position:absolute;inset:0;width:100%;height:100%}
+.frame .poster{background:url(../firn/i/poster.webp) center/cover;transition:opacity .5s}
+.frame .poster.off{opacity:0}
+.ld{position:absolute;left:18px;top:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,237,240,.8);transition:opacity .4s}
+.ld.off{opacity:0}
+.hcard{position:absolute;left:18px;bottom:18px;max-width:330px;padding:18px 20px;border-radius:18px;background:rgba(15,24,29,.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(233,237,240,.22)}
+.hcard .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.hcard h4{margin:6px 0 12px;font-weight:300;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.hcard a{display:inline-block;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--snow);color:var(--ink);text-decoration:none}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 6px rgba(227,154,78,.28);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(227,154,78,0)}}
+.chips{position:absolute;right:16px;top:16px;display:flex;gap:6px}
+.chips button{font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;border:0;cursor:pointer;background:rgba(15,24,29,.5);color:var(--snow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(233,237,240,.25)}
+.chips button.on{background:var(--snow);color:var(--ink)}
+.aside .cap{color:var(--ember)}
+.aside h2{font-size:clamp(30px,3vw,44px);margin:14px 0 16px}
+.note{position:relative;min-height:220px}
+.note article{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+.note article.on{opacity:1;transform:none;pointer-events:auto}
+.note .n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,237,240,.6)}
+.note h3{margin:8px 0 10px;font-size:26px;font-weight:300}
+.note p{color:rgba(233,237,240,.78);font-weight:300}
+.bar{height:2px;background:rgba(233,237,240,.15);border-radius:2px;margin-top:26px;overflow:hidden}
+.bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ember)}
+.disc{margin-top:22px;font-size:13px;color:rgba(233,237,240,.6);font-weight:300}
+.disc a{color:rgba(233,237,240,.85)}
+@media(max-width:900px){
+ .film{height:560vh}
+ .film .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:70px 12px 14px;align-items:stretch}
+ .aside{order:2}
+ .aside .head{display:none}
+ .frame{order:1;height:52svh;max-height:none}
+ .note{min-height:150px}
+ .note h3{font-size:21px}
+ .note p{font-size:15px}
+ .hcard{left:10px;bottom:10px;right:10px;max-width:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .hcard .k{display:none}
+ .hcard h4{font-size:17px;margin:0}
+ .hcard a{flex:none;padding:8px 12px;font-size:13px}
+ .chips{left:10px;right:auto;top:10px}
+ .disc{margin-top:10px;font-size:12px}
+ .bar{margin-top:12px}
+}
+
+/* sections */
+section.s{padding:110px 0;scroll-margin-top:60px}
+.eyebrow{color:var(--slate);margin-bottom:18px}
+.lead{font-size:20px;font-weight:300;color:var(--mute);max-width:640px;margin-top:20px}
+
+/* step inside */
+.inside{background:var(--ink);color:var(--snow)}
+.inside .eyebrow{color:var(--ember)}
+.inside .lead{color:rgba(233,237,240,.75)}
+.ph{position:relative;margin-top:46px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;min-height:380px;background:#0b1216 url(../firn/i/suite-hero.webp) center/cover}
+.ph:before{content:"";position:absolute;inset:0;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:linear-gradient(90deg,rgba(15,24,29,.82),rgba(15,24,29,.25))}
+.ph .in{position:absolute;inset:0;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:16px;max-width:560px}
+.badge{align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(227,154,78,.18);color:var(--ember);box-shadow:inset 0 0 0 1px rgba(227,154,78,.5)}
+.ph h3{font-size:clamp(28px,3.4vw,42px);font-weight:300}
+.ph p{color:rgba(233,237,240,.8);font-weight:300}
+.ph .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;align-self:flex-start}
+.ph .ring{position:absolute;right:12%;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;border:1px dashed rgba(233,237,240,.45);display:grid;place-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,237,240,.8);text-align:center;animation:spin 30s linear infinite}
+.ph .ring span{animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.ph .ring{display:none}.ph{aspect-ratio:auto;min-height:440px}}
+
+/* offer */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.card{background:#fff;border-radius:var(--r);padding:34px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.card.dark{background:var(--ink);color:var(--snow);box-shadow:none}
+.card .tag{color:var(--slate)}
+.card.dark .tag{color:var(--ember)}
+.card h3{font-size:34px;font-weight:300;margin:10px 0 8px}
+.card .best{color:var(--mute);font-weight:300}
+.card.dark .best{color:rgba(233,237,240,.72)}
+.price{margin:26px 0 6px;font-size:15px}
+.price b{font-size:40px;font-weight:300;letter-spacing:-.02em}
+.price small{display:block;color:var(--mute);font-size:14px}
+.card.dark .price small{color:rgba(233,237,240,.65)}
+.card ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.card li{padding-left:26px;position:relative;font-weight:350}
+.card li:before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:currentColor;opacity:.6}
+.card .pros{font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:auto;color:var(--mute)}
+.card.dark .pros{border-color:rgba(233,237,240,.18);color:rgba(233,237,240,.7)}
+.card .pros b{color:var(--ink);font-weight:500}
+.card.dark .pros b{color:var(--snow)}
+.card .btn{margin-top:22px;align-self:flex-start}
+.small{font-size:14px;color:var(--mute);margin-top:22px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card{padding:26px}}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin-top:50px;box-shadow:0 0 0 1px var(--line)}
+.grid3>div{background:var(--paper);padding:30px}
+.grid3 .num{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:28px;color:var(--ember)}
+.grid3 h3{font-size:21px;margin:10px 0 8px}
+.grid3 p{color:var(--mute);font-weight:300;font-size:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;counter-reset:s}
+.steps>div{border-top:1px solid var(--ink);padding-top:22px}
+.steps .cap{color:var(--slate)}
+.steps h3{margin:10px 0 10px}
+.steps p{color:var(--mute);font-weight:300}
+.steps .pr{margin-top:12px;font-weight:500;color:var(--ink)}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* trust */
+.trust{background:#E4E7E5}
+.tgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.tlist{display:grid;gap:22px;margin-top:30px}
+.tlist div{padding-left:22px;border-left:2px solid var(--ember)}
+.tlist p{color:var(--mute);font-weight:300}
+.mock{background:var(--ink);border-radius:var(--r);overflow:hidden;color:var(--snow)}
+.mock .img{aspect-ratio:4/3;background:url(../firn/i/r-heat.webp) center/cover;position:relative}
+.mock .lab{position:absolute;left:14px;bottom:14px;font-size:12px;padding:7px 11px;border-radius:999px;background:rgba(15,24,29,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(233,237,240,.3)}
+.mock .cp{padding:16px 18px;font-size:14px;color:rgba(233,237,240,.75)}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-size:20px;font-weight:400;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:18px;font-size:26px;font-weight:200;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--mute);font-weight:300;max-width:760px}
+
+/* form */
+.req{background:var(--ink2);color:var(--snow)}
+.req .eyebrow{color:var(--ember)}
+.req .lead{color:rgba(233,237,240,.75)}
+.fgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;color:rgba(233,237,240,.75)}
+form label.w{grid-column:1/-1}
+input,textarea,select{font:inherit;font-size:16px;color:var(--snow);background:rgba(233,237,240,.06);border:1px solid rgba(233,237,240,.22);border-radius:12px;padding:13px 14px}
+textarea{min-height:110px;resize:vertical}
+.chk{grid-column:1/-1;flex-direction:row!important;align-items:flex-start;gap:12px!important;font-size:14px!important;letter-spacing:0!important;line-height:1.45}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ember)}
+.chk a{color:var(--snow)}
+form .btn{grid-column:1/-1;justify-self:start;margin-top:8px}
+.fmsg{grid-column:1/-1;font-size:14px;color:var(--ember);min-height:1em}
+.promise{display:grid;gap:14px;margin-top:34px}
+.promise div{display:flex;gap:12px;color:rgba(233,237,240,.82);font-weight:300}
+.promise b{color:var(--ember);font-weight:500;min-width:22px}
+.call{display:flex;align-items:center;gap:14px;margin-top:34px;text-decoration:none}
+.call img{width:52px;height:52px;border-radius:50%}
+.call span{display:flex;flex-direction:column;line-height:1.3}
+.call small{color:rgba(233,237,240,.6)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:40px}form{grid-template-columns:1fr}}
+
+footer{background:var(--ink2);color:rgba(233,237,240,.65);font-size:14px;padding:34px 0;border-top:1px solid rgba(233,237,240,.1)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--snow)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <a class="brand" href="#top"><b>Felipe Sayao Studio</b><span>Signature Space</span></a>
+ <nav>
+  <a class="l" href="#film" data-i="navFilm">See it</a>
+  <a class="l" href="#options" data-i="navOpt">Options</a>
+  <a class="l" href="#how" data-i="navHow">How it works</a>
+  <a class="l" href="#faq">FAQ</a>
+  <button class="lang" id="lang" type="button" aria-label="Deutsch">DE</button>
+  <a class="btn" href="#preview" data-i="navCta">Free preview</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <div class="wrap">
+  <p class="cap" data-i="heroK">Signature Space · for hotels and holiday homes</p>
+  <h1 data-i="heroH">Your rooms, as a film your guests <em class="s">scroll</em> through.</h1>
+  <p class="sub" data-i="heroP">We turn the photos and film you already have into a guided journey through your house, room by room, ending at the booking button. Fast on every phone, editable by your team.</p>
+  <div class="ctas">
+   <a class="btn" href="#preview" data-i="heroB1">Request a free preview scene</a>
+   <a class="btn ghost" href="#film" data-i="heroB2">Scroll the example</a>
+  </div>
+  <div class="pts">
+   <span data-i="pt1">No new photoshoot</span><span data-i="pt2">A booking button in every chapter</span><span data-i="pt3">Built in Webflow, yours to edit</span>
+  </div>
+ </div>
+</section>
+
+<section class="film" id="film" aria-label="Example film: Firn">
+ <div class="stick">
+  <div class="aside">
+   <div class="head">
+    <p class="cap" data-i="filmK">The example · Firn</p>
+    <h2 data-i="filmH">Scroll, and the house tells its story.</h2>
+   </div>
+   <div class="note" id="note">
+    <article class="on"><p class="n" data-i="n1k">01 · Directed story</p><h3 data-i="n1h">An authored path, not a slideshow.</h3><p data-i="n1p">Your guest arrives the way you would show them around: the approach, the room, the pool, the spa. Every scroll moves the camera along a path we design with you.</p></article>
+    <article><p class="n" data-i="n2k">02 · Conversion</p><h3 data-i="n2h">A booking button in every chapter.</h3><p data-i="n2p">When the guest falls for the suite, "Book this suite" is right there and opens your booking engine. Direct, without a detour through a booking portal.</p></article>
+    <article><p class="n" data-i="n3k">03 · Speed</p><h3 data-i="n3h">Fast on every phone.</h3><p data-i="n3p">The film loads in quality tiers: a light first pass straight away, the detail while your guest scrolls. Phones get lighter frames than big screens.</p></article>
+    <article><p class="n" data-i="n4k">04 · Insight</p><h3 data-i="n4h">See what your guests linger on.</h3><p data-i="n4p">We measure the time spent in each chapter and the clicks on each booking button, so you know which space sells your house.</p></article>
+   </div>
+   <div class="bar"><i id="bar"></i></div>
+   <p class="disc" data-i="disc">Firn is our showcase hotel: fictional, designed by the studio, with motion made using AI video tools. Your film starts from your own photos and footage. <a href="../firn/" target="_blank" rel="noopener">See the full Firn site ↗</a></p>
+  </div>
+  <div class="frame" id="frame">
+   <canvas id="cv" aria-hidden="true"></canvas>
+   <div class="poster" id="poster" role="img" aria-label="Firn, a chalet hotel at blue hour under two snowy summits"></div>
+   <div class="ld" id="ld"><span data-i="loading">Loading the film</span> <b id="pct">0</b>%</div>
+   <div class="chips" id="chips" role="group" aria-label="Chapters"><button type="button" class="on">01</button><button type="button">02</button><button type="button">03</button><button type="button">04</button></div>
+   <div class="hcard" id="hcard"><p class="k" id="hk">01 · Arrive</p><h4 id="hh">The road ends in the snow.</h4><a id="hb" href="../firn/#book" target="_blank" rel="noopener">Check dates</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="s inside" id="inside">
+ <div class="wrap">
+  <p class="cap eyebrow" data-i="inK">Option 2 · Explore</p>
+  <h2 data-i="inH">Step inside the <em class="s">Firn Suite</em>.</h2>
+  <p class="lead" data-i="inP">The film shows the way. Explore lets your guest stop and look around one signature space themselves.</p>
+  <div class="ph">
+   <div class="ring"><span data-i="ring">Look<br>around</span></div>
+   <div class="in">
+    <span class="badge" data-i="inBadge">Explorable 3D view · in production</span>
+    <h3 data-i="inH3">Turn, step closer, tap the fire.</h3>
+    <p data-i="inP2">The 3D view of the suite will appear here. Guests turn and move through the room and tap points of interest for details. On older phones the film plays in its place.</p>
+    <button class="btn" type="button" disabled data-i="inBtn">Coming soon</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="options">
+ <div class="wrap">
+  <p class="cap eyebrow" data-i="opK">Two options</p>
+  <h2 data-i="opH">Show the way, or let them <em class="s">look around</em>.</h2>
+  <p class="lead" data-i="opP">Both start from the media you already have. Film is the fast, reliable story. Explore adds one space guests can walk through themselves.</p>
+  <div class="cards">
+   <div class="card">
+    <p class="cap tag" data-i="c1k">Option 1</p>
+    <h3>Film</h3>
+    <p class="best" data-i="c1b">For houses that want a story that sells, on every device.</p>
+    <p class="price"><span data-i="from">from</span> <b data-i="p1">€5,900</b><small data-i="c1m">+ Care €149 per month · prices net</small></p>
+    <ul>
+     <li data-i="c1l1">Scroll film with up to 4 chapters, 20–40 seconds</li>
+     <li data-i="c1l2">Booking button and room details per chapter</li>
+     <li data-i="c1l3">Works on every phone, fixed camera path</li>
+     <li data-i="c1l4">Live 3–4 weeks after storyboard sign-off</li>
+    </ul>
+    <p class="pros" data-i="c1x"><b>Good to know:</b> the guest follows the path you choose. They can't stop and turn around in a room.</p>
+    <a class="btn ghost" href="#preview" data-i="c1btn">Start with a free preview</a>
+   </div>
+   <div class="card dark">
+    <p class="cap tag" data-i="c2k">Option 2</p>
+    <h3>Explore</h3>
+    <p class="best" data-i="c2b">For a signature suite, spa or view that deserves a closer look.</p>
+    <p class="price"><span data-i="from">from</span> <b data-i="p2">€10,900</b><small data-i="c2m">+ Care Plus €299 per month · prices net</small></p>
+    <ul>
+     <li data-i="c2l1">Everything in Film</li>
+     <li data-i="c2l2">One explorable 3D space, up to 8 points of interest</li>
+     <li data-i="c2l3">Film as fallback for older phones</li>
+     <li data-i="c2l4">Live 5–6 weeks after storyboard sign-off</li>
+    </ul>
+    <p class="pros" data-i="c2x"><b>Good to know:</b> needs more photos of that one space, and more work to get every detail right.</p>
+    <a class="btn" href="#preview" data-i="c2btn">Ask about Explore</a>
+   </div>
+  </div>
+  <p class="small" data-i="careNote">Care covers hosting of the film, monitoring, browser checks and small edits. Final files stay yours if you stop Care.</p>
+ </div>
+</section>
+
+<section class="s" style="padding-top:0">
+ <div class="wrap">
+  <p class="cap eyebrow" data-i="icK">In both options</p>
+  <h2 data-i="icH">More than a pretty film.</h2>
+  <div class="grid3">
+   <div><span class="num">i</span><h3 data-i="u1h">No reshoot</h3><p data-i="u1p">Built from the photos and film you already have. We tell you early if something is missing.</p></div>
+   <div><span class="num">ii</span><h3 data-i="u2h">Directed storytelling</h3><p data-i="u2p">Chapters and camera paths written for your house, not a template tour.</p></div>
+   <div><span class="num">iii</span><h3 data-i="u3h">Direct bookings</h3><p data-i="u3p">Booking buttons per room and a contact dock that stays in reach.</p></div>
+   <div><span class="num">iv</span><h3 data-i="u4h">Speed on every device</h3><p data-i="u4p">Quality tiers, a still image as fallback, and a frame budget per device.</p></div>
+   <div><span class="num">v</span><h3 data-i="u5h">Found by search and AI</h3><p data-i="u5p">Real text, headings and structured data around the film, so search engines and AI assistants can read your rooms.</p></div>
+   <div><span class="num">vi</span><h3 data-i="u6h">One film, many uses</h3><p data-i="u6p">The same material gives you a website hero, short clips for social media and stills. Built in Webflow, so your team can edit the text.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="how" style="padding-top:0">
+ <div class="wrap">
+  <p class="cap eyebrow" data-i="hwK">How it works</p>
+  <h2 data-i="hwH">Three steps, no surprises.</h2>
+  <div class="steps">
+   <div><p class="cap" data-i="s1k">Step 1</p><h3 data-i="s1h">Free preview scene</h3><p data-i="s1p">We build one chapter from your public photos, so you see your own house before you decide anything.</p><p class="pr" data-i="s1x">Free</p></div>
+   <div><p class="cap" data-i="s2k">Step 2</p><h3 data-i="s2h">Media check and storyboard</h3><p data-i="s2p">We go through your photos and film, plan the chapters and the camera path, and agree on what is shown.</p><p class="pr" data-i="s2x">€490, credited to your project</p></div>
+   <div><p class="cap" data-i="s3k">Step 3</p><h3 data-i="s3h">Build and launch</h3><p data-i="s3p">You approve every scene. We launch on your site and set up the booking buttons and measurement.</p><p class="pr" data-i="s3x">Film from €5,900 · Explore from €10,900</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s trust">
+ <div class="wrap tgrid">
+  <div>
+   <p class="cap eyebrow" data-i="trK">Our promise</p>
+   <h2 data-i="trH">What's real stays <em class="s">real</em>.</h2>
+   <div class="tlist">
+    <div><h3 data-i="t1h">Nothing your house doesn't have</h3><p data-i="t1p">No added rooms, views, pools or furniture. The film shows your house as guests will find it.</p></div>
+    <div><h3 data-i="t2h">You approve every scene</h3><p data-i="t2p">Nothing goes live until you have checked it against the real place.</p></div>
+    <div><h3 data-i="t3h">AI is labelled</h3><p data-i="t3p">Where motion is made with AI tools, your page says so. Clearly, and without hurting the design.</p></div>
+   </div>
+  </div>
+  <div class="mock" aria-hidden="true">
+   <div class="img"><span class="lab" data-i="lab">Motion made with AI from the hotel's own photos</span></div>
+   <p class="cp" data-i="labCap">How the label looks on a chapter.</p>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="faq">
+ <div class="wrap">
+  <p class="cap eyebrow">FAQ</p>
+  <h2 data-i="fqH">Questions hotels ask us.</h2>
+  <div class="faq">
+   <details><summary data-i="q1">Will it slow down our website?</summary><p data-i="a1">No. The film loads in stages and in a size that fits the device. Visitors see a still image straight away, and the page text loads like any normal page.</p></details>
+   <details><summary data-i="q2">Do we need a new photoshoot?</summary><p data-i="a2">Usually not. We start from the photos and film you already use. If a chapter needs more material, we tell you in the media check, before you commit to the build.</p></details>
+   <details><summary data-i="q3">Is this made with AI?</summary><p data-i="a3">Partly. We use AI video tools to create motion between your photos, then check every frame against the real place. We never add things your house doesn't have, and the page labels AI-made motion.</p></details>
+   <details><summary data-i="q4">Does it work with our booking engine?</summary><p data-i="a4">Each booking button links to your booking engine. Where your engine supports it, the link opens the right room or rate directly.</p></details>
+   <details><summary data-i="q5">Who owns the film?</summary><p data-i="a5">You do. The final film, frames and page content are yours to use, also on social media and in print. If you stop Care, the files stay with you.</p></details>
+   <details><summary data-i="q6">Is it accessible?</summary><p data-i="a6">The film only moves when the visitor scrolls, it never autoplays. Every chapter is also real text with headings and image descriptions, so screen readers get the whole story.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="s req" id="preview">
+ <div class="wrap fgrid">
+  <div>
+   <p class="cap eyebrow" data-i="rqK">Free preview</p>
+   <h2 data-i="rqH">See your own house as a film.</h2>
+   <p class="lead" data-i="rqP">Send us your website. We build one chapter from your public photos and send you a private link. No cost, no obligation.</p>
+   <div class="promise">
+    <div><b>01</b><span data-i="pr1">A private preview link, not public, not indexed</span></div>
+    <div><b>02</b><span data-i="pr2">Built only from media you allow us to use</span></div>
+    <div><b>03</b><span data-i="pr3">A reply within two working days</span></div>
+   </div>
+   <a class="call" href="https://calendar.app.google/KugJdBdkAysxdA6m8" target="_blank" rel="noopener"><img src="../firn/i/felipe.webp" width="52" height="52" alt=""><span><b data-i="callB">Rather talk first? Book a call</b><small>Felipe Sayao · Creative Director</small></span></a>
+  </div>
+  <form id="form" novalidate>
+   <label><span data-i="fHotel">Hotel or property</span><input name="hotel" required autocomplete="organization"></label>
+   <label><span data-i="fWeb">Website</span><input name="web" type="url" required placeholder="https://" inputmode="url"></label>
+   <label><span data-i="fName">Your name</span><input name="name" required autocomplete="name"></label>
+   <label><span data-i="fRole">Your role</span><input name="role" autocomplete="organization-title"></label>
+   <label class="w"><span data-i="fMail">Email</span><input name="email" type="email" required autocomplete="email"></label>
+   <label class="w"><span data-i="fMsg">Which space should the preview show? (optional)</span><textarea name="msg"></textarea></label>
+   <label class="chk"><input type="checkbox" name="rights" required><span data-i="fRights">We own or may use the photos and film on our website, and allow Felipe Sayao Studio to use them for this private preview.</span></label>
+   <label class="chk"><input type="checkbox" name="consent" required><span data-i="fConsent">I agree that Felipe Sayao Studio may contact me by email about this preview. I can withdraw this at any time. Details in the <a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+   <button class="btn" type="submit" data-i="fBtn">Request my free preview</button>
+   <p class="fmsg" id="fmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
+  <nav><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Impressum</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener" data-i="ftPriv">Privacy</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
+ </div>
+</footer>
+
+<script>
+(()=>{
+/* ---------- copy (DE) ---------- */
+const DE={navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",
+heroK:"Signature Space · für Hotels und Ferienhäuser",heroH:'Ihre Zimmer als Film, durch den Ihre Gäste <em class="s">scrollen</em>.',
+heroP:"Aus Ihren vorhandenen Fotos und Filmen wird eine geführte Reise durch Ihr Haus, Zimmer für Zimmer, bis zum Buchungsknopf. Schnell auf jedem Handy, von Ihrem Team pflegbar.",
+heroB1:"Kostenlose Vorschau-Szene anfragen",heroB2:"Beispiel ansehen",pt1:"Kein neues Fotoshooting",pt2:"Ein Buchungsknopf in jedem Kapitel",pt3:"In Webflow gebaut, von Ihnen pflegbar",
+filmK:"Das Beispiel · Firn",filmH:"Scrollen, und das Haus erzählt seine Geschichte.",
+n1k:"01 · Geführte Geschichte",n1h:"Ein geplanter Weg, keine Diashow.",n1p:"Ihr Gast kommt so an, wie Sie ihn herumführen würden: die Anfahrt, das Zimmer, der Pool, das Spa. Jedes Scrollen bewegt die Kamera auf einem Weg, den wir mit Ihnen planen.",
+n2k:"02 · Buchung",n2h:"Ein Buchungsknopf in jedem Kapitel.",n2p:"Wenn sich der Gast in die Suite verliebt, ist „Diese Suite buchen“ direkt da und öffnet Ihre Buchungsmaschine. Direkt, ohne Umweg über ein Buchungsportal.",
+n3k:"03 · Tempo",n3h:"Schnell auf jedem Handy.",n3p:"Der Film lädt in Qualitätsstufen: zuerst ein leichter Durchgang, die Details, während Ihr Gast scrollt. Handys bekommen leichtere Bilder als große Bildschirme.",
+n4k:"04 · Einblick",n4h:"Sehen, wo Ihre Gäste verweilen.",n4p:"Wir messen die Zeit in jedem Kapitel und die Klicks auf jeden Buchungsknopf. So wissen Sie, welcher Raum Ihr Haus verkauft.",
+disc:'Firn ist unser Beispielhotel: erfunden, vom Studio gestaltet, die Bewegung mit KI-Videotools erstellt. Ihr Film entsteht aus Ihren eigenen Fotos und Aufnahmen. <a href="../firn/" target="_blank" rel="noopener">Die ganze Firn-Seite ansehen ↗</a>',
+loading:"Film wird geladen",
+inK:"Option 2 · Explore",inH:'Treten Sie ein in die <em class="s">Firn Suite</em>.',inP:"Der Film zeigt den Weg. Mit Explore bleibt Ihr Gast in einem besonderen Raum stehen und schaut sich selbst um.",
+ring:"Selbst<br>umsehen",inBadge:"Begehbare 3D-Ansicht · in Arbeit",inH3:"Umdrehen, näher treten, auf den Kamin tippen.",
+inP2:"Hier erscheint die 3D-Ansicht der Suite. Gäste drehen sich und bewegen sich durch den Raum und tippen auf Details. Auf älteren Handys läuft an dieser Stelle der Film.",inBtn:"Bald verfügbar",
+opK:"Zwei Optionen",opH:'Den Weg zeigen oder <em class="s">umsehen lassen</em>.',opP:"Beide starten mit Ihrem vorhandenen Material. Film ist die schnelle, verlässliche Geschichte. Explore ergänzt einen Raum, durch den Gäste selbst gehen.",
+c1k:"Option 1",c1b:"Für Häuser, die eine Geschichte wollen, die verkauft, auf jedem Gerät.",from:"ab",c1m:"+ Care 149 € pro Monat · Preise netto",
+c1l1:"Scroll-Film mit bis zu 4 Kapiteln, 20–40 Sekunden",c1l2:"Buchungsknopf und Zimmerdetails pro Kapitel",c1l3:"Läuft auf jedem Handy, fester Kameraweg",c1l4:"Live 3–4 Wochen nach Freigabe des Storyboards",
+c1x:"<b>Gut zu wissen:</b> Der Gast folgt dem Weg, den Sie wählen. Er kann in einem Raum nicht stehen bleiben und sich umdrehen.",c1btn:"Mit einer Gratis-Vorschau starten",
+c2k:"Option 2",c2b:"Für eine besondere Suite, ein Spa oder einen Ausblick, der einen zweiten Blick verdient.",c2m:"+ Care Plus 299 € pro Monat · Preise netto",
+c2l1:"Alles aus Film",c2l2:"Ein begehbarer 3D-Raum, bis zu 8 Detailpunkte",c2l3:"Film als Ersatz für ältere Handys",c2l4:"Live 5–6 Wochen nach Freigabe des Storyboards",
+c2x:"<b>Gut zu wissen:</b> braucht mehr Fotos von diesem einen Raum und mehr Arbeit, bis jedes Detail stimmt.",c2btn:"Nach Explore fragen",
+careNote:"Care umfasst Hosting des Films, Überwachung, Browser-Checks und kleine Änderungen. Die finalen Dateien bleiben bei Ihnen, auch wenn Sie Care beenden.",
+icK:"In beiden Optionen",icH:"Mehr als ein schöner Film.",
+u1h:"Kein neues Shooting",u1p:"Gebaut aus den Fotos und Filmen, die Sie schon haben. Fehlt etwas, sagen wir es früh.",
+u2h:"Geführtes Storytelling",u2p:"Kapitel und Kamerawege für Ihr Haus geschrieben, keine Rundgang-Vorlage.",
+u3h:"Direktbuchungen",u3p:"Buchungsknöpfe pro Zimmer und eine Kontaktleiste, die immer erreichbar bleibt.",
+u4h:"Schnell auf jedem Gerät",u4p:"Qualitätsstufen, ein Standbild als Ersatz und ein Bildbudget pro Gerät.",
+u5h:"Gefunden von Suche und KI",u5p:"Echter Text, Überschriften und strukturierte Daten rund um den Film, damit Suchmaschinen und KI-Assistenten Ihre Zimmer lesen können.",
+u6h:"Ein Film, viele Einsätze",u6p:"Aus demselben Material entstehen Website-Hero, kurze Clips für Social Media und Standbilder. In Webflow gebaut, damit Ihr Team die Texte pflegen kann.",
+hwK:"Ablauf",hwH:"Drei Schritte, keine Überraschungen.",
+s1k:"Schritt 1",s1h:"Kostenlose Vorschau-Szene",s1p:"Wir bauen ein Kapitel aus Ihren öffentlichen Fotos. So sehen Sie Ihr eigenes Haus, bevor Sie irgendetwas entscheiden.",s1x:"Kostenlos",
+s2k:"Schritt 2",s2h:"Material-Check und Storyboard",s2p:"Wir sichten Ihre Fotos und Filme, planen Kapitel und Kameraweg und stimmen ab, was gezeigt wird.",s2x:"490 €, wird auf Ihr Projekt angerechnet",
+s3k:"Schritt 3",s3h:"Umsetzung und Start",s3p:"Sie geben jede Szene frei. Wir gehen auf Ihrer Website live und richten Buchungsknöpfe und Messung ein.",s3x:"Film ab 5.900 € · Explore ab 10.900 €",
+trK:"Unser Versprechen",trH:'Was echt ist, bleibt <em class="s">echt</em>.',
+t1h:"Nichts, was Ihr Haus nicht hat",t1p:"Keine zusätzlichen Zimmer, Ausblicke, Pools oder Möbel. Der Film zeigt Ihr Haus so, wie Gäste es vorfinden.",
+t2h:"Sie geben jede Szene frei",t2p:"Nichts geht live, bevor Sie es mit dem echten Ort verglichen haben.",
+t3h:"KI wird gekennzeichnet",t3p:"Wo Bewegung mit KI-Tools entsteht, steht es auf Ihrer Seite. Klar und ohne das Design zu stören.",
+lab:"Bewegung mit KI aus den eigenen Fotos des Hotels erstellt",labCap:"So sieht die Kennzeichnung in einem Kapitel aus.",
+fqH:"Was Hotels uns fragen.",
+q1:"Wird unsere Website dadurch langsamer?",a1:"Nein. Der Film lädt in Stufen und in einer Größe, die zum Gerät passt. Besucher sehen sofort ein Standbild, und der Seitentext lädt wie bei jeder normalen Seite.",
+q2:"Brauchen wir ein neues Fotoshooting?",a2:"Meist nicht. Wir starten mit den Fotos und Filmen, die Sie schon nutzen. Braucht ein Kapitel mehr Material, sagen wir es im Material-Check, bevor Sie die Umsetzung beauftragen.",
+q3:"Ist das mit KI gemacht?",a3:"Teilweise. Wir nutzen KI-Videotools für die Bewegung zwischen Ihren Fotos und prüfen jedes Bild gegen den echten Ort. Wir fügen nie etwas hinzu, was Ihr Haus nicht hat, und die Seite kennzeichnet KI-Bewegung.",
+q4:"Funktioniert es mit unserer Buchungsmaschine?",a4:"Jeder Buchungsknopf verlinkt auf Ihre Buchungsmaschine. Wo Ihre Maschine es unterstützt, öffnet der Link direkt das richtige Zimmer oder die richtige Rate.",
+q5:"Wem gehört der Film?",a5:"Ihnen. Der fertige Film, die Bilder und die Seiteninhalte gehören Ihnen, auch für Social Media und Print. Beenden Sie Care, bleiben die Dateien bei Ihnen.",
+q6:"Ist es barrierearm?",a6:"Der Film bewegt sich nur, wenn der Besucher scrollt, er spielt nie automatisch. Jedes Kapitel ist auch echter Text mit Überschriften und Bildbeschreibungen, damit Screenreader die ganze Geschichte bekommen.",
+rqK:"Kostenlose Vorschau",rqH:"Sehen Sie Ihr eigenes Haus als Film.",rqP:"Schicken Sie uns Ihre Website. Wir bauen ein Kapitel aus Ihren öffentlichen Fotos und senden Ihnen einen privaten Link. Kostenlos und unverbindlich.",
+pr1:"Ein privater Vorschau-Link, nicht öffentlich, nicht indexiert",pr2:"Nur aus Material gebaut, das Sie freigeben",pr3:"Antwort innerhalb von zwei Werktagen",
+callB:"Lieber erst sprechen? Termin buchen",
+fHotel:"Hotel oder Objekt",fWeb:"Website",fName:"Ihr Name",fRole:"Ihre Rolle",fMail:"E-Mail",fMsg:"Welchen Raum soll die Vorschau zeigen? (optional)",
+fRights:"Wir besitzen die Fotos und Filme auf unserer Website oder dürfen sie nutzen und erlauben Felipe Sayao Studio, sie für diese private Vorschau zu verwenden.",
+fConsent:'Ich bin einverstanden, dass Felipe Sayao Studio mich per E-Mail zu dieser Vorschau kontaktiert. Ich kann das jederzeit widerrufen. Details im <a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Datenschutzhinweis</a>.',
+p1:"5.900 €",p2:"10.900 €",fBtn:"Meine Gratis-Vorschau anfragen",ftPriv:"Datenschutz"};
+const HC={en:[["01 · Arrive","The road ends in the snow.","Check dates"],["02 · Firn Suite","Wake up to the face.","Book this suite"],["03 · Sky Pool","Warm water, cold air.","Check dates"],["04 · Recovery Garden","Cold. Heat. Rest.","See the ritual"]],
+de:[["01 · Ankommen","Die Straße endet im Schnee.","Termine prüfen"],["02 · Firn Suite","Aufwachen vor der Wand.","Diese Suite buchen"],["03 · Sky Pool","Warmes Wasser, kalte Luft.","Termine prüfen"],["04 · Recovery Garden","Kälte. Wärme. Ruhe.","Zum Ritual"]]};
+const HREF=["../firn/#book","../firn/#rooms","../firn/#book","../firn/#spa"];
+const MSG={en:["Please fill in the required fields and tick both boxes.","Preview build: this form is not connected yet. Nothing was sent."],de:["Bitte füllen Sie die Pflichtfelder aus und setzen Sie beide Häkchen.","Vorschau-Version: Dieses Formular ist noch nicht angebunden. Es wurde nichts gesendet."]};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.innerHTML);
+let lang='en';
+const lb=document.getElementById('lang');
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.innerHTML=v});
+ lb.textContent=l==='de'?'EN':'DE';lb.setAttribute('aria-label',l==='de'?'English':'Deutsch');
+ fmsg.textContent='';setHC(chap,true)}
+lb.addEventListener('click',()=>setLang(lang==='en'?'de':'en'));
+if(/^de\b/i.test(new URLSearchParams(location.search).get('lang')||''))setTimeout(()=>setLang('de'));
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav'),hero=document.getElementById('top'),filmSec=document.getElementById('film'),inside=document.getElementById('inside');
+function navState(){const y=scrollY;nav.classList.toggle('solid',y>inside.offsetTop-70||false)}
+
+/* ---------- form ---------- */
+const form=document.getElementById('form'),fmsg=document.getElementById('fmsg');
+form.addEventListener('submit',e=>{e.preventDefault();fmsg.textContent=form.checkValidity()?MSG[lang][1]:MSG[lang][0];if(!form.checkValidity())form.reportValidity()});
+
+/* ---------- film ---------- */
+const SRC={N:777,R:[[0,216],[217,432],[433,559],[560,776]],
+ mid:["../firn/film/mid-0.zip","../firn/film/mid-1.zip","../firn/film/mid-2.zip","../firn/film/mid-3.zip","../firn/film/mid-4.zip"],
+ lo:["../firn/film/lo-0.zip","../firn/film/lo-1.zip","../firn/film/lo-2.zip","../firn/film/lo-3.zip"],
+ hi:["../firn/film/hi-0.zip","../firn/film/hi-1.zip","../firn/film/hi-2.zip","../firn/film/hi-3.zip","../firn/film/hi-4.zip","../firn/film/hi-5.zip","../firn/film/hi-6.zip"]};
+const N=SRC.N,R=SRC.R,B=[R[0][0],R[1][0],R[2][0],R[3][0],N-1];
+const frameEl=document.getElementById('frame'),cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});
+const poster=document.getElementById('poster'),ld=document.getElementById('ld'),pct=document.getElementById('pct');
+const notes=[...document.querySelectorAll('#note article')],chips=[...document.querySelectorAll('#chips button')],bar=document.getElementById('bar');
+const hk=document.getElementById('hk'),hh=document.getElementById('hh'),hb=document.getElementById('hb');
+const qt=new URLSearchParams(location.search).get('tier');
+const lite=innerWidth<820||(navigator.connection&&navigator.connection.saveData);
+const tier=(qt&&SRC[qt])?qt:lite?'lo':(innerWidth*Math.min(devicePixelRatio||1,2)>2600?'hi':'mid');
+const CACHE=tier==='hi'?40:56;window.__tier=tier;
+const blobs=new Array(N).fill(null),bmp=new Map(),pending=new Set();
+let cur=0,target=0,dirty=true,last=performance.now(),D=1,started=false;
+function geom(){D=Math.min(devicePixelRatio||1,2);cv.width=Math.round(frameEl.clientWidth*D);cv.height=Math.round(frameEl.clientHeight*D);dirty=true}
+function unzip(buf){const v=new DataView(buf),out=[];let o=0;
+ while(o+30<=buf.byteLength&&v.getUint32(o,true)===0x04034b50){const sz=v.getUint32(o+18,true),nl=v.getUint16(o+26,true),xl=v.getUint16(o+28,true);
+  const name=new TextDecoder().decode(new Uint8Array(buf,o+30,nl));out.push([parseInt(name,10),new Blob([new Uint8Array(buf,o+30+nl+xl,sz)],{type:'image/webp'})]);o+=30+nl+xl+sz}
+ return out}
+async function getBundle(url,onp){const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const tot=+r.headers.get('content-length')||0;
+ if(!r.body||!tot)return await r.arrayBuffer();
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(got/tot)}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return all.buffer}
+async function loadFilm(){if(started)return;started=true;const L=SRC[tier];
+ try{for(let k=0;k<L.length;k++){const buf=await getBundle(L[k],k===0?f=>{pct.textContent=Math.round(f*100)}:null);
+  for(const [i,b] of unzip(buf))blobs[i]=b;if(k===0){ld.classList.add('off');dirty=true;want()}}}
+ catch(e){console.warn(e);ld.classList.add('off')}}
+/* start loading when the film is near the viewport */
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){loadFilm();o.disconnect()}},{rootMargin:'120% 0px'}).observe(filmSec);
+function want(){const c=Math.round(cur),dir=target>=cur?1:-1,list=[c];for(let d=1;d<CACHE/2;d++)list.push(c+d*dir,c-d*dir);
+ for(const j of list){if(j<0||j>=N||!blobs[j]||bmp.has(j)||pending.has(j))continue;if(pending.size>5)break;
+  pending.add(j);createImageBitmap(blobs[j]).then(b=>{pending.delete(j);bmp.set(j,b);evict();dirty=true}).catch(()=>pending.delete(j))}}
+function evict(){if(bmp.size<=CACHE)return;const ks=[...bmp.keys()].sort((a,b)=>Math.abs(b-cur)-Math.abs(a-cur));while(bmp.size>CACHE){const k=ks.shift();bmp.get(k).close();bmp.delete(k)}}
+function nearest(i){for(let d=0;d<N;d++){if(bmp.has(i-d))return i-d;if(bmp.has(i+d))return i+d}return -1}
+function cover(img){const w=cv.width,h=cv.height,s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}
+function draw(i){const a=nearest(i);if(a<0)return false;ctx.imageSmoothingQuality='high';cover(bmp.get(a));return true}
+let chap=-1;
+function setHC(c,force){if(c===chap&&!force)return;chap=c;const t=HC[lang][c];hk.textContent=t[0];hh.textContent=t[1];hb.textContent=t[2];hb.href=HREF[c];
+ notes.forEach((n,i)=>n.classList.toggle('on',i===c));chips.forEach((b,i)=>b.classList.toggle('on',i===c))}
+function prog(){const r=filmSec.getBoundingClientRect(),span=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
+function fmap(p){const x=Math.min(3.9999,p*4),c=Math.floor(x);return B[c]+(x-c)*(B[c+1]-B[c])}
+chips.forEach((b,i)=>b.addEventListener('click',()=>{const span=filmSec.offsetHeight-innerHeight;scrollTo({top:filmSec.offsetTop+span*((i+.3)/4),behavior:'smooth'})}));
+function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;const p=prog();target=fmap(p);
+ setHC(Math.min(3,Math.floor(p*4)));bar.style.setProperty('--p',p);navState();
+ const k=1-Math.pow(.0008,dt),nc=cur+(target-cur)*k;
+ if(Math.abs(nc-cur)>1e-3||dirty){cur=Math.abs(target-nc)<.15?target:nc;want();if(draw(Math.round(cur))){poster.classList.add('off');dirty=false}}
+ requestAnimationFrame(loop)}
+addEventListener('resize',geom);geom();setHC(0,true);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
