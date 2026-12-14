@@ -207,7 +207,29 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .inside .eyebrow{color:var(--ember)}
 .inside .lead{color:rgba(233,237,240,.75)}
 .ph{position:relative;margin-top:46px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;min-height:380px;background:#0b1216 url(../firn/3d/a/poster.webp) center/cover}
-.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,24,29,.85),rgba(15,24,29,.2))}
+.ph:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,24,29,.86),rgba(15,24,29,.12) 62%),linear-gradient(180deg,rgba(15,24,29,.55),rgba(15,24,29,0) 30%);pointer-events:none}
+.ph .sl{position:absolute;inset:-14px;z-index:0;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ph .sl i{position:absolute;inset:0;background:#0b1216 center/cover no-repeat;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease,transform 7s linear}
+.ph .sl i.on{opacity:1;transform:scale(1.1)}
+.ph .sl i:first-child{background-image:url(../firn/3d/a/poster.webp)}
+.ph .route{position:absolute;z-index:2;top:clamp(14px,2.4vw,28px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);margin:0;padding:0;list-style:none;display:flex;gap:4px;counter-reset:st}
+.ph .route:before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:rgba(233,237,240,.22)}
+.ph .route:after{content:"";position:absolute;left:12px;top:50%;height:1px;width:calc((100% - 24px) * var(--rp,0));background:var(--ember);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph .route li{position:relative;z-index:1;flex:1;display:flex;justify-content:center}
+.ph .route li:first-child{justify-content:flex-start}.ph .route li:last-child{justify-content:flex-end}
+.ph .route button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,237,240,.72);background:rgba(15,24,29,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px 6px 6px;box-shadow:inset 0 0 0 1px rgba(233,237,240,.18);transition:color .4s,background .4s,box-shadow .4s;white-space:nowrap}
+.ph .route b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:500;font-size:11px;letter-spacing:0;background:rgba(233,237,240,.14);color:var(--snow);transition:background .4s,color .4s}
+.ph .route .on button,.ph .route button:hover,.ph .route button:focus-visible{color:var(--snow);background:rgba(15,24,29,.78);box-shadow:inset 0 0 0 1px rgba(227,154,78,.75)}
+.ph .route .on b,.ph .route button:hover b{background:var(--ember);color:#fff}
+.ph .route .done b{background:rgba(227,154,78,.55)}
+.ph .in{z-index:2}
+.ph .in small{color:rgba(233,237,240,.6);font-size:13px;letter-spacing:.02em}
+.ph .ring{z-index:2}
+.ph .ring svg{width:26px;height:26px;margin-bottom:6px;display:block;margin-left:auto;margin-right:auto}
+@media(max-width:1180px){.ph .route span{display:none}.ph .route .on span{display:inline}}
+@media(max-width:760px){.ph{min-height:0!important;aspect-ratio:auto!important;padding-top:min(78vw,340px)}#inside .ph .in{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:0 10px 10px}.ph:before{background:linear-gradient(180deg,rgba(15,24,29,.5),rgba(15,24,29,0) 22%,rgba(15,24,29,0) 45%,rgba(15,24,29,.85) 75%)}
+.ph .sl{inset:0 0 auto 0;height:calc(min(78vw,340px) + 150px);transform:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.ph{background:#0f181d}
+.ph .route{left:10px;right:10px;gap:0}.ph .route button{padding:3px;font-size:10px;letter-spacing:.08em;gap:6px}.ph .route .on button{padding-right:10px}.ph .route b{width:22px;height:22px}.ph .in small{font-size:12px}}
 .ph .in{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);max-width:520px;padding:26px;border-radius:22px;display:flex;flex-direction:column;gap:14px}
 .badge{align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(227,154,78,.18);color:var(--ember);box-shadow:inset 0 0 0 1px rgba(227,154,78,.5)}
 .ph h3{font-size:clamp(26px,3vw,38px);font-weight:300}
@@ -447,12 +469,15 @@ footer a:hover{color:var(--snow)}
   <h2 data-i="inH">Step inside the <em class="s">Firn Suite</em>.</h2>
   <p class="lead" data-i="inP">The film shows the way. Explore lets your guest stop and look around one signature space themselves.</p>
   <div class="ph">
-   <button class="ring" type="button" id="o3d2" aria-label="Open the 3D walk-through"><span data-i="ring">Step<br>inside</span></button>
+   <div class="sl" id="sl3d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <ol class="route" id="rt3d" aria-label="The seven stops of the walk"><li><button type="button" data-k="1"><b>1</b><span data-i="st1">Fire</span></button></li><li><button type="button" data-k="2"><b>2</b><span data-i="st2">Tea by the glass</span></button></li><li><button type="button" data-k="3"><b>3</b><span data-i="st3">Glass wall</span></button></li><li><button type="button" data-k="4"><b>4</b><span data-i="st4">Balcony</span></button></li><li><button type="button" data-k="5"><b>5</b><span data-i="st5">Granite bath</span></button></li><li><button type="button" data-k="6"><b>6</b><span data-i="st6">Bed</span></button></li><li><button type="button" data-k="7"><b>7</b><span data-i="st7">Rain shower</span></button></li></ol>
+   <button class="ring" type="button" id="o3d2" aria-label="Open the 3D walk-through"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5"/><path d="M16 3v26M23 26.5l2.6-1.2-1.2-2.6"/></svg><span data-i="ring">360°<br>Step inside</span></span></button>
    <div class="in glass">
-    <span class="badge" data-i="inBadge">Explorable 3D view</span>
-    <h3 data-i="inH3">Seven stops, from the fire to the rain shower.</h3>
-    <p data-i="inP2">Scroll to walk through the suite, drag to look around. It only loads when you open it, in a lighter version on phones.</p>
-    <div class="acts"><button class="btn" type="button" id="o3d" data-i="inBtn">Step inside</button><a class="nt" href="../firn/3d/" target="_blank" rel="noopener" id="n3d" data-i="inNew">Open in a new tab</a></div>
+    <span class="badge" data-i="inBadge">Interactive 3D · 7 stops</span>
+    <h3 data-i="inH3">Not a video. A suite you can walk into.</h3>
+    <p data-i="inP2">Move through the Firn Suite at your own pace, from the fire to the rain shower. Stop anywhere, turn around, look up at the beams. And the booking button waits right inside the room.</p>
+    <div class="acts"><button class="btn" type="button" id="o3d" data-i="inBtn">Walk into the suite</button><a class="nt" href="../firn/3d/" target="_blank" rel="noopener" id="n3d" data-i="inNew">Open in a new tab</a></div>
+    <small data-i="inNote">Opens full screen · tap a stop above to start there</small>
    </div>
   </div>
  </div>
@@ -637,8 +662,8 @@ n3k:"03 · Tempo",n3h:"Schnell auf jedem Handy.",n3p:"Der Film lädt in Qualitä
 n4k:"04 · Einblick",n4h:"Sehen, wo Ihre Gäste verweilen.",n4p:"Ich messe die Zeit in jedem Kapitel und die Klicks auf jeden Buchungsknopf. So wissen Sie, welcher Raum Ihr Haus verkauft.",
 openBtn:"Die ganze Seite öffnen ↗",liveBtn:"Live-Seite öffnen",loading:"Film wird geladen",
 inK:"Option 2 · Explore",inH:'Treten Sie ein in die <em class="s">Firn Suite</em>.',inP:"Der Film zeigt den Weg. Mit Explore bleibt Ihr Gast in einem besonderen Raum stehen und schaut sich selbst um.",
-ring:"Ein<br>treten",inBadge:"Begehbare 3D-Ansicht",inH3:"Sieben Stationen, vom Kamin bis zur Regendusche.",
-inP2:"Scrollen Sie durch die Suite, ziehen Sie, um sich umzusehen. Sie lädt erst beim Öffnen, auf dem Handy in einer leichteren Version.",inBtn:"Eintreten",inNew:"In neuem Tab öffnen",
+ring:"360°<br>Eintreten",inBadge:"Interaktives 3D · 7 Stationen",inH3:"Kein Video. Eine Suite, die man betreten kann.",st1:"Kamin",st2:"Tee am Glas",st3:"Glaswand",st4:"Balkon",st5:"Granitwanne",st6:"Bett",st7:"Regendusche",inNote:"Öffnet im Vollbild · oben eine Station antippen, um dort zu starten",
+inP2:"Gehen Sie im eigenen Tempo durch die Firn Suite, vom Kamin bis zur Regendusche. Bleiben Sie stehen, drehen Sie sich um, schauen Sie hoch zu den Balken. Und der Buchungsknopf wartet direkt im Raum.",inBtn:"Suite betreten",inNew:"In neuem Tab öffnen",
 opK:"Zwei Optionen",opH:'Den Weg zeigen oder <em class="s">umsehen lassen</em>.',opP:"Beide starten mit Ihrem vorhandenen Material. Film ist die schnelle, verlässliche Geschichte. Explore ergänzt einen Raum, durch den Ihre Gäste selbst gehen.",
 c1k:"Option 1",c1b:"Für Häuser, die eine Geschichte wollen, die verkauft, auf jedem Gerät.",from:"ab",p1:"4.500 €",p2:"8.900 €",c1m:"+ Care 149 € pro Monat · Preise netto",
 c1l1:"Scroll-Film mit bis zu 4 Kapiteln, 20–40 Sekunden",c1l2:"Buchungsknopf und Zimmerdetails pro Kapitel",c1l3:"Läuft auf jedem Handy, fester Kameraweg",c1l4:"Live 3–4 Wochen nach Freigabe des Storyboards",
@@ -745,10 +770,21 @@ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-
 /* sticky CTA bar (phones and tablets): shows after the hero, hides while the preview section is on screen */
 /* Firn Suite 3D: loads only on tap, in a full-screen frame; the frame picks the lighter splat on phones */
 (function(){const x=document.getElementById('x3d'),c=document.getElementById('c3d');let fr=null,back=null;
- function open(e){back=e&&e.currentTarget;fr=document.createElement('iframe');fr.title='Firn Suite 3D walk-through';fr.allow='fullscreen';fr.src='../firn/3d/?embed=1&lang='+lang;x.appendChild(fr);x.hidden=false;
+ function open(e,k){back=e&&e.currentTarget;fr=document.createElement('iframe');fr.title='Firn Suite 3D walk-through';fr.allow='fullscreen';fr.src='../firn/3d/?embed=1&lang='+lang+(k?'&stop='+k:'');x.appendChild(fr);x.hidden=false;
   document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();c.focus();setTimeout(()=>fr&&fr.focus(),400)}
  function close(){if(x.hidden)return;x.hidden=true;if(fr){fr.src='about:blank';fr.remove();fr=null}document.documentElement.style.overflow='';if(lenis)lenis.start();if(back)back.focus()}
- ['o3d','o3d2'].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener('click',open)});
+ ['o3d','o3d2'].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener('click',e=>open(e))});
+ document.querySelectorAll('#rt3d button').forEach(b=>b.addEventListener('click',e=>open(e,+b.dataset.k)));
+ /* banner: real views from the 3D walk change stop by stop; images load only when the section comes near */
+ const ph=document.querySelector('#inside .ph'),sl=[...document.querySelectorAll('#sl3d i')],li=[...document.querySelectorAll('#rt3d li')],rt=document.getElementById('rt3d');
+ let cur=0,tm=null,vis=false,loaded=false;const sm=matchMedia('(max-width:760px)').matches?'-m':'';
+ function show(k){sl.forEach((s,i)=>s.classList.toggle('on',i===k));li.forEach((l,i)=>{l.classList.toggle('on',i+1===k);l.classList.toggle('done',i+1<k)});rt.style.setProperty('--rp',k>1?(k-1)/6:0);cur=k}
+ function tick(){show(cur>=7?0:cur+1)}
+ function run(){clearInterval(tm);tm=null;if(vis&&!document.hidden&&x.hidden)tm=setInterval(tick,3400)}
+ if(ph&&window.IntersectionObserver){new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!loaded){loaded=true;sl.forEach((s,i)=>{if(i)s.style.backgroundImage='url(../firn/3d/a/stop'+i+sm+'.webp)'})}});},{rootMargin:'700px 0px'}).observe(ph);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;run()},{threshold:.25}).observe(ph);document.addEventListener('visibilitychange',run);new MutationObserver(run).observe(x,{attributes:true,attributeFilter:['hidden']});
+  li.forEach((l,i)=>l.addEventListener('mouseenter',()=>{show(i+1);run()}));
+  if(matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--px',(-a*18).toFixed(1)+'px');ph.style.setProperty('--py',(-b*12).toFixed(1)+'px')})}
  c.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  const n=document.getElementById('n3d');if(n)n.addEventListener('click',()=>{n.href='../firn/3d/?lang='+lang})})();
 (function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;

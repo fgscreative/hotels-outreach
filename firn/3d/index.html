@@ -396,6 +396,7 @@ function frame(now){requestAnimationFrame(frame);lenis.raf(now);const dt=Math.mi
   if(fast>240&&pr<Math.min(devicePixelRatio,low?1:1.5)){pr=Math.min(pr+.1,low?1:1.5);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);fast=0}}}
 requestAnimationFrame(frame);
 await splat.initialized;ready=true;settle=60;window.__ready=true;document.body.classList.add('ready');
+{const s=+new URLSearchParams(location.search).get('stop');if(s>0&&s<NS)setTimeout(()=>goStop(s),500)}  // ?stop=k walks straight to stop k
 setTimeout(()=>$('poster').classList.add('off'),900);
 </script>
 </body>
