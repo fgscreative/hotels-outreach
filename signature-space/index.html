@@ -324,6 +324,14 @@ textarea{min-height:100px;resize:vertical}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ember)}
 .chk a{color:var(--snow)}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.fdone{display:none;grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:14px;padding:28px 6px;outline:none}
+form.done>:not(.fdone){display:none!important}
+form.done .fdone{display:flex;animation:fdIn .6s cubic-bezier(.2,.7,.2,1)}
+.fdone .ok{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--ember);color:var(--ink)}
+.fdone h3{font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:4px 0 0}
+.fdone p{font-size:17px;line-height:1.55;color:rgba(233,237,240,.82);max-width:46ch}
+.fdone .btn{margin-top:6px;font-size:15px;padding:11px 20px}
+@keyframes fdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 form .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
 .fmsg{grid-column:1/-1;font-size:14px;color:var(--ember);min-height:1em}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:36px}.cal{padding:18px 16px 14px}.cal-fr{height:720px}form{grid-template-columns:1fr;padding:18px}.p3{grid-template-columns:1fr}}
@@ -562,7 +570,7 @@ footer a:hover{color:var(--snow)}
    </div>
    <form id="form" class="glass" novalidate>
     <label><span data-i="fHotel">Hotel or property</span><input name="hotel" required autocomplete="organization"></label>
-    <label><span data-i="fWeb">Website</span><input name="web" type="url" required placeholder="https://" inputmode="url"></label>
+    <label><span data-i="fWeb">Website</span><input name="web" type="text" required placeholder="www.yourhotel.com" data-ip="fWebP" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="\s*(https?://)?([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}(/\S*)?\s*"></label>
     <label><span data-i="fName">Your name</span><input name="name" required autocomplete="name"></label>
     <label><span data-i="fRole">Your role</span><input name="role" autocomplete="organization-title"></label>
     <label class="w"><span data-i="fMail">Email</span><input name="email" type="email" required autocomplete="email"></label>
@@ -572,6 +580,7 @@ footer a:hover{color:var(--snow)}
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit" data-i="fBtn">Request my free preview</button>
     <p class="fmsg" id="fmsg" role="status"></p>
+    <div class="fdone" id="fdone" tabindex="-1" aria-live="polite"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 id="fdH"></h3><p id="fdP"></p><button type="button" class="btn ghost" id="fdAgain"></button></div>
    </form>
   </div>
  </div>
@@ -646,13 +655,13 @@ callB:"Termin buchen ↗",calEy:"Oder einen Termin buchen",calT:"30 Minuten mit 
 fHotel:"Hotel oder Objekt",fWeb:"Website",fName:"Ihr Name",fRole:"Ihre Rolle",fMail:"E-Mail",fMsg:"Welchen Raum soll die Vorschau zeigen? (optional)",
 fRights:"Wir besitzen die Fotos und Filme auf unserer Website oder dürfen sie nutzen und erlauben Felipe Sayao Studio, sie für diese private Vorschau zu verwenden.",
 fConsent:'Ich bin einverstanden, dass Felipe Sayao Studio mich per E-Mail zu dieser Vorschau kontaktiert. Ich kann das jederzeit widerrufen. Details im <a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Datenschutzhinweis</a>.',
-fBtn:"Meine Gratis-Vorschau anfragen",ftPriv:"Datenschutz"};
+fBtn:"Meine Gratis-Vorschau anfragen",fWebP:"www.ihrhotel.de",ftPriv:"Datenschutz"};
 const HC={en:[["01 · Arrive","The road ends in the snow.","Check dates"],["02 · Firn Suite","Wake up to the face.","Book this suite"],["03 · Sky Pool","Warm water, cold air.","Check dates"],["04 · Recovery Garden","Cold. Heat. Rest.","See the ritual"]],
 de:[["01 · Ankommen","Die Straße endet im Schnee.","Termine prüfen"],["02 · Firn Suite","Aufwachen vor der Wand.","Diese Suite buchen"],["03 · Sky Pool","Warmes Wasser, kalte Luft.","Termine prüfen"],["04 · Recovery Garden","Kälte. Wärme. Ruhe.","Zum Ritual"]]};
 const HREF=["../firn/#book","../firn/#rooms","../firn/#book","../firn/#spa"];
 const MSG={en:["Please fill in the required fields and tick both boxes.","Your email app opens with the request filled in. Send it, and I'll reply within two working days.","Sending…","Thank you, your request is with me. I'll reply within two working days."],
 de:["Bitte füllen Sie die Pflichtfelder aus und setzen Sie beide Häkchen.","Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage. Senden Sie sie ab, ich antworte innerhalb von zwei Werktagen.","Wird gesendet…","Danke, Ihre Anfrage ist bei mir. Ich antworte innerhalb von zwei Werktagen."]};
-const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.innerHTML);
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.innerHTML);document.querySelectorAll('[data-ip]').forEach(e=>EN[e.dataset.ip]=e.getAttribute('placeholder'));
 document.querySelectorAll('[data-ia]').forEach(e=>EN[e.dataset.ia]=e.getAttribute('alt'));
 let lang='en',chap=-1;
 const lb=document.getElementById('lang'),fmsg=document.getElementById('fmsg');
@@ -662,6 +671,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  document.title=HEAD[l].t;document.querySelector('meta[name=description]').content=HEAD[l].d;document.querySelector('link[rel=canonical]').href=HEAD[l].c;
  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.innerHTML=v});
  document.querySelectorAll('[data-ia]').forEach(e=>{const k=e.dataset.ia,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.setAttribute('alt',v)});
+ document.querySelectorAll('[data-ip]').forEach(e=>{const k=e.dataset.ip,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.setAttribute('placeholder',v)});
  lb.textContent=l==='de'?'EN':'DE';lb.setAttribute('aria-label',l==='de'?'English':'Deutsch');
  fmsg.textContent='';setHC(Math.max(0,chap),true);calR()}
 lb.addEventListener('click',()=>setLang(lang==='en'?'de':'en'));
@@ -717,10 +727,19 @@ function navState(){nav.classList.toggle('solid',scrollY>inside.offsetTop-70)}
 /* ---------- form: opens a prefilled email to Felipe ---------- */
 const form=document.getElementById('form');
 /* form delivery: Web3Forms sends each entry to hello@felipesayao.studio; with no key set (or on a network error) it falls back to mailto */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fDone(n,h,m){const L=lang==='de',first=String(n).trim().split(/\s+/)[0];
+ fdH.textContent=L?'Anfrage erhalten. Danke, '+first+'.':'Request received. Thank you, '+first+'.';
+ fdP.innerHTML=L?'Ihre Anfrage für <b>'+esc(h)+'</b> ist bei mir. Ich melde mich innerhalb von zwei Werktagen unter <b>'+esc(m)+'</b>, mit Ihrem privaten Vorschau-Link oder einer kurzen Rückfrage.':'Your request for <b>'+esc(h)+'</b> is with me. I will reply to <b>'+esc(m)+'</b> within two working days, with your private preview link or a short question.';
+ fdAgain.textContent=L?'Weitere Anfrage senden':'Send another request';
+ form.classList.add('done');form.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>fdone.focus({preventScroll:true}),400)}
+const fdH=document.getElementById('fdH'),fdP=document.getElementById('fdP'),fdAgain=document.getElementById('fdAgain'),fdone=document.getElementById('fdone');
+fdAgain.addEventListener('click',()=>{form.classList.remove('done');form.hotel.focus()});
 const FORM={url:'https://api.web3forms.com/submit',key:'dae81bb7-61ce-478e-82b1-54c511a82156'};
 form.addEventListener('submit',async e=>{e.preventDefault();
  if(!form.checkValidity()){fmsg.textContent=MSG[lang][0];form.reportValidity();return}
  const d=new FormData(form),L=lang==='de';if(d.get('botcheck'))return;
+ let w=String(d.get('web')||'').trim();if(!/^https?:\/\//i.test(w))w='https://'+w;d.set('web',w);
  const body=['Hotel: '+d.get('hotel'),'Website: '+d.get('web'),'Name: '+d.get('name'),(L?'Rolle: ':'Role: ')+(d.get('role')||'-'),'E-Mail: '+d.get('email'),'',(L?'Raum für die Vorschau: ':'Space for the preview: ')+(d.get('msg')||'-'),'',
   (L?'Rechte an den Medien bestätigt, Einwilligung zur Kontaktaufnahme per E-Mail erteilt.':'Media rights confirmed, consent to be contacted by email given.')].join('\n');
  const subj=(L?'Signature Space Vorschau: ':'Signature Space preview: ')+d.get('hotel');
@@ -732,7 +751,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
     Hotel:d.get('hotel'),Website:d.get('web'),Name:d.get('name'),Role:d.get('role')||'-',Email:d.get('email'),'Space for the preview':d.get('msg')||'-',
     'Media rights':'confirmed','Consent to email contact':'given',Language:lang,Page:location.href,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-  window.__sent=true;form.reset();fmsg.textContent=MSG[lang][3]}
+  window.__sent=true;fDone(d.get('name'),d.get('hotel'),d.get('email'));form.reset();fmsg.textContent=''}
  catch(_){mailto()}finally{btn.disabled=false}});
 
 /* ---------- hero visual canvas ---------- */
