@@ -633,7 +633,7 @@ footer{padding:70px clamp(18px,3.4vw,52px) 30px;background:var(--deep)}
 <script src="js/lenis.min.js"></script>
 <script>
 {
-const SRC={"N": 777, "R": [[0, 216], [217, 432], [433, 559], [560, 776]], "hi": ["film/hi-0.zip", "film/hi-1.zip", "film/hi-2.zip", "film/hi-3.zip", "film/hi-4.zip", "film/hi-5.zip", "film/hi-6.zip"], "mid": ["film/mid-0.zip", "film/mid-1.zip", "film/mid-2.zip", "film/mid-3.zip", "film/mid-4.zip"], "lo": ["film/lo-0.zip", "film/lo-1.zip", "film/lo-2.zip", "film/lo-3.zip"]};
+const SRC={"N": 777, "R": [[0, 216], [217, 432], [433, 559], [560, 776]], "hi": ["film/hi-0.zip", "film/hi-1.zip", "film/hi-2.zip", "film/hi-3.zip", "film/hi-4.zip", "film/hi-5.zip", "film/hi-6.zip"], "mid": ["film/mid-0.zip", "film/mid-1.zip", "film/mid-2.zip", "film/mid-3.zip", "film/mid-4.zip"], "lo": ["film/lo-0.zip", "film/lo-1.zip", "film/lo-2.zip", "film/lo-3.zip"], "xl": ["film/xl-0.zip", "film/xl-1.zip", "film/xl-2.zip", "film/xl-3.zip", "film/xl-4.zip", "film/xl-5.zip", "film/xl-6.zip"]};
 const RM=false; // effects stay on by design
 const hasG=!!window.gsap;if(hasG){gsap.registerPlugin(ScrollTrigger,SplitText)}
 
@@ -694,7 +694,12 @@ function clipWord(){const r=word.getBoundingClientRect(),sr=stage.getBoundingCli
 /* ---------- frames ---------- */
 const lite=innerWidth<820||(navigator.connection&&navigator.connection.saveData);
 const px=innerWidth*Math.min(devicePixelRatio||1,2);
-const tier=lite?'lo':(px>1700?'hi':'mid'),CACHE=tier==='hi'?44:tier==='mid'?60:32;
+/* xl (2560 px) where the 1080p frame would be enlarged more than 1.15x; ?tier=xl|hi|mid|lo forces one */
+const zoom=(()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);let fw,fh;
+ if(w>900){fw=w-Math.round(Math.max(270,w*.22))-18;fh=h-36}else{fw=w-20;fh=h-20}return Math.max(fw*d/1920,fh*d/1080)})();
+const qt=new URLSearchParams(location.search).get('tier');
+const tier=(qt&&SRC[qt])?qt:lite?'lo':(SRC.xl&&zoom>1.15?'xl':px>1700?'hi':'mid'),CACHE=tier==='xl'?32:tier==='hi'?44:tier==='mid'?60:32;
+window.__tier=tier;
 const blobs=new Array(N).fill(null),bmp=new Map(),pending=new Set();
 let cur=0,target=0,dirty=true,last=performance.now();
 function unzip(buf){const v=new DataView(buf),out=[];let o=0;
