@@ -206,14 +206,23 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .inside{background:var(--ink);color:var(--snow)}
 .inside .eyebrow{color:var(--ember)}
 .inside .lead{color:rgba(233,237,240,.75)}
-.ph{position:relative;margin-top:46px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;min-height:380px;background:#0b1216 url(../firn/i/suite-hero.webp) center/cover}
+.ph{position:relative;margin-top:46px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;min-height:380px;background:#0b1216 url(../firn/3d/a/poster.webp) center/cover}
 .ph:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,24,29,.85),rgba(15,24,29,.2))}
 .ph .in{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);max-width:520px;padding:26px;border-radius:22px;display:flex;flex-direction:column;gap:14px}
 .badge{align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(227,154,78,.18);color:var(--ember);box-shadow:inset 0 0 0 1px rgba(227,154,78,.5)}
 .ph h3{font-size:clamp(26px,3vw,38px);font-weight:300}
 .ph p{color:rgba(233,237,240,.82);font-weight:300}
-.ph .btn[disabled]{opacity:.6;cursor:not-allowed;transform:none;align-self:flex-start}
-.ph .ring{position:absolute;right:12%;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;border:1px dashed rgba(233,237,240,.45);display:grid;place-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,237,240,.8);text-align:center;animation:spin 30s linear infinite}
+.ph .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.ph .acts a.nt{color:rgba(233,237,240,.8);font-size:14px;text-underline-offset:4px}
+.ph .acts a.nt:hover{color:var(--snow)}
+.ph .ring{position:absolute;right:12%;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;border:1px dashed rgba(233,237,240,.55);display:grid;place-items:center;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--snow);text-align:center;background:rgba(15,24,29,.25);cursor:pointer;animation:spin 30s linear infinite;transition:background .4s,border-color .4s}
+.ph .ring:hover,.ph .ring:focus-visible{background:rgba(227,154,78,.28);border-color:var(--ember)}
+.x3d{position:fixed;inset:0;z-index:200;background:#0b1216}
+.x3d[hidden]{display:none}
+.x3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.x3d-c{position:absolute;top:13px;right:clamp(14px,2vw,28px);z-index:2;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--snow);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.x3d-c svg{width:18px;height:18px}
+@media(max-width:900px){.x3d-c{top:9px;width:42px;height:42px}}
 .ph .ring span{animation:spin 30s linear infinite reverse}
 @media(max-width:760px){.ph .ring{display:none}.ph{aspect-ratio:auto;min-height:480px}.ph .in{padding:18px}}
 
@@ -438,12 +447,12 @@ footer a:hover{color:var(--snow)}
   <h2 data-i="inH">Step inside the <em class="s">Firn Suite</em>.</h2>
   <p class="lead" data-i="inP">The film shows the way. Explore lets your guest stop and look around one signature space themselves.</p>
   <div class="ph">
-   <div class="ring"><span data-i="ring">Look<br>around</span></div>
+   <button class="ring" type="button" id="o3d2" aria-label="Open the 3D walk-through"><span data-i="ring">Step<br>inside</span></button>
    <div class="in glass">
-    <span class="badge" data-i="inBadge">Explorable 3D view · in production</span>
-    <h3 data-i="inH3">Turn, step closer, tap the fire.</h3>
-    <p data-i="inP2">The 3D view of the suite will appear here. Guests turn and move through the room and tap points of interest for details. On older phones the film plays in its place.</p>
-    <button class="btn" type="button" disabled data-i="inBtn">Coming soon</button>
+    <span class="badge" data-i="inBadge">Explorable 3D view</span>
+    <h3 data-i="inH3">Seven stops, from the fire to the rain shower.</h3>
+    <p data-i="inP2">Scroll to walk through the suite, drag to look around. It only loads when you open it, in a lighter version on phones.</p>
+    <div class="acts"><button class="btn" type="button" id="o3d" data-i="inBtn">Step inside</button><a class="nt" href="../firn/3d/" target="_blank" rel="noopener" id="n3d" data-i="inNew">Open in a new tab</a></div>
    </div>
   </div>
  </div>
@@ -600,6 +609,7 @@ footer a:hover{color:var(--snow)}
 </section>
 </main>
 
+<div class="x3d" id="x3d" role="dialog" aria-modal="true" aria-label="Firn Suite 3D walk-through" hidden><button class="x3d-c" type="button" id="c3d" aria-label="Close the 3D view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sb-t"><b data-i="sbT">Free preview chapter</b><small data-i="sbS">From your own photos, free</small></div><a class="btn" href="#preview" tabindex="-1" data-i="sbB">Get my preview</a></div>
 <footer>
  <div class="wrap">
@@ -627,8 +637,8 @@ n3k:"03 · Tempo",n3h:"Schnell auf jedem Handy.",n3p:"Der Film lädt in Qualitä
 n4k:"04 · Einblick",n4h:"Sehen, wo Ihre Gäste verweilen.",n4p:"Ich messe die Zeit in jedem Kapitel und die Klicks auf jeden Buchungsknopf. So wissen Sie, welcher Raum Ihr Haus verkauft.",
 openBtn:"Die ganze Seite öffnen ↗",liveBtn:"Live-Seite öffnen",loading:"Film wird geladen",
 inK:"Option 2 · Explore",inH:'Treten Sie ein in die <em class="s">Firn Suite</em>.',inP:"Der Film zeigt den Weg. Mit Explore bleibt Ihr Gast in einem besonderen Raum stehen und schaut sich selbst um.",
-ring:"Selbst<br>umsehen",inBadge:"Begehbare 3D-Ansicht · in Arbeit",inH3:"Umdrehen, näher treten, auf den Kamin tippen.",
-inP2:"Hier erscheint die 3D-Ansicht der Suite. Gäste drehen sich und bewegen sich durch den Raum und tippen auf Details. Auf älteren Handys läuft an dieser Stelle der Film.",inBtn:"Bald verfügbar",
+ring:"Ein<br>treten",inBadge:"Begehbare 3D-Ansicht",inH3:"Sieben Stationen, vom Kamin bis zur Regendusche.",
+inP2:"Scrollen Sie durch die Suite, ziehen Sie, um sich umzusehen. Sie lädt erst beim Öffnen, auf dem Handy in einer leichteren Version.",inBtn:"Eintreten",inNew:"In neuem Tab öffnen",
 opK:"Zwei Optionen",opH:'Den Weg zeigen oder <em class="s">umsehen lassen</em>.',opP:"Beide starten mit Ihrem vorhandenen Material. Film ist die schnelle, verlässliche Geschichte. Explore ergänzt einen Raum, durch den Ihre Gäste selbst gehen.",
 c1k:"Option 1",c1b:"Für Häuser, die eine Geschichte wollen, die verkauft, auf jedem Gerät.",from:"ab",p1:"4.500 €",p2:"8.900 €",c1m:"+ Care 149 € pro Monat · Preise netto",
 c1l1:"Scroll-Film mit bis zu 4 Kapiteln, 20–40 Sekunden",c1l2:"Buchungsknopf und Zimmerdetails pro Kapitel",c1l3:"Läuft auf jedem Handy, fester Kameraweg",c1l4:"Live 3–4 Wochen nach Freigabe des Storyboards",
@@ -733,6 +743,14 @@ function calLoad(){if(CAL.done)return;CAL.done=true;const w=document.getElementB
 let lenis=null;
 if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-56}});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
 /* sticky CTA bar (phones and tablets): shows after the hero, hides while the preview section is on screen */
+/* Firn Suite 3D: loads only on tap, in a full-screen frame; the frame picks the lighter splat on phones */
+(function(){const x=document.getElementById('x3d'),c=document.getElementById('c3d');let fr=null,back=null;
+ function open(e){back=e&&e.currentTarget;fr=document.createElement('iframe');fr.title='Firn Suite 3D walk-through';fr.allow='fullscreen';fr.src='../firn/3d/?embed=1&lang='+lang;x.appendChild(fr);x.hidden=false;
+  document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();c.focus();setTimeout(()=>fr&&fr.focus(),400)}
+ function close(){if(x.hidden)return;x.hidden=true;if(fr){fr.src='about:blank';fr.remove();fr=null}document.documentElement.style.overflow='';if(lenis)lenis.start();if(back)back.focus()}
+ ['o3d','o3d2'].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener('click',open)});
+ c.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ const n=document.getElementById('n3d');if(n)n.addEventListener('click',()=>{n.href='../firn/3d/?lang='+lang})})();
 (function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;
  const set=()=>{const on=pastHero&&!atForm;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1};
  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
