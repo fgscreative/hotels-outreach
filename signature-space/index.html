@@ -279,6 +279,35 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .p3 h3{font-size:21px;margin:12px 0 6px}
 .p3 p{font-size:15px;color:rgba(233,237,240,.75);font-weight:300}
 .fgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.lcol{display:flex;flex-direction:column;gap:28px;min-width:0}
+.cal{border-radius:22px;padding:22px 22px 16px}
+.cal-hd{display:flex;flex-direction:column;gap:3px;margin-bottom:16px}
+.cal-hd .eyebrow{color:var(--ember);margin:0}
+.cal-hd b{font-weight:400;font-size:20px;line-height:1.25}
+.cal-hd small{font-size:13px;color:rgba(233,237,240,.66)}
+.cal-body{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.cal-mh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:8px}
+.cal-nav{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--snow);font-size:20px;line-height:1;cursor:pointer}
+.cal-nav:hover:not([disabled]){background:rgba(233,237,240,.1)}
+.cal-nav[disabled]{opacity:.25;cursor:default}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-g i{font-style:normal;font-size:11px;letter-spacing:.06em;color:rgba(233,237,240,.5);padding:4px 0}
+.cal-g span,.cal-g button{display:grid;place-items:center;aspect-ratio:1;max-width:36px;width:100%;margin:auto;border-radius:50%;font:inherit;font-size:13px}
+.cal-g span{color:rgba(233,237,240,.3)}
+.cal-g button{border:0;cursor:pointer;background:rgba(227,154,78,.16);color:var(--snow);font-weight:500;transition:background .25s,color .25s}
+.cal-g button:hover,.cal-g button.sel{background:var(--ember);color:var(--ink)}
+.cal-g .td{box-shadow:inset 0 0 0 1px rgba(233,237,240,.35)}
+.cal-s{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cal-s>span{font-size:13px;color:rgba(233,237,240,.78);min-height:36px}
+.cal-sl{display:flex;flex-direction:column;gap:6px}
+.cal-sl button{border:1px solid rgba(233,237,240,.28);background:transparent;color:var(--snow);font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.cal-sl button:hover{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+.cal-note{margin-top:14px;font-size:12px;color:rgba(233,237,240,.55)}
+.cal-note a{color:rgba(233,237,240,.75)}
+.cal-fr{position:relative;border-radius:14px;overflow:hidden;background:#fff;height:660px}
+.cal-fr iframe{display:block;width:100%;height:100%;border:0}
+.cal-fr .ld{position:absolute;inset:0;display:grid;place-items:center;color:#5d6a70;font-size:14px;transition:opacity .4s}
+.cal-fr.ok .ld{opacity:0;pointer-events:none}
 .me{display:flex;gap:16px;align-items:flex-start}
 .me img{width:64px;height:64px;border-radius:50%;flex:none}
 .me b{display:block;font-weight:500;font-size:18px}
@@ -296,7 +325,7 @@ textarea{min-height:100px;resize:vertical}
 .chk a{color:var(--snow)}
 form .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
 .fmsg{grid-column:1/-1;font-size:14px;color:var(--ember);min-height:1em}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:36px}form{grid-template-columns:1fr;padding:18px}.p3{grid-template-columns:1fr}}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:36px}.cal{padding:18px 16px 14px}.cal-fr{height:720px}form{grid-template-columns:1fr;padding:18px}.p3{grid-template-columns:1fr}}
 
 footer{background:var(--ink2);color:rgba(233,237,240,.65);font-size:14px;padding:34px 0;border-top:1px solid rgba(233,237,240,.1)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -506,6 +535,7 @@ footer a:hover{color:var(--snow)}
    <div class="glass"><span class="no">3</span><h3 data-i="p3h">You get a private link</h3><p data-i="p3p">Not public, not indexed. I reply within two working days.</p></div>
   </div>
   <div class="fgrid">
+   <div class="lcol">
    <div class="me">
     <img src="../firn/i/felipe.webp" width="64" height="64" alt="Felipe Sayao">
     <div>
@@ -514,6 +544,20 @@ footer a:hover{color:var(--snow)}
      <p data-i="bio">Brazilian-German designer based in Kleve, Germany. More than 100 projects in eight years across web design, brand identity and creative direction. I direct and build every Signature Space myself.</p>
      <div class="links"><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio ↗</a><a href="https://calendar.app.google/KugJdBdkAysxdA6m8" target="_blank" rel="noopener" data-i="callB">Book a call ↗</a></div>
     </div>
+   </div>
+   <div class="cal glass" id="cal">
+    <div class="cal-hd"><span class="eyebrow" data-i="calEy">Or book a call</span><b data-i="calT">30 minutes with me, on video</b><small data-i="calM">Google Meet · Berlin time</small></div>
+    <div class="cal-in" id="calIn">
+     <div class="cal-body">
+      <div class="cal-m">
+       <div class="cal-mh"><button type="button" class="cal-nav" data-d="-1" aria-label="Previous month">&#8249;</button><span id="calMon"></span><button type="button" class="cal-nav" data-d="1" aria-label="Next month">&#8250;</button></div>
+       <div class="cal-g" id="calG"></div>
+      </div>
+      <div class="cal-s"><span id="calDay"></span><div class="cal-sl" id="calSl"></div></div>
+     </div>
+    </div>
+    <p class="cal-note"><span data-i="calN">Pick a day and my Google calendar opens right here.</span> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-i="calP">Google privacy ↗</a></p>
+   </div>
    </div>
    <form id="form" class="glass" novalidate>
     <label><span data-i="fHotel">Hotel or property</span><input name="hotel" required autocomplete="organization"></label>
@@ -596,7 +640,7 @@ p1h:"Sie senden Ihre Website",p1p:"Füllen Sie das Formular unten aus. Sagen Sie
 p2h:"Ich baue ein Kapitel",p2p:"Aus Ihren öffentlichen Fotos, und nur aus Material, das Sie freigeben.",
 p3h:"Sie bekommen einen privaten Link",p3p:"Nicht öffentlich, nicht indexiert. Ich antworte innerhalb von zwei Werktagen.",
 bio:"Brasilianisch-deutscher Designer aus Kleve. Über 100 Projekte in acht Jahren, von Webdesign über Markenidentität bis Creative Direction. Jeden Signature Space leite und baue ich selbst.",
-callB:"Termin buchen ↗",
+callB:"Termin buchen ↗",calEy:"Oder einen Termin buchen",calT:"30 Minuten mit mir, per Video",calM:"Google Meet · Berliner Zeit",calN:"Tag wählen, dann öffnet sich mein Google-Kalender direkt hier.",calP:"Google Datenschutz ↗",
 fHotel:"Hotel oder Objekt",fWeb:"Website",fName:"Ihr Name",fRole:"Ihre Rolle",fMail:"E-Mail",fMsg:"Welchen Raum soll die Vorschau zeigen? (optional)",
 fRights:"Wir besitzen die Fotos und Filme auf unserer Website oder dürfen sie nutzen und erlauben Felipe Sayao Studio, sie für diese private Vorschau zu verwenden.",
 fConsent:'Ich bin einverstanden, dass Felipe Sayao Studio mich per E-Mail zu dieser Vorschau kontaktiert. Ich kann das jederzeit widerrufen. Details im <a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Datenschutzhinweis</a>.',
@@ -617,8 +661,47 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.innerHTML=v});
  document.querySelectorAll('[data-ia]').forEach(e=>{const k=e.dataset.ia,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.setAttribute('alt',v)});
  lb.textContent=l==='de'?'EN':'DE';lb.setAttribute('aria-label',l==='de'?'English':'Deutsch');
- fmsg.textContent='';setHC(Math.max(0,chap),true)}
+ fmsg.textContent='';setHC(Math.max(0,chap),true);calR()}
 lb.addEventListener('click',()=>setLang(lang==='en'?'de':'en'));
+/* booking calendar: lookalike of Felipe's Google appointment page (Mon 14:00-16:30, Fri 15:00-16:30, Berlin, 30 min); any day or time click loads the real Google embed in place */
+var CAL={src:'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2SAmz0_lbq2tx6Rzvtz2QtzTtVvpyFPLySaeGORKRdMws-LV2hSHR5isXStifrhfprY0NyKfbP?gv=true',
+ slots:{1:['14:00','14:30','15:00','15:30','16:00','16:30'],5:['15:00','15:30','16:00','16:30']},off:0,sel:null,done:false};
+function calNow(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ return{y:+p.year,m:+p.month-1,d:+p.day,hm:p.hour+':'+p.minute}}
+function calFree(y,m,d){const n=calNow(),t=Date.UTC(y,m,d),t0=Date.UTC(n.y,n.m,n.d);if(t<t0)return[];const l=CAL.slots[new Date(t).getUTCDay()]||[];return t===t0?l.filter(h=>h>n.hm):l}
+function calT(h){if(lang==='de')return h;let[a,b]=h.split(':').map(Number);const pm=a>=12;a=a%12||12;return a+':'+String(b).padStart(2,'0')+(pm?' PM':' AM')}
+function calR(){if(CAL.done||!document.getElementById('calG'))return;const n=calNow(),L=lang==='de'?'de-DE':'en-GB';
+ const base=new Date(Date.UTC(n.y,n.m+CAL.off,1)),y=base.getUTCFullYear(),m=base.getUTCMonth();
+ document.getElementById('calMon').textContent=new Intl.DateTimeFormat(L,{month:'long',year:'numeric',timeZone:'UTC'}).format(base);
+ const nav=document.querySelectorAll('.cal-nav');nav[0].disabled=CAL.off<=0;nav[1].disabled=CAL.off>=2;
+ const wd=lang==='de'?['Mo','Di','Mi','Do','Fr','Sa','So']:['M','T','W','T','F','S','S'];
+ let h=wd.map(w=>'<i>'+w+'</i>').join('');const lead=(base.getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ for(let i=0;i<lead;i++)h+='<span aria-hidden="true"></span>';
+ let first=null;for(let d=1;d<=days;d++){const fr=calFree(y,m,d).length,td=CAL.off===0&&d===n.d?' td':'';
+  if(fr){if(!first)first=d;const lab=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m,d)));
+   h+='<button type="button" class="'+(td+(CAL.sel===y+'-'+m+'-'+d?' sel':'')).trim()+'" data-d="'+d+'" aria-label="'+lab+'">'+d+'</button>'}
+  else h+='<span class="'+td.trim()+'">'+d+'</span>'}
+ const g=document.getElementById('calG');g.innerHTML=h;
+ if(!CAL.sel||!CAL.sel.startsWith(y+'-'+m+'-'))CAL.sel=first?y+'-'+m+'-'+first:null;
+ calS()}
+function calS(){const day=document.getElementById('calDay'),sl=document.getElementById('calSl'),L=lang==='de'?'de-DE':'en-GB';
+ document.querySelectorAll('#calG button').forEach(b=>b.classList.toggle('sel',CAL.sel&&CAL.sel.endsWith('-'+b.dataset.d)&&CAL.sel.startsWith(CAL.selYM())));
+ if(!CAL.sel){day.textContent=lang==='de'?'Keine freien Termine in diesem Monat.':'No open times this month.';sl.innerHTML='';return}
+ const[y,m,d]=CAL.sel.split('-').map(Number);
+ day.textContent=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m,d)));
+ sl.innerHTML=calFree(y,m,d).map(t=>'<button type="button">'+calT(t)+'</button>').join('')}
+CAL.selYM=()=>{const n=calNow(),b=new Date(Date.UTC(n.y,n.m+CAL.off,1));return b.getUTCFullYear()+'-'+b.getUTCMonth()+'-'};
+function calLoad(){if(CAL.done)return;CAL.done=true;const w=document.getElementById('calIn');
+ w.innerHTML='<div class="cal-fr"><div class="ld">'+(lang==='de'?'Kalender wird geladen…':'Loading calendar…')+'</div><iframe title="'+(lang==='de'?'Termin mit Felipe Sayao buchen':'Book a call with Felipe Sayao')+'" src="'+CAL.src+'" loading="eager"></iframe></div>';
+ const f=w.querySelector('iframe');f.addEventListener('load',()=>f.parentNode.classList.add('ok'));
+ document.querySelector('.cal-note [data-i=calN]').innerHTML=lang==='de'?'Wählen Sie eine Zeit, Google bestätigt per E-Mail.':'Pick a time; Google confirms by email.';
+ document.querySelector('.cal-note [data-i=calN]').removeAttribute('data-i')}
+(function(){const c=document.getElementById('cal');if(!c)return;
+ c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||CAL.done)return;
+  if(b.classList.contains('cal-nav')){CAL.off=Math.max(0,Math.min(2,CAL.off+ +b.dataset.d));CAL.sel=null;calR();return}
+  calLoad()});
+ c.addEventListener('mouseover',e=>{const b=e.target.closest('#calG button');if(!b||CAL.done)return;const k=CAL.selYM()+b.dataset.d;if(k!==CAL.sel){CAL.sel=k;calS()}});
+ calR()})();
 
 /* ---------- smooth scroll ---------- */
 let lenis=null;
