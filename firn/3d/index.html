@@ -220,7 +220,7 @@ let L='en';
 const pad=n=>String(n).padStart(2,'0');
 // rail
 const ol=$('stops');
-for(let k=1;k<NS;k++){const li=document.createElement('li');li.dataset.k=k;li.tabIndex=0;li.innerHTML=`<b>${pad(WALK[SI[k]].k)}</b><span></span>`;ol.appendChild(li)}
+for(let k=1;k<NS;k++){const li=document.createElement('li');li.dataset.k=k;li.tabIndex=0;li.innerHTML=`<b>${pad(k)}</b><span></span>`;ol.appendChild(li)}
 // progress ticks
 for(let k=1;k<NS;k++){const i=document.createElement('i');i.style.left=(k/(NS-1)*100)+'%';$('prog').appendChild(i)}
 function setLang(l){L=l;document.documentElement.lang=l;const t=T[l];
@@ -237,7 +237,7 @@ const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 function goStop(k){lenis.scrollTo(k/(NS-1)*maxY(),{duration:Math.min(4.2,1.4+Math.abs(k-cur*(NS-1))*.6),easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2})}
 ol.addEventListener('click',e=>{const li=e.target.closest('li');if(li)goStop(+li.dataset.k)});
 ol.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();goStop(+li.dataset.k)}}});
-document.querySelectorAll('.mini .hs').forEach(h=>{const wi=SI.findIndex(i=>WALK[i].k===+h.dataset.k);if(wi<1){h.classList.add('off');return}h.addEventListener('click',()=>goStop(wi));h.addEventListener('keydown',e=>{if(e.key==='Enter')goStop(wi)})});
+document.querySelectorAll('.mini .hs').forEach(h=>{const wi=SI.findIndex(i=>WALK[i].k===+h.dataset.k);if(wi<1){h.style.display='none';return}h.querySelector('.hn').textContent=wi;h.addEventListener('click',()=>goStop(wi));h.addEventListener('keydown',e=>{if(e.key==='Enter')goStop(wi)})});
 $('next').addEventListener('click',()=>{const k=Math.round(cur*(NS-1));goStop(k>=NS-1?0:k+1)});
 let cur=0,shown=-1,forceP=null;
 const sm=x=>x<=0?0:x>=1?1:x*x*x*(x*(x*6-15)+10);
@@ -249,9 +249,9 @@ function ui(p,force){const t=p*(NS-1),k=Math.round(t),near=Math.abs(t-k)<.3;
  $('fill').style.height=(p*100)+'%';$('progb').style.width=(p*100)+'%';
  ol.querySelectorAll('li').forEach(li=>{const n=+li.dataset.k;li.classList.toggle('on',n===k&&near);li.classList.toggle('done',n<t-.3)});
  document.querySelectorAll('.mini .hs').forEach(h=>h.classList.toggle('on',+h.dataset.k===WALK[SI[Math.max(1,k)]].k));
- $('mpos').textContent=pad(WALK[SI[Math.max(1,k)]].k);
+ $('mpos').textContent=pad(Math.max(1,k));
  const show=k>=1&&near;$('card').classList.toggle('show',show);
- if(show&&(k!==shown||force)){shown=k;const s=T[L].s[WALK[SI[k]].k-1];$('cnum').textContent=pad(WALK[SI[k]].k);$('cpos').textContent=pad(k)+' / '+pad(NS-1);$('ctit').textContent=s[0];$('csub').textContent=s[1];$('next').textContent=k===NS-1?T[L].again:T[L].next;
+ if(show&&(k!==shown||force)){shown=k;const s=T[L].s[WALK[SI[k]].k-1];$('cnum').textContent=pad(k);$('cpos').textContent=pad(k)+' / '+pad(NS-1);$('ctit').textContent=s[0];$('csub').textContent=s[1];$('next').textContent=k===NS-1?T[L].again:T[L].next;
   document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px')}}
 setLang(new URLSearchParams(location.search).get('lang')==='de'?'de':'en');
 // 3D
