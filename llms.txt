@@ -1,0 +1,47 @@
+# Signature Space by Felipe Sayao Studio
+
+> Signature Space turns the photos and film a hotel or holiday home already has into a guided scroll film through the house, room by room, with a booking button in every room's chapter. As an option, one signature space becomes an explorable 3D space guests can step into. Built and directed by Felipe Sayao, Creative Alchemist & Director, Felipe Sayao Studio, Kleve, Germany.
+
+The landing page is available in English and German. Prices are net and start "from" the amounts below.
+
+## Pages
+
+- [Signature Space (English)](https://concepts.felipesayao.studio/signature-space/): the offer, a scroll film you can try, a 3D walk-through, options, process, FAQ and the free preview form
+- [Signature Space (Deutsch)](https://concepts.felipesayao.studio/signature-space/?lang=de): the same page in German
+- [Options and prices](https://concepts.felipesayao.studio/signature-space/#options): Film and Explore compared
+- [How it works](https://concepts.felipesayao.studio/signature-space/#how): free preview, media check and storyboard, build and launch
+- [FAQ](https://concepts.felipesayao.studio/signature-space/#faq): speed, photoshoots, AI, booking engines, ownership, accessibility
+- [Free preview](https://concepts.felipesayao.studio/signature-space/#preview): request one chapter built from your public photos
+
+## Options
+
+- Film, from €4,500 plus Care from €149 per month: scroll film with up to 4 chapters (20 to 40 seconds), booking button and room details per chapter, works on every phone with a fixed camera path, live 3 to 4 weeks after storyboard sign-off.
+- Explore, from €8,900 plus Care Plus from €299 per month: everything in Film plus one explorable 3D space with up to 8 points of interest, the film as fallback for older phones, live 5 to 6 weeks after storyboard sign-off. Needs more photos of that one space.
+- Care covers hosting of the film, monitoring, browser checks and small edits. The final files stay with the client if Care stops.
+
+## How it works
+
+1. Free preview scene: one chapter built from the hotel's public photos, sent as a private link. No cost, no obligation; reply within two working days.
+2. Media check and storyboard: €490, credited to the project.
+3. Build and launch: the client approves every scene; booking buttons and measurement are set up on launch.
+
+## What is included in both options
+
+- No reshoot: built from existing photos and film.
+- Directed storytelling: chapters and camera paths written for the house.
+- Direct bookings: a booking button per room that opens the hotel's booking engine, and a contact dock.
+- Speed on every device: quality tiers, a still image as fallback, a frame budget per device.
+- Found by search and AI: real text, headings and structured data around the film.
+- One film, many uses: website hero, short social clips and stills. Built in Webflow so the team can edit the text.
+
+## Principles
+
+- Nothing the house doesn't have: no added rooms, views, pools or furniture.
+- The client approves every scene before anything goes live.
+- Motion made with AI tools is checked frame by frame against the real place and labelled on the page.
+
+## Contact
+
+- Felipe Sayao Studio: [felipesayao.studio](https://felipesayao.studio/), hello@felipesayao.studio
+- LinkedIn: [Felipe Sayao](https://www.linkedin.com/in/felipe-g-sayao/)
+- Legal information: [Impressum](https://felipesayao.studio/legal-information)
