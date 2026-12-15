@@ -102,7 +102,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.02fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(42px,5.2vw,78px);margin:16px 0 22px}
 .hero .sub{font-size:clamp(17px,1.4vw,20px);max-width:540px;color:rgba(233,237,240,.86);font-weight:300}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero .ctas .ghost{color:var(--snow)}
 .usp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px;max-width:560px}
 .usp>div{border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.35}
@@ -253,45 +253,47 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 @media(max-width:1180px) and (min-width:761px){.ph .orb{right:3%;width:172px;height:172px;margin-top:-86px}}
 @media(max-width:760px){.ph{aspect-ratio:auto;min-height:480px}.ph .in{padding:18px}.ph .orb{width:128px;height:128px;right:12px;top:calc(min(78vw,340px) / 2 + 14px);margin-top:-64px}.ph .orb .pane{width:78px;margin:-31px 0 0 -39px;padding:8px 5px 7px;border-radius:10px;font-size:9px;font-weight:500;letter-spacing:.1em}.ph .orb .pane svg{width:17px;height:17px;margin-bottom:3px}.ph .orb .pane span::first-line{font-size:13px}.ph .orb .pane{transform:rotateX(6deg) rotateY(-13deg)}}
 
-/* Google reviews: hero rating, review band, quote rail */
-.hrate{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:9px 16px 9px 12px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--snow);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.hrate:hover{transform:translateY(-2px)}
-.hrate svg,.rscore svg{width:92px;height:17px;fill:var(--ember);flex:none}
-.hrate b{font-weight:500}.hrate span{color:rgba(233,237,240,.72)}.hrate span b{color:var(--snow)}
-.rev{background:var(--ink2);color:var(--snow);position:relative;overflow:hidden}
-.rev:before{content:"";position:absolute;inset:0;background:url(../firn/i/suite-21-1000.webp) center/cover;opacity:.38;filter:saturate(.7)}
-.rev:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 80% 40%,rgba(15,24,29,.35),rgba(15,24,29,.9) 70%),linear-gradient(180deg,rgba(15,24,29,.75),rgba(15,24,29,.2) 30%,rgba(15,24,29,.2) 70%,rgba(15,24,29,.85))}
-.rev .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:start}
+/* Google reviews: white review cards (distinct from the glass boxes), rating snippets, review band */
+.proof{display:flex;width:max-content;align-items:center;gap:14px;text-decoration:none;color:var(--snow);margin:28px 0 0}
+.proof .ava{display:flex}
+.proof .ava i,.rq figcaption i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:14px;color:#fff;background:var(--c,var(--ember))}
+.proof .ava i{box-shadow:0 0 0 2.5px var(--ink2);margin-left:-9px}.proof .ava i:first-child{margin-left:0}
+.proof .pt{display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.proof .pst{display:flex;align-items:center;gap:8px;font-size:15px}.proof .pst b{font-weight:500}
+.proof svg,.rtop svg,.rsum svg{fill:#F2B135;flex:none}
+.proof svg{width:96px;height:18px}
+.proof .psub{font-size:13px;color:rgba(233,237,240,.7);text-decoration:underline;text-decoration-color:rgba(233,237,240,.3);text-underline-offset:3px}
+.proof:hover .psub{color:var(--snow);text-decoration-color:var(--ember)}
+.rq{margin:0;background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.12)}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rtop svg{width:88px;height:16px}
+.rtop span{font-size:12px;font-weight:500;letter-spacing:.04em;color:#7a858b}
+.rq blockquote{margin:0;font-weight:350;font-size:16px;line-height:1.6;color:var(--ink)}
+.rq figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.rq figcaption b{display:block;font-weight:500;color:var(--ink)}
+.rq figcaption small{font-size:12px;color:var(--mute)}
+.rq.feat{grid-column:1/-1;padding:30px 34px 24px}
+.rq.feat blockquote{font-size:clamp(19px,1.6vw,23px);line-height:1.55;font-weight:300}
+.rev{background:radial-gradient(70% 80% at 85% 30%,rgba(227,154,78,.14),transparent 60%),radial-gradient(60% 70% at 10% 90%,rgba(70,96,127,.25),transparent 60%),var(--ink2);color:var(--snow)}
+.rev .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 64px;align-items:start}
 .rev .eyebrow{color:var(--ember)}
-.rev h2{margin-bottom:34px}
-.rscore{display:flex;align-items:center;gap:20px;padding:22px 0;border-top:1px solid rgba(233,237,240,.18);border-bottom:1px solid rgba(233,237,240,.18)}
-.rscore .big{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:64px;line-height:.9;color:var(--snow)}
-.rscore p{margin:6px 0 0;font-size:14px;color:rgba(233,237,240,.72);line-height:1.4}
-.rev .rall{display:inline-block;margin-top:22px;color:var(--snow);font-size:15px;text-underline-offset:4px}
-.rev .rnote{margin-top:14px;font-size:12px;color:rgba(233,237,240,.5);max-width:360px}
+.rev h2{margin-bottom:30px}
+.rsum{border-radius:20px;padding:26px 26px 22px;background:rgba(233,237,240,.06);box-shadow:inset 0 0 0 1px rgba(233,237,240,.14)}
+.rsum .row{display:flex;align-items:center;gap:18px}
+.rsum .big{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:64px;line-height:.85;color:var(--snow)}
+.rsum svg{width:110px;height:20px}
+.rsum p{margin:6px 0 0;font-size:14px;color:rgba(233,237,240,.75);line-height:1.4}
+.rsum .ava{display:flex;margin:18px 0 0}
+.rsum .ava i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:13px;color:#fff;background:var(--c);box-shadow:0 0 0 2.5px #1b262c;margin-left:-8px}.rsum .ava i:first-child{margin-left:0}
+.rsum .rall{display:inline-block;margin-top:18px;color:var(--snow);font-size:15px;text-underline-offset:4px}
+.rev .rnote{margin-top:14px;font-size:12px;color:rgba(233,237,240,.5);max-width:380px}
 .rcol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.rq{margin:0;border-radius:22px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:18px}
-.rq blockquote{margin:0;font-weight:300;font-size:16px;line-height:1.6;color:rgba(233,237,240,.9)}
-.rq.feat{grid-column:1/-1;padding:84px 40px 30px}
-.rq.feat blockquote{font-size:clamp(20px,1.75vw,25px);line-height:1.5;color:var(--snow)}
-.rq.feat:before{content:"\201C";position:absolute;top:2px;left:36px;font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:150px;line-height:1;color:var(--ember);opacity:.85}
-.rq figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px;line-height:1.3}
-.rq figcaption i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:15px;color:var(--ink);background:var(--ember)}
-.rq figcaption b{display:block;font-weight:500;color:var(--snow)}
-.rq figcaption small{font-size:12px;color:rgba(233,237,240,.55);letter-spacing:.02em}
-.rrail{margin:-12px 0 56px}
-.rrail>.cap{color:rgba(233,237,240,.6);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.rrail>.cap svg{width:70px;height:13px;fill:var(--ember)}
-.rmask{overflow:hidden;margin:0 calc(50% - 50vw);padding:6px 0 30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rtrack{display:flex;gap:18px;width:max-content;animation:rmq 80s linear infinite;animation-play-state:paused}
-.rrail.run .rtrack{animation-play-state:running}
-.rrail.run .rmask:hover .rtrack,.rrail.run .rmask:focus-within .rtrack{animation-play-state:paused}
-.rtrack .rq{width:360px;flex:none;padding:22px 24px 20px}
-.rtrack .rq blockquote{font-size:15px}
-@keyframes rmq{to{transform:translateX(calc(-50% - 9px))}}
-@media(prefers-reduced-motion:reduce){.rtrack{animation:none;width:auto}.rmask{overflow-x:auto;-webkit-mask-image:none;mask-image:none;margin:0;padding:6px 0 18px}.rtrack [aria-hidden]{display:none}}
-@media(max-width:980px){.rev .wrap{grid-template-columns:1fr}.rev h2{margin-bottom:24px}}
-@media(max-width:640px){.rcol{grid-template-columns:1fr}.rq.feat{padding:66px 24px 24px}.rq.feat:before{font-size:110px;left:20px;top:0}.rtrack .rq{width:290px}.rscore .big{font-size:52px}.hrate{font-size:13px;gap:10px}.hrate svg{width:78px}}
+.rrow{margin:-14px 0 60px}
+.rrow .proof{margin:0 0 20px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.rev .wrap{grid-template-columns:1fr}.rev h2{margin-bottom:22px}.rsum{max-width:520px}}
+@media(max-width:860px){.rgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82%,340px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 26px;margin:0 -20px;scrollbar-width:none}.rgrid::-webkit-scrollbar{display:none}.rgrid .rq{scroll-snap-align:start}}
+@media(max-width:640px){.rcol{grid-template-columns:1fr}.rq.feat{padding:24px 22px 20px}.rsum .big{font-size:54px}.proof{gap:12px}.proof .ava i{width:30px;height:30px;font-size:13px}}
 
 /* offer */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
@@ -453,11 +455,11 @@ footer a:hover{color:var(--snow)}
    <p class="cap" data-i="heroK">Signature Space · for hotels and holiday homes</p>
    <h1 data-i="heroH">Your rooms, as a film your guests <em class="s">scroll</em> through.</h1>
    <p class="sub" data-i="heroP">I turn the photos and film you already have into a guided journey through your house, room by room, ending at the booking button. As a scroll film for every phone, or as a 3D space your guests can step into.</p>
+   <a class="proof" href="#reviews"><span class="ava" aria-hidden="true"><i style="--c:#C77B3A">G</i><i style="--c:#46607F">T</i><i style="--c:#6E7F5C">F</i><i style="--c:#8A5A44">L</i><i style="--c:#3F6E73">A</i></span><span class="pt"><span class="pst"><svg viewBox="0 0 120 22" aria-hidden="true"><defs><path id="st" d="M11 1.2l2.9 6.4 7 .7-5.3 4.7 1.5 6.9L11 16.3l-6.1 3.6 1.5-6.9L1.1 8.3l7-.7z"/></defs><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><b>5/5</b></span><span class="psub" data-i="prS">54 reviews on Google</span></span></a>
    <div class="ctas">
     <a class="btn" href="#preview" data-i="heroB1">Request a free preview scene</a>
     <a class="btn ghost" href="#film" data-i="heroB2">Scroll the film</a>
    </div>
-   <a class="hrate glass" href="#reviews"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span><b>5/5</b> <span data-i="hrT">on Google · 54 reviews</span></span></a>
    <div class="usp">
     <div class="glass"><b>01</b><span><strong data-i="h1t">No new photoshoot</strong><span data-i="h1p">Built from the photos and film you already have.</span></span></div>
     <div class="glass"><b>02</b><span><strong data-i="h2t">Direct bookings</strong><span data-i="h2p">A booking button inside every room's chapter.</span></span></div>
@@ -600,14 +602,17 @@ footer a:hover{color:var(--snow)}
   <div class="rhead">
    <p class="cap eyebrow" data-i="rvK">Client voices</p>
    <h2 id="rvH" data-i="rvH">What my clients <em class="s">say</em>.</h2>
-   <div class="rscore"><span class="big">5/5</span><div><svg viewBox="0 0 120 22" aria-hidden="true"><defs><path id="st" d="M11 1.2l2.9 6.4 7 .7-5.3 4.7 1.5 6.9L11 16.3l-6.1 3.6 1.5-6.9L1.1 8.3l7-.7z"/></defs><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><p data-i="rvS">54 reviews on Google from clients of my branding and web work</p></div></div>
-   <a class="rall" href="https://maps.app.goo.gl/bJZZCpirXboPZ1Sz8" target="_blank" rel="noopener" data-i="rvA">Read all reviews on Google ↗</a>
+   <div class="rsum">
+    <div class="row"><span class="big">5/5</span><div><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><p data-i="rvS">54 reviews on Google from clients of my branding and web work</p></div></div>
+    <span class="ava" aria-hidden="true"><i style="--c:#C77B3A">G</i><i style="--c:#46607F">T</i><i style="--c:#6E7F5C">F</i><i style="--c:#8A5A44">L</i><i style="--c:#3F6E73">A</i></span>
+    <a class="rall" href="https://maps.app.goo.gl/bJZZCpirXboPZ1Sz8" target="_blank" rel="noopener" data-i="rvA">Read all reviews on Google ↗</a>
+   </div>
    <p class="rnote" data-i="rvN">Quoted from Google. Words in [brackets] are mine. Google marks reviews as not verified.</p>
   </div>
   <div class="rcol">
-   <figure class="glass rq feat"><blockquote data-i="rqGB">The execution is incredibly captivating when navigating our website. The visual differences between our offerings are presented with dynamic movements that spark curiosity. Felipe infused our Store Power website with energy and dynamism. The result is refreshingly vibrant.</blockquote><figcaption><i aria-hidden="true">G</i><span><b>Gabriele Becker</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
-   <figure class="glass rq"><blockquote data-i="rqTS">We are absolutely thrilled! [Felipe] created a fantastic website for us, designed the graphics, created the logo, and took care of everything else. He was always readily available, proactive, and contributed many creative ideas. Felipe's sensitivity and professionalism impressed us.</blockquote><figcaption><i aria-hidden="true">T</i><span><b>Tim Sievers</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
-   <figure class="glass rq"><blockquote data-i="rqFT">I had the pleasure of working with Felipe, and I can highly recommend him. He is extremely professional and friendly. Felipe always makes you feel comfortable and understood. His work is of the highest quality, and he exceeds expectations every time. Whether it's advice, support, or service – Felipe is dedicated and reliable.</blockquote><figcaption><i aria-hidden="true">F</i><span><b>Fatih Türköz</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
+   <figure class="rq feat"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqGB">The execution is incredibly captivating when navigating our website. The visual differences between our offerings are presented with dynamic movements that spark curiosity. Felipe infused our Store Power website with energy and dynamism. The result is refreshingly vibrant.</blockquote><figcaption><i aria-hidden="true" style="--c:#C77B3A">G</i><span><b>Gabriele Becker</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
+   <figure class="rq"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqTS">We are absolutely thrilled! [Felipe] created a fantastic website for us, designed the graphics, created the logo, and took care of everything else. He was always readily available, proactive, and contributed many creative ideas. Felipe's sensitivity and professionalism impressed us.</blockquote><figcaption><i aria-hidden="true" style="--c:#46607F">T</i><span><b>Tim Sievers</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
+   <figure class="rq"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqFT">I had the pleasure of working with Felipe, and I can highly recommend him. He is extremely professional and friendly. Felipe always makes you feel comfortable and understood. His work is of the highest quality, and he exceeds expectations every time. Whether it's advice, support, or service – Felipe is dedicated and reliable.</blockquote><figcaption><i aria-hidden="true" style="--c:#6E7F5C">F</i><span><b>Fatih Türköz</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure>
   </div>
  </div>
 </section>
@@ -653,9 +658,9 @@ footer a:hover{color:var(--snow)}
    <div class="glass"><span class="no">2</span><h3 data-i="p2h">I build one chapter</h3><p data-i="p2p">From your public photos, and only from media you allow me to use.</p></div>
    <div class="glass"><span class="no">3</span><h3 data-i="p3h">You get a private link</h3><p data-i="p3p">Not public, not indexed. I reply within two working days.</p></div>
   </div>
-  <div class="rrail" id="rrail">
-   <p class="cap"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span data-i="rrK">From my Google reviews</span></p>
-   <div class="rmask"><div class="rtrack"><figure class="glass rq"><blockquote data-i="rqLR">Top performance, top communication, and top quality. A very successful and straightforward collaboration. All this at a fair price with fast turnaround.</blockquote><figcaption><i aria-hidden="true">L</i><span><b>Lasse Reinhold</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq"><blockquote data-i="rqAS">His design and technical implementation are absolutely top-notch – he programmed everything himself and tailored it perfectly to my needs. The collaboration was professional and efficient, and the result exceeded my expectations.</blockquote><figcaption><i aria-hidden="true">A</i><span><b>Andreas Simons</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq"><blockquote data-i="rqVH">A top service provider in branding and design. Felipe has a real eye for that certain &quot;something&quot; and perfectly combines the worlds of design and brand communication. His clients' success is his top priority, making him highly recommended!</blockquote><figcaption><i aria-hidden="true">V</i><span><b>Valentin Höll</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq"><blockquote data-i="rqAC" lang="en">Thorough professional, goes far, far and above the scope and call of duty of whatever project. Absolutely workhorse. 10/10 highly recommend</blockquote><figcaption><i aria-hidden="true">A</i><span><b>Alvin Chong</b><small data-i="rsO">Google review</small></span></figcaption></figure><figure class="glass rq"><blockquote data-i="rqME">I can wholeheartedly recommend Felipe and will definitely hire him again for my next project. […] You should always have a web designer like him on your team.</blockquote><figcaption><i aria-hidden="true">M</i><span><b>Manuel Ewald</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq" aria-hidden="true"><blockquote data-c="rqLR">Top performance, top communication, and top quality. A very successful and straightforward collaboration. All this at a fair price with fast turnaround.</blockquote><figcaption><i aria-hidden="true">L</i><span><b>Lasse Reinhold</b><small data-c="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq" aria-hidden="true"><blockquote data-c="rqAS">His design and technical implementation are absolutely top-notch – he programmed everything himself and tailored it perfectly to my needs. The collaboration was professional and efficient, and the result exceeded my expectations.</blockquote><figcaption><i aria-hidden="true">A</i><span><b>Andreas Simons</b><small data-c="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq" aria-hidden="true"><blockquote data-c="rqVH">A top service provider in branding and design. Felipe has a real eye for that certain &quot;something&quot; and perfectly combines the worlds of design and brand communication. His clients' success is his top priority, making him highly recommended!</blockquote><figcaption><i aria-hidden="true">V</i><span><b>Valentin Höll</b><small data-c="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="glass rq" aria-hidden="true"><blockquote data-c="rqAC" lang="en">Thorough professional, goes far, far and above the scope and call of duty of whatever project. Absolutely workhorse. 10/10 highly recommend</blockquote><figcaption><i aria-hidden="true">A</i><span><b>Alvin Chong</b><small data-c="rsO">Google review</small></span></figcaption></figure><figure class="glass rq" aria-hidden="true"><blockquote data-c="rqME">I can wholeheartedly recommend Felipe and will definitely hire him again for my next project. […] You should always have a web designer like him on your team.</blockquote><figcaption><i aria-hidden="true">M</i><span><b>Manuel Ewald</b><small data-c="rsT">Google review · translated by Google</small></span></figcaption></figure></div></div>
+  <div class="rrow">
+   <a class="proof" href="#reviews"><span class="ava" aria-hidden="true"><i style="--c:#C77B3A">G</i><i style="--c:#46607F">T</i><i style="--c:#6E7F5C">F</i><i style="--c:#8A5A44">L</i><i style="--c:#3F6E73">A</i></span><span class="pt"><span class="pst"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><b>5/5</b></span><span class="psub" data-i="prS">54 reviews on Google</span></span></a>
+   <div class="rgrid"><figure class="rq"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqLR">Top performance, top communication, and top quality. A very successful and straightforward collaboration. All this at a fair price with fast turnaround.</blockquote><figcaption><i aria-hidden="true" style="--c:#8A5A44">L</i><span><b>Lasse Reinhold</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="rq"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqVH">A top service provider in branding and design. Felipe has a real eye for that certain &quot;something&quot; and perfectly combines the worlds of design and brand communication. His clients' success is his top priority, making him highly recommended!</blockquote><figcaption><i aria-hidden="true" style="--c:#5B5F8F">V</i><span><b>Valentin Höll</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure><figure class="rq"><div class="rtop"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg><span>Google</span></div><blockquote data-i="rqME">I can wholeheartedly recommend Felipe and will definitely hire him again for my next project. […] You should always have a web designer like him on your team.</blockquote><figcaption><i aria-hidden="true" style="--c:#9A6B2F">M</i><span><b>Manuel Ewald</b><small data-i="rsT">Google review · translated by Google</small></span></figcaption></figure></div>
   </div>
   <div class="fgrid">
    <div class="lcol">
@@ -714,7 +719,7 @@ footer a:hover{color:var(--snow)}
 <script>
 (()=>{
 /* ---------- copy (DE) ---------- */
-const DE={rqGB:"Bei der Reise durch unsere Website fesselt die Umsetzung enorm. Die visuellen Unterschiede unserer Angebote wurden mit dynamischen Bewegungen dargestellt, die Neugier wecken. Bei unserer Store-Power Website hat Felipe Schwung und Energie mit eingebracht. Erfrischend lebendig ist das Ergebnis.",rqTS:"Wir sind absolut begeistert! [Felipe] hat für uns eine fantastische Webseite erstellt, die Grafik gestaltet, das Logo entworfen und sich um alles gekümmert, was dazugehört. Er war jederzeit super gut erreichbar, hat mitgedacht und viele kreative Ideen eingebracht. Felipes Feingefühl und seine Professionalität haben uns beeindruckt.",rqFT:"Ich hatte das Vergnügen, mit Felipe zusammenzuarbeiten, und ich kann ihn nur wärmstens empfehlen. Er ist äußerst professionell, freundlich. Felipe sorgt stets dafür, dass man sich wohl und verstanden fühlt. Seine Arbeit ist von höchster Qualität, und er übertrifft die Erwartungen jedes Mal. Ob es um Beratung, Betreuung oder Service geht – Felipe ist engagiert und zuverlässig.",rqLR:"TOP Leistung, TOP Kommunikation &amp; TOP Qualität. Sehr erfolgreiche und unkomplizierte Zusammenarbeit. Das alles auch noch zu einem fairen Preis bei schneller Bearbeitung.",rqAS:"Sein Design und seine technische Umsetzung sind absolut erstklassig – alles wurde von ihm selbst programmiert und perfekt auf meine Bedürfnisse abgestimmt. Die Zusammenarbeit war professionell, effizient und das Ergebnis übertraf meine Erwartungen.",rqVH:"Top Dienstleister in Sachen Branding und Design. Felipe hat genau das richtige Auge für das gewisse \"Etwas\" und verknüpft die beiden Welten Design und Markenkommunikation perfekt. Der Erfolg seiner Kunden steht bei ihm an erster Stelle, deshalb eine absolute Empfehlung wert!",rqME:"Ich kann Felipe nur weiterempfehlen und werde ihn auch im kommenden Projekt wieder beauftragen. […] Einen solchen Webdesigner sollte man immer an seiner Seite haben.",hrT:"bei Google · 54 Bewertungen",rvK:"Kundenstimmen",rvH:"Was meine Kunden <em class=\"s\">sagen</em>.",rvS:"54 Bewertungen bei Google von Kunden meiner Branding- und Webprojekte",rvA:"Alle Bewertungen bei Google ↗",rvN:"Zitiert von Google. Wörter in [Klammern] sind von mir. Google kennzeichnet Bewertungen als nicht verifiziert.",rrK:"Aus meinen Google-Bewertungen",rsT:"Google-Bewertung",rsO:"Google-Bewertung · auf Englisch verfasst",navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",sbT:"Gratis-Vorschaukapitel",sbS:"Aus Ihren Fotos, kostenlos",sbB:"Vorschau anfragen",
+const DE={prS:"54 Bewertungen bei Google",rqGB:"Bei der Reise durch unsere Website fesselt die Umsetzung enorm. Die visuellen Unterschiede unserer Angebote wurden mit dynamischen Bewegungen dargestellt, die Neugier wecken. Bei unserer Store-Power Website hat Felipe Schwung und Energie mit eingebracht. Erfrischend lebendig ist das Ergebnis.",rqTS:"Wir sind absolut begeistert! [Felipe] hat für uns eine fantastische Webseite erstellt, die Grafik gestaltet, das Logo entworfen und sich um alles gekümmert, was dazugehört. Er war jederzeit super gut erreichbar, hat mitgedacht und viele kreative Ideen eingebracht. Felipes Feingefühl und seine Professionalität haben uns beeindruckt.",rqFT:"Ich hatte das Vergnügen, mit Felipe zusammenzuarbeiten, und ich kann ihn nur wärmstens empfehlen. Er ist äußerst professionell, freundlich. Felipe sorgt stets dafür, dass man sich wohl und verstanden fühlt. Seine Arbeit ist von höchster Qualität, und er übertrifft die Erwartungen jedes Mal. Ob es um Beratung, Betreuung oder Service geht – Felipe ist engagiert und zuverlässig.",rqLR:"TOP Leistung, TOP Kommunikation &amp; TOP Qualität. Sehr erfolgreiche und unkomplizierte Zusammenarbeit. Das alles auch noch zu einem fairen Preis bei schneller Bearbeitung.",rqAS:"Sein Design und seine technische Umsetzung sind absolut erstklassig – alles wurde von ihm selbst programmiert und perfekt auf meine Bedürfnisse abgestimmt. Die Zusammenarbeit war professionell, effizient und das Ergebnis übertraf meine Erwartungen.",rqVH:"Top Dienstleister in Sachen Branding und Design. Felipe hat genau das richtige Auge für das gewisse \"Etwas\" und verknüpft die beiden Welten Design und Markenkommunikation perfekt. Der Erfolg seiner Kunden steht bei ihm an erster Stelle, deshalb eine absolute Empfehlung wert!",rqME:"Ich kann Felipe nur weiterempfehlen und werde ihn auch im kommenden Projekt wieder beauftragen. […] Einen solchen Webdesigner sollte man immer an seiner Seite haben.",hrT:"bei Google · 54 Bewertungen",rvK:"Kundenstimmen",rvH:"Was meine Kunden <em class=\"s\">sagen</em>.",rvS:"54 Bewertungen bei Google von Kunden meiner Branding- und Webprojekte",rvA:"Alle Bewertungen bei Google ↗",rvN:"Zitiert von Google. Wörter in [Klammern] sind von mir. Google kennzeichnet Bewertungen als nicht verifiziert.",rsT:"Google-Bewertung",rsO:"Google-Bewertung · auf Englisch verfasst",navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",sbT:"Gratis-Vorschaukapitel",sbS:"Aus Ihren Fotos, kostenlos",sbB:"Vorschau anfragen",
 heroK:"Signature Space · für Hotels und Ferienhäuser",heroH:'Ihre Zimmer als Film, durch den Ihre Gäste <em class="s">scrollen</em>.',
 heroP:"Aus Ihren vorhandenen Fotos und Filmen mache ich eine geführte Reise durch Ihr Haus, Zimmer für Zimmer, bis zum Buchungsknopf. Als Scroll-Film für jedes Handy oder als 3D-Raum, den Ihre Gäste betreten.",
 heroB1:"Kostenlose Vorschau-Szene anfragen",heroB2:"Den Film ansehen",
@@ -789,7 +794,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-ia]').forEach(e=>{const k=e.dataset.ia,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.setAttribute('alt',v)});
  document.querySelectorAll('[data-ip]').forEach(e=>{const k=e.dataset.ip,v=(l==='de'?DE[k]:EN[k]);if(v!=null)e.setAttribute('placeholder',v)});
  lb.textContent=l==='de'?'EN':'DE';lb.setAttribute('aria-label',l==='de'?'English':'Deutsch');
- fmsg.textContent='';setHC(Math.max(0,chap),true);calR();if(window.__rsync)__rsync()}
+ fmsg.textContent='';setHC(Math.max(0,chap),true);calR()}
 lb.addEventListener('click',()=>setLang(lang==='en'?'de':'en'));
 /* booking calendar: lookalike of Felipe's Google appointment page (Mon 14:00-16:30, Fri 15:00-16:30, Berlin, 30 min); any day or time click loads the real Google embed in place */
 var CAL={src:'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2SAmz0_lbq2tx6Rzvtz2QtzTtVvpyFPLySaeGORKRdMws-LV2hSHR5isXStifrhfprY0NyKfbP?gv=true',
@@ -873,9 +878,6 @@ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-
  if(ph&&matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),a=(e.clientX-r.left-r.width/2)/innerWidth,f=(e.clientY-r.top-r.height/2)/innerHeight;tx=a*1.2;ty=f*.8;b.style.setProperty('--ox',(a*30).toFixed(1)+'deg');b.style.setProperty('--oy',(-f*24).toFixed(1)+'deg')});
  if(window.IntersectionObserver)new IntersectionObserver(es=>{on=es[0].isIntersecting;run()}).observe(b);else{on=true;run()}
  document.addEventListener('visibilitychange',run);new MutationObserver(run).observe(x,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(still)draw()});draw()})();
-/* review rail: clones copy their source, the rail only moves while on screen */
-(function(){const r=document.getElementById('rrail');if(!r)return;const sync=()=>r.querySelectorAll('[data-c]').forEach(e=>{const o=r.querySelector('[data-i="'+e.dataset.c+'"]');if(o)e.innerHTML=o.innerHTML});sync();window.__rsync=sync;
- if(window.IntersectionObserver)new IntersectionObserver(es=>r.classList.toggle('run',es[0].isIntersecting)).observe(r);else r.classList.add('run')})();
 (function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;
  const set=()=>{const on=pastHero&&!atForm;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1};
  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
