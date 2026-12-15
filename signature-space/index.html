@@ -224,8 +224,6 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .ph .route .done b{background:rgba(227,154,78,.55)}
 .ph .in{z-index:2}
 .ph .in small{color:rgba(233,237,240,.6);font-size:13px;letter-spacing:.02em}
-.ph .ring{z-index:2}
-.ph .ring svg{width:26px;height:26px;margin-bottom:6px;display:block;margin-left:auto;margin-right:auto}
 @media(max-width:1180px){.ph .route span{display:none}.ph .route .on span{display:inline}}
 @media(max-width:760px){.ph{min-height:0!important;aspect-ratio:auto!important;padding-top:min(78vw,340px)}#inside .ph .in{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:0 10px 10px}.ph:before{background:linear-gradient(180deg,rgba(15,24,29,.5),rgba(15,24,29,0) 22%,rgba(15,24,29,0) 45%,rgba(15,24,29,.85) 75%)}
 .ph .sl{inset:0 0 auto 0;height:calc(min(78vw,340px) + 150px);transform:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.ph{background:#0f181d}
@@ -237,16 +235,23 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .ph .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .ph .acts a.nt{color:rgba(233,237,240,.8);font-size:14px;text-underline-offset:4px}
 .ph .acts a.nt:hover{color:var(--snow)}
-.ph .ring{position:absolute;right:12%;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;border:1px dashed rgba(233,237,240,.55);display:grid;place-items:center;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--snow);text-align:center;background:rgba(15,24,29,.25);cursor:pointer;animation:spin 30s linear infinite;transition:background .4s,border-color .4s}
-.ph .ring:hover,.ph .ring:focus-visible{background:rgba(227,154,78,.28);border-color:var(--ember)}
+.ph .orb{position:absolute;z-index:2;right:10%;top:50%;width:200px;height:200px;margin-top:-100px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;font:inherit;color:#fff;perspective:620px;-webkit-tap-highlight-color:transparent}
+.ph .orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 8px rgba(227,154,78,.45))}
+.ph .orb .pane{position:absolute;left:50%;top:50%;width:112px;margin:-44px 0 0 -56px;padding:12px 8px 11px;border-radius:14px;transform-style:preserve-3d;transform:rotateX(calc(9deg + var(--oy,0deg))) rotateY(calc(-20deg + var(--ox,0deg)));background:linear-gradient(150deg,#F2B577,#E39A4E 45%,#C97A30);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(90,45,8,.3),0 16px 34px rgba(0,0,0,.38);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.35;text-align:center;transition:transform .7s cubic-bezier(.2,.7,.2,1),background .4s,color .4s}
+.ph .orb .pane:before{content:"";position:absolute;inset:0;border-radius:inherit;background:#8a4c17;transform:translateZ(-7px);box-shadow:0 0 0 1px rgba(138,76,23,.6)}
+.ph .orb .pane svg{width:24px;height:24px;display:block;margin:0 auto 5px}
+.ph .orb .pane span{display:block}.ph .orb .pane span::first-line{font-size:17px;letter-spacing:.06em;font-weight:500}
+.ph .orb:hover .pane,.ph .orb:focus-visible .pane{transform:rotateX(0deg) rotateY(0deg) translateZ(18px);background:linear-gradient(150deg,#fff,var(--snow));color:var(--ink)}
+.ph .orb:hover .pane:before,.ph .orb:focus-visible .pane:before{background:#b9c2c8}
+.ph .orb:focus-visible{outline:2px solid var(--ember);outline-offset:6px}
 .x3d{position:fixed;inset:0;z-index:200;background:#0b1216}
 .x3d[hidden]{display:none}
 .x3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .x3d-c{position:absolute;top:13px;right:clamp(14px,2vw,28px);z-index:2;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--snow);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .x3d-c svg{width:18px;height:18px}
 @media(max-width:900px){.x3d-c{top:9px;width:42px;height:42px}}
-.ph .ring span{animation:spin 30s linear infinite reverse}
-@media(max-width:760px){.ph .ring{display:none}.ph{aspect-ratio:auto;min-height:480px}.ph .in{padding:18px}}
+@media(max-width:1180px) and (min-width:761px){.ph .orb{right:3%;width:172px;height:172px;margin-top:-86px}}
+@media(max-width:760px){.ph{aspect-ratio:auto;min-height:480px}.ph .in{padding:18px}.ph .orb{width:128px;height:128px;right:12px;top:calc(min(78vw,340px) / 2 + 14px);margin-top:-64px}.ph .orb .pane{width:78px;margin:-31px 0 0 -39px;padding:8px 5px 7px;border-radius:10px;font-size:9px;font-weight:500;letter-spacing:.1em}.ph .orb .pane svg{width:17px;height:17px;margin-bottom:3px}.ph .orb .pane span::first-line{font-size:13px}.ph .orb .pane{transform:rotateX(6deg) rotateY(-13deg)}}
 
 /* offer */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
@@ -471,7 +476,7 @@ footer a:hover{color:var(--snow)}
   <div class="ph">
    <div class="sl" id="sl3d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <ol class="route" id="rt3d" aria-label="The seven stops of the walk"><li><button type="button" data-k="1"><b>1</b><span data-i="st1">Fire</span></button></li><li><button type="button" data-k="2"><b>2</b><span data-i="st2">Tea by the glass</span></button></li><li><button type="button" data-k="3"><b>3</b><span data-i="st3">Glass wall</span></button></li><li><button type="button" data-k="4"><b>4</b><span data-i="st4">Balcony</span></button></li><li><button type="button" data-k="5"><b>5</b><span data-i="st5">Granite bath</span></button></li><li><button type="button" data-k="6"><b>6</b><span data-i="st6">Bed</span></button></li><li><button type="button" data-k="7"><b>7</b><span data-i="st7">Rain shower</span></button></li></ol>
-   <button class="ring" type="button" id="o3d2" aria-label="Open the 3D walk-through"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5"/><path d="M16 3v26M23 26.5l2.6-1.2-1.2-2.6"/></svg><span data-i="ring">360°<br>Step inside</span></span></button>
+   <button class="orb" type="button" id="o3d2" aria-label="Open the 3D walk-through"><canvas aria-hidden="true"></canvas><span class="pane"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5"/><path d="M16 3v26M23 26.5l2.6-1.2-1.2-2.6"/></svg><span data-i="ring">360°<br>Step inside</span></span></button>
    <div class="in glass">
     <span class="badge" data-i="inBadge">Interactive 3D · 7 stops</span>
     <h3 data-i="inH3">Not a video. A suite you can walk into.</h3>
@@ -787,6 +792,25 @@ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-
   if(matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--px',(-a*18).toFixed(1)+'px');ph.style.setProperty('--py',(-b*12).toFixed(1)+'px')})}
  c.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  const n=document.getElementById('n3d');if(n)n.addEventListener('click',()=>{n.href='../firn/3d/?lang='+lang})})();
+/* 360 orb: ember geodesic wireframe (icosphere, 1 subdivision) on a 2D canvas; runs only while on screen */
+(function(){const b=document.getElementById('o3d2');if(!b)return;const cv=b.querySelector('canvas'),g=cv.getContext('2d'),x=document.getElementById('x3d'),ph=b.closest('.ph');
+ const t=(1+Math.sqrt(5))/2;let V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+ let F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+ const nz=v=>{const l=Math.hypot(...v);return v.map(c=>c/l)};V=V.map(nz);const M={},mid=(a,c)=>{const k=a<c?a+'_'+c:c+'_'+a;if(M[k]==null){M[k]=V.length;V.push(nz(V[a].map((q,i)=>(q+V[c][i])/2)))}return M[k]};
+ F=F.flatMap(([a,c,d])=>{const p=mid(a,c),q=mid(c,d),r=mid(d,a);return[[a,p,r],[c,q,p],[d,r,q],[p,q,r]]});
+ const E=new Set();F.forEach(f=>[[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(([a,c])=>E.add(a<c?a+','+c:c+','+a)));const ED=[...E].map(k=>k.split(',').map(Number));
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let ang=.6,sp=1,spT=1,tx=0,ty=0,ox=0,oy=0,on=false,raf=0,last=0;
+ function draw(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d);if(!w)return;if(cv.width!==w){cv.width=cv.height=w}
+  const R=w*.46,c=w/2,ay=ang+ox,ax=-.38+oy,sy=Math.sin(ay),cy=Math.cos(ay),sx=Math.sin(ax),cx=Math.cos(ax);
+  const P=V.map(([a,e,f])=>{const X=a*cy+f*sy,Z0=-a*sy+f*cy,Y=e*cx-Z0*sx,Z=e*sx+Z0*cx;return[c+X*R,c-Y*R,Z]});
+  g.clearRect(0,0,w,w);g.lineWidth=1.15*d;g.lineJoin='round';
+  ED.map(([a,e])=>[a,e,(P[a][2]+P[e][2])/2]).sort((m,n)=>m[2]-n[2]).forEach(([a,e,z])=>{g.strokeStyle='rgba(227,154,78,'+(.22+.78*(z+1)/2).toFixed(3)+')';g.beginPath();g.moveTo(P[a][0],P[a][1]);g.lineTo(P[e][0],P[e][1]);g.stroke()})}
+ function frame(now){raf=0;if(!on||!x.hidden||document.hidden)return;const dt=Math.min((now-(last||now))/1000,.05);last=now;sp+=(spT-sp)*.06;ang+=dt*.26*sp;ox+=(tx-ox)*.06;oy+=(ty-oy)*.06;draw();raf=requestAnimationFrame(frame)}
+ function run(){if(still){draw();return}if(on&&x.hidden&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame)}}
+ b.addEventListener('pointerenter',()=>spT=4);b.addEventListener('pointerleave',()=>spT=1);
+ if(ph&&matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),a=(e.clientX-r.left-r.width/2)/innerWidth,f=(e.clientY-r.top-r.height/2)/innerHeight;tx=a*1.2;ty=f*.8;b.style.setProperty('--ox',(a*30).toFixed(1)+'deg');b.style.setProperty('--oy',(-f*24).toFixed(1)+'deg')});
+ if(window.IntersectionObserver)new IntersectionObserver(es=>{on=es[0].isIntersecting;run()}).observe(b);else{on=true;run()}
+ document.addEventListener('visibilitychange',run);new MutationObserver(run).observe(x,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(still)draw()});draw()})();
 (function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;
  const set=()=>{const on=pastHero&&!atForm;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1};
  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
