@@ -353,7 +353,7 @@ let lx=0,ly=0,dx=0,dy=0,hx=0,hy=0,drag=null;
 const clampL=(v,a)=>Math.max(-a,Math.min(a,v));
 addEventListener('pointermove',e=>{if(drag){dx=clampL(drag.x0+(e.clientX-drag.x)/innerWidth*2.4,1.6);dy=clampL(drag.y0+(e.clientY-drag.y)/innerHeight*2.2,1.1);lookUI()}else if(e.pointerType==='mouse'){hx=(e.clientX/innerWidth*2-1)*.12;hy=(e.clientY/innerHeight*2-1)*.07}});
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,x0:dx,y0:dy};canvas.style.cursor='grabbing'});
-for(const ev of['pointerup','pointercancel','blur'])addEventListener(ev,()=>{drag=null;canvas.style.cursor=''});
+for(const ev of['pointerup','pointercancel','blur'])addEventListener(ev,()=>{drag=null;canvas.style.cursor='grab'});
 function lookUI(){$('center').classList.toggle('on',Math.abs(dx)>.04||Math.abs(dy)>.04)}
 $('center').addEventListener('click',()=>{dx=0;dy=0;lookUI();settle=40});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0]}[e.key];if(k&&!e.shiftKey){dx=clampL(dx+k[0],1.6);lookUI()}if(e.key==='c'||e.key==='C'){dx=dy=0;lookUI()}});
