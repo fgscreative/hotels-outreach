@@ -824,7 +824,7 @@ function calS(){const day=document.getElementById('calDay'),sl=document.getEleme
  day.textContent=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m,d)));
  sl.innerHTML=calFree(y,m,d).map(t=>'<button type="button">'+calT(t)+'</button>').join('')}
 CAL.selYM=()=>{const n=calNow(),b=new Date(Date.UTC(n.y,n.m+CAL.off,1));return b.getUTCFullYear()+'-'+b.getUTCMonth()+'-'};
-function calLoad(){if(CAL.done)return;CAL.done=true;const w=document.getElementById('calIn');
+function calLoad(){if(CAL.done)return;CAL.done=true;window.__ph&&__ph('calendar_open');const w=document.getElementById('calIn');
  w.innerHTML='<div class="cal-fr"><div class="ld">'+(lang==='de'?'Kalender wird geladen…':'Loading calendar…')+'</div><iframe title="'+(lang==='de'?'Termin mit Felipe Sayao buchen':'Book a call with Felipe Sayao')+'" src="'+CAL.src+'" loading="eager"></iframe></div>';
  const f=w.querySelector('iframe');f.addEventListener('load',()=>f.parentNode.classList.add('ok'));
  document.querySelector('.cal-note [data-i=calN]').innerHTML=lang==='de'?'Wählen Sie eine Zeit, Google bestätigt per E-Mail.':'Pick a time; Google confirms by email.';
@@ -841,10 +841,10 @@ let lenis=null;
 if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-56}});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
 /* sticky CTA bar (phones and tablets): shows after the hero, hides while the preview section is on screen */
 /* Firn Suite 3D: loads only on tap, in a full-screen frame; the frame picks the lighter splat on phones */
-(function(){const x=document.getElementById('x3d'),c=document.getElementById('c3d');let fr=null,back=null;
- function open(e,k){back=e&&e.currentTarget;fr=document.createElement('iframe');fr.title='Firn Suite 3D walk-through';fr.allow='fullscreen';fr.src='../firn/3d/?embed=1&lang='+lang+(k?'&stop='+k:'');x.appendChild(fr);x.hidden=false;
+(function(){const x=document.getElementById('x3d'),c=document.getElementById('c3d');let fr=null,back=null,t3=0;
+ function open(e,k){back=e&&e.currentTarget;t3=Date.now();window.__ph&&__ph('3d_open',{stop:k||0,from:k?'route':(back&&back.id)||''});fr=document.createElement('iframe');fr.title='Firn Suite 3D walk-through';fr.allow='fullscreen';fr.src='../firn/3d/?embed=1&lang='+lang+(k?'&stop='+k:'');x.appendChild(fr);x.hidden=false;
   document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();c.focus();setTimeout(()=>fr&&fr.focus(),400)}
- function close(){if(x.hidden)return;x.hidden=true;if(fr){fr.src='about:blank';fr.remove();fr=null}document.documentElement.style.overflow='';if(lenis)lenis.start();if(back)back.focus()}
+ function close(){if(x.hidden)return;x.hidden=true;window.__ph&&__ph('3d_close',{seconds:Math.round((Date.now()-t3)/1000)});if(fr){fr.src='about:blank';fr.remove();fr=null}document.documentElement.style.overflow='';if(lenis)lenis.start();if(back)back.focus()}
  ['o3d','o3d2'].forEach(i=>{const b=document.getElementById(i);if(b)b.addEventListener('click',e=>open(e))});
  document.querySelectorAll('#rt3d button').forEach(b=>b.addEventListener('click',e=>open(e,+b.dataset.k)));
  /* banner: real views from the 3D walk change stop by stop; images load only when the section comes near */
@@ -858,7 +858,7 @@ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-
   li.forEach((l,i)=>l.addEventListener('mouseenter',()=>{show(i+1);run()}));
   if(matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--px',(-a*18).toFixed(1)+'px');ph.style.setProperty('--py',(-b*12).toFixed(1)+'px')})}
  c.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- const n=document.getElementById('n3d');if(n)n.addEventListener('click',()=>{n.href='../firn/3d/?lang='+lang})})();
+ const n=document.getElementById('n3d');if(n)n.addEventListener('click',()=>{n.href='../firn/3d/?lang='+lang;window.__ph&&__ph('3d_open',{stop:0,from:'new_tab'})})})();
 /* 360 orb: ember geodesic wireframe (icosphere, 1 subdivision) on a 2D canvas; runs only while on screen */
 (function(){const b=document.getElementById('o3d2');if(!b)return;const cv=b.querySelector('canvas'),g=cv.getContext('2d'),x=document.getElementById('x3d'),ph=b.closest('.ph');
  const t=(1+Math.sqrt(5))/2;let V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
@@ -901,7 +901,7 @@ const fdH=document.getElementById('fdH'),fdP=document.getElementById('fdP'),fdAg
 fdAgain.addEventListener('click',()=>{form.classList.remove('done');form.hotel.focus()});
 const FORM={url:'https://api.web3forms.com/submit',key:'dae81bb7-61ce-478e-82b1-54c511a82156'};
 form.addEventListener('submit',async e=>{e.preventDefault();
- if(!form.checkValidity()){fmsg.textContent=MSG[lang][0];form.reportValidity();return}
+ if(!form.checkValidity()){window.__ph&&__ph('form_invalid');fmsg.textContent=MSG[lang][0];form.reportValidity();return}
  const d=new FormData(form),L=lang==='de';if(d.get('botcheck'))return;
  let w=String(d.get('web')||'').trim();if(!/^https?:\/\//i.test(w))w='https://'+w;d.set('web',w);
  const body=['Hotel: '+d.get('hotel'),'Website: '+d.get('web'),'Name: '+d.get('name'),(L?'Rolle: ':'Role: ')+(d.get('role')||'-'),'E-Mail: '+d.get('email'),'',(L?'Raum für die Vorschau: ':'Space for the preview: ')+(d.get('msg')||'-'),'',
@@ -915,8 +915,8 @@ form.addEventListener('submit',async e=>{e.preventDefault();
     Hotel:d.get('hotel'),Website:d.get('web'),Name:d.get('name'),Role:d.get('role')||'-',Email:d.get('email'),'Space for the preview':d.get('msg')||'-',
     'Media rights':'confirmed','Consent to email contact':'given',Language:lang,Page:location.href,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-  window.__sent=true;fDone(d.get('name'),d.get('hotel'),d.get('email'));form.reset();fmsg.textContent=''}
- catch(_){mailto()}finally{btn.disabled=false}});
+  window.__sent=true;window.__ph&&__ph('form_submit',{result:'sent'});fDone(d.get('name'),d.get('hotel'),d.get('email'));form.reset();fmsg.textContent=''}
+ catch(_){window.__ph&&__ph('form_submit',{result:'mailto_fallback'});mailto()}finally{btn.disabled=false}});
 
 /* ---------- hero visual canvas ---------- */
 const hv=document.getElementById('hv'),hctx=hv.getContext('2d');let LGH=null;
@@ -999,6 +999,43 @@ if(new URLSearchParams(location.search).get('btn')==='ink')document.documentElem
 if(/^de\b/i.test(new URLSearchParams(location.search).get('lang')||''))setLang('de');
 const glassOK=!lite&&innerWidth>=1024&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{hDraw();if(glassOK)initGlass();else window.__lg='css:phone'});
+})();
+</script>
+<script>
+/* ---------- analytics: PostHog (EU servers), cookieless ----------
+   No cookies, no local or session storage, so no consent banner is needed; visitors are counted
+   with a daily-rotating server-side hash. No session recordings, no surveys, no feature flags.
+   Form fields are never sent, only the outcome. Loads after the page has loaded and gone idle,
+   so it never competes with the film or the 3D. Custom events: section_view, scroll_depth,
+   cta_click, lang_switch, form_start, form_submit, form_invalid, calendar_open, 3d_open, 3d_close. */
+(()=>{const KEY='phc_xSUseZs2aY2mPnBCXRWBHV3yb2ogJTrwpZEWs2FKy7cJ',HOST='https://eu.i.posthog.com',Q=[];let ph=null;
+ const lg=()=>document.documentElement.lang||'en';
+ window.__ph=(e,p)=>{p=Object.assign({lang:lg()},p);if(ph)ph.capture(e,p);else if(Q.length<60)Q.push([e,p])};
+ function boot(){
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted markUserActivity captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(KEY,{api_host:HOST,ui_host:'https://eu.posthog.com',
+   cookieless_mode:'always',person_profiles:'identified_only',
+   disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,mask_personal_data_properties:true,
+   capture_pageview:true,capture_pageleave:true,
+   autocapture:{dom_event_allowlist:['click'],element_allowlist:['a','button']},
+   loaded:p=>{ph=p;p.register({lang:lg(),page_variant:document.documentElement.dataset.btn||'ember'});Q.splice(0).forEach(a=>p.capture(a[0],a[1]))}})}
+ const go=()=>('requestIdleCallback' in window)?requestIdleCallback(boot,{timeout:4000}):setTimeout(boot,1500);
+ if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',()=>setTimeout(go,800),{once:true});
+ /* which sections people actually see (once each per visit) */
+ const seen=new Set();
+ if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen.has(id)){seen.add(id);io.unobserve(en.target);__ph('section_view',{section:id})}}),{rootMargin:'0px 0px -45% 0px'});
+  ['top','film','inside','options','how','reviews','trustS','faq','preview'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+ /* scroll depth 25/50/75/100 */
+ const marks=[25,50,75,100];let sd=0,st=0;
+ addEventListener('scroll',()=>{if(st)return;st=setTimeout(()=>{st=0;const h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;const pc=scrollY/h*100;
+  while(sd<marks.length&&pc>=marks[sd]-1){__ph('scroll_depth',{percent:marks[sd]});sd++}},250)},{passive:true});
+ /* CTA clicks: in-page jumps and outbound links, with where they sit */
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(!h||h==='#')return;
+  const sec=(a.closest('section[id],header[id],nav[id],footer[id],div[id]')||{}).id||'';
+  __ph('cta_click',{target:h.startsWith('#')?h:(a.hostname===location.hostname?a.pathname:a.hostname),label:(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),section:sec})},true);
+ /* language toggle and first touch of the form (values never read) */
+ const lb=document.getElementById('lang');if(lb)lb.addEventListener('click',()=>setTimeout(()=>{__ph('lang_switch',{to:lg()});if(ph)ph.register({lang:lg()})},0));
+ const fm=document.getElementById('form');if(fm)fm.addEventListener('focusin',function f(){__ph('form_start');fm.removeEventListener('focusin',f)});
 })();
 </script>
 </body>
