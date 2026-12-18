@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Delphi Resort · Preview chapter: the Thermal Suite</title>
+<meta name="description" content="A private preview chapter for Delphi Resort: from the Delphi valley into the Thermal Suite.">
+<link rel="icon" href="i/logo.png">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jost;src:url(../firn/fonts/jost-latin.woff2) format('woff2');font-weight:300 600;font-display:swap}
+:root{--bg:#faf5eb;--ink:#47392d;--soft:#7a6a5b;--green:#5f7150;--line:rgba(71,57,45,.16);--panel:34vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+a{color:inherit}
+h1,h2,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.005em}
+header{position:fixed;inset:0 0 auto 0;height:76px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:20;pointer-events:none}
+header>*{pointer-events:auto}
+header img{height:52px;width:auto;display:block}
+header .tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+#film{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{position:absolute;object-fit:cover;border-radius:18px;transition:opacity .6s}
+#poster.off{opacity:0}
+#load{position:absolute;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(40,32,25,.45);padding:6px 12px;border-radius:99px;transition:opacity .4s}
+#load.off{opacity:0}
+.panel{position:absolute;left:0;top:0;bottom:0;width:var(--panel);display:flex;flex-direction:column;justify-content:center;padding:96px 44px 40px 48px}
+.card{max-width:30rem}
+.card .k{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.card h1,.card h2{font-size:clamp(2rem,3.2vw,3.3rem);line-height:1.08;margin-bottom:18px}
+.card p.t{font-size:1.02rem;color:var(--soft);max-width:26rem}
+.facts{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.facts div{border-top:1px solid var(--line);padding-top:10px;min-width:92px}
+.facts b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.35rem;color:var(--ink)}
+.facts span{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-size:.9rem;padding:12px 20px;border:1px solid var(--green);color:var(--green);transition:background .25s,color .25s}
+.btn.solid,.btn:hover{background:var(--green);color:#fff}
+.btn.solid:hover{background:#4b5b3f;border-color:#4b5b3f}
+.card>*{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.card.out>*{opacity:0;transform:translateY(14px)}
+.nav{position:absolute;left:48px;bottom:34px;display:flex;gap:18px}
+.nav button{background:none;border:0;font:inherit;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);cursor:pointer;padding:6px 0;border-top:2px solid var(--line);min-width:56px;text-align:left;transition:color .3s,border-color .3s}
+.nav button.on{color:var(--ink);border-color:var(--green)}
+#hint{position:absolute;right:46px;bottom:40px;color:#fff;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.35);transition:opacity .5s}
+#hint.off{opacity:0}
+.end{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 28px 60px;text-align:center}
+.end .in{max-width:44rem}
+.end .k{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.end h2{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.1;margin-bottom:20px}
+.end p{color:var(--soft);font-size:1.06rem;margin:0 auto 10px;max-width:36rem}
+.end .btns{justify-content:center}
+.end .rooms{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 4px}
+.end .rooms span{border:1px solid var(--line);padding:6px 14px;font-size:.84rem;border-radius:99px;color:var(--ink)}
+footer{padding:28px;text-align:center;font-size:.78rem;color:var(--soft);border-top:1px solid var(--line)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:899px){
+ :root{--panel:100vw}
+ header{height:64px;padding:0 16px}header img{height:42px}header .tag{display:none}
+ .panel{bottom:auto;height:auto;padding:0 20px;justify-content:flex-start}
+ .card h1,.card h2{font-size:clamp(1.45rem,6.6vw,1.75rem);margin-bottom:8px}
+ .card .k{margin-bottom:8px}
+ .card p.t{font-size:.92rem;line-height:1.5}
+ .facts{gap:16px;margin-top:14px}.facts b{font-size:1.1rem}.facts div{min-width:72px}
+ .btns{margin-top:16px}.btn{padding:10px 16px;font-size:.85rem}
+ .nav{display:none}
+ #hint{right:auto;left:50%;transform:translateX(-50%);bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){.card>*{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a href="https://delphiadventureresort.com/" aria-label="Delphi Resort"><img src="i/logo.png" alt="Delphi Resort" width="414" height="309"></a>
+ <span class="tag">Preview chapter · Thermal Suite</span>
+</header>
+
+<section id="film" aria-label="From the Delphi valley into the Thermal Suite">
+ <div class="stage">
+  <canvas id="cv"></canvas>
+  <img id="poster" src="i/poster.webp" srcset="i/poster-m.webp 854w, i/poster.webp 1920w" sizes="66vw" alt="The Delphi valley from the air: a lough between mountains, a river winding through the bog">
+  <span id="load"><span id="pct">0</span>%</span>
+  <div class="panel">
+   <div class="card" id="card" aria-live="polite"></div>
+   <nav class="nav" id="nav" aria-label="Chapter"></nav>
+  </div>
+  <span id="hint">Scroll</span>
+ </div>
+</section>
+
+<section class="end">
+ <div class="in">
+  <p class="k">That was one chapter</p>
+  <h2>The rest of Delphi can move like this too.</h2>
+  <p>The full film walks guests through the house room by room, with a booking button inside each chapter. It's built from the photos and film you already have, so there's no new shoot.</p>
+  <div class="rooms"><span>The Loft</span><span>2-Bedroom Suite</span><span>1-Bedroom Suite</span><span>The 814 Restaurant</span><span>The valley</span></div>
+  <div class="btns">
+   <a class="btn solid" href="https://concepts.felipesayao.studio/signature-space/#book">Book a 20-minute call with Felipe</a>
+   <a class="btn" href="#film" id="replay">Watch it again</a>
+  </div>
+ </div>
+</section>
+<footer>Private preview made for Delphi Resort by Felipe Sayao, Creative Alchemist &amp; Director · <a href="https://felipesayao.studio/">felipesayao.studio</a><br>Photos and film © Delphi Resort, used for this preview only.</footer>
+
+<script src="../firn/js/lenis.min.js"></script>
+<script>
+{
+const SRC={"N":305,"hi":["film/hi-0.zip","film/hi-1.zip","film/hi-2.zip","film/hi-3.zip","film/hi-4.zip","film/hi-5.zip","film/hi-6.zip","film/hi-7.zip","film/hi-8.zip"],"mid":["film/mid-0.zip","film/mid-1.zip","film/mid-2.zip","film/mid-3.zip","film/mid-4.zip"],"lo":["film/lo-0.zip","film/lo-1.zip","film/lo-2.zip"]};
+const N=SRC.N;
+const BEATS=[
+ {s:0,n:'Valley',k:'01 · The valley',h:'h1',t:'Delphi valley, Connemara.',p:'Mountains on every side, a river through the bog and 300 acres of forest. This is where the stay begins.',f:[['300 acres','Forest'],['4★','Resort']]},
+ {s:50,n:'Arrive',k:'02 · Arrive',t:'A hidden gem in the wilderness.',p:'Stone, slate and glass, tucked into the valley between Connemara and South Mayo.',f:[['Connemara','& South Mayo']]},
+ {s:106,n:'Thermal Suite',k:'03 · Thermal Suite',t:'Warm water. Mountains through the glass.',p:'A hydrotherapy pool, steam room and dry sauna, and the view right in front of you.',f:[['Jacuzzi','Hydrotherapy'],['Steam','Room'],['Sauna','Dry heat']]},
+ {s:157,n:'Rest',k:'04 · Rest',t:'Two relaxation areas. One view.',p:'Lounge beds, a cup of Delphi herbal tea and the mountains filling the windows.',f:[['2','Relaxation areas'],['Spring','Mountain water']]},
+ {s:227,n:'Spa break',k:'05 · Your spa break',t:'Stay the night. Come back to the water.',p:'Every spa treatment comes with an hour in the Thermal Suite. Stay over and make it a spa break.',f:[['18+','Adults-only spa'],['1 hour','Thermal Suite with a treatment']],
+  b:[['Book a spa break','https://delphiadventureresort.com/spa-breaks/',1],['Check dates','https://reserve.arosuite.com/sites/delphiresort/availability',0]]}];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),film=document.getElementById('film'),poster=document.getElementById('poster');
+const load=document.getElementById('load'),pct=document.getElementById('pct'),card=document.getElementById('card'),nav=document.getElementById('nav');
+const hint=document.getElementById('hint');let W=0,H=0,D=1,F={x:0,y:0,w:0,h:0},mobile=false,dirty=true;
+function layout(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);mobile=W<900;cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ if(!mobile){const px=Math.round(W*.34);F={x:px,y:88,w:W-px-24,h:H-88-24}}else{F={x:12,y:70,w:W-24,h:Math.round(H*.44)}}
+ const pn=document.querySelector('.panel');pn.style.top=mobile?(F.y+F.h+18)+'px':'';hint.style.top=mobile?(F.y+F.h-34)+'px':'';
+ Object.assign(poster.style,{left:F.x+'px',top:F.y+'px',width:F.w+'px',height:F.h+'px'});
+ Object.assign(load.style,{left:(F.x+18)+'px',top:(F.y+16)+'px'});dirty=true}
+/* tier by the pixels the frame box really needs */
+const need=(()=>{layout();return Math.max(F.w*D,F.h*D*16/9)})();
+const qt=new URLSearchParams(location.search).get('tier');
+const save=navigator.connection&&navigator.connection.saveData;
+const tier=(qt&&SRC[qt])?qt:(save||need<=1000)?'lo':need<=1500?'mid':'hi',CACHE=tier==='hi'?40:56;
+window.__tier=tier;
+const blobs=new Array(N).fill(null),bmp=new Map(),pending=new Set();
+let cur=0,target=0;
+function unzip(buf){const v=new DataView(buf),out=[];let o=0;
+ while(o+30<=buf.byteLength&&v.getUint32(o,true)===0x04034b50){const sz=v.getUint32(o+18,true),nl=v.getUint16(o+26,true),xl=v.getUint16(o+28,true);
+  const name=new TextDecoder().decode(new Uint8Array(buf,o+30,nl));out.push([parseInt(name,10),new Blob([new Uint8Array(buf,o+30+nl+xl,sz)],{type:'image/webp'})]);o+=30+nl+xl+sz}
+ return out}
+async function getBundle(url,onp){const r=await fetch(url);const tot=+r.headers.get('content-length')||0;
+ if(!r.body||!tot)return await r.arrayBuffer();
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(got/tot)}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return all.buffer}
+(async()=>{const L=SRC[tier];
+ for(let k=0;k<L.length;k++){const buf=await getBundle(L[k],k===0?f=>{pct.textContent=Math.round(f*100)}:null);
+  for(const [i,b] of unzip(buf))blobs[i]=b;
+  if(k===0){load.classList.add('off');want();dirty=true}else want()}})().catch(e=>{console.error(e);load.classList.add('off')});
+function want(){const c=Math.round(cur),dir=target>=cur?1:-1,list=[c];for(let d=1;d<CACHE/2;d++)list.push(c+d*dir,c-d*dir);
+ for(const j of list){if(j<0||j>=N||!blobs[j]||bmp.has(j)||pending.has(j))continue;if(pending.size>5)break;
+  pending.add(j);createImageBitmap(blobs[j]).then(b=>{pending.delete(j);bmp.set(j,b);evict();dirty=true}).catch(()=>pending.delete(j))}}
+function evict(){if(bmp.size<=CACHE)return;const ks=[...bmp.keys()].sort((a,b)=>Math.abs(b-cur)-Math.abs(a-cur));while(bmp.size>CACHE){const k=ks.shift();bmp.get(k).close();bmp.delete(k)}}
+function nearest(i){for(let d=0;d<N;d++){if(bmp.has(i-d))return i-d;if(bmp.has(i+d))return i+d}return -1}
+function cover(img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+function draw(){const i0=Math.floor(cur),f=cur-i0,a=nearest(i0);if(a<0)return false;
+ const A=bmp.get(a),B=(a===i0&&f>.02&&bmp.has(i0+1))?bmp.get(i0+1):null;
+ ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.beginPath();const x=F.x*D,y=F.y*D,w=F.w*D,h=F.h*D,r=18*D;
+ ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.clip();ctx.imageSmoothingQuality='high';
+ cover(A,x,y,w,h);if(B){ctx.globalAlpha=f;cover(B,x,y,w,h);ctx.globalAlpha=1}ctx.restore();
+ if(!poster.classList.contains('off'))poster.classList.add('off');return true}
+/* chapter cards */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function html(b){const H=b.h||'h2';return `<p class="k">${esc(b.k)}</p><${H}>${esc(b.t)}</${H}><p class="t">${esc(b.p)}</p>`+
+ `<div class="facts">${b.f.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`+
+ (b.b?`<div class="btns">${b.b.map(([t,u,s])=>`<a class="btn${s?' solid':''}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:'')}
+let beat=-1,swapT=0;
+function setBeat(k){if(k===beat)return;beat=k;[...nav.children].forEach((b,i)=>b.classList.toggle('on',i===k));
+ clearTimeout(swapT);if(RM||!card.innerHTML){card.innerHTML=html(BEATS[k]);return}
+ card.classList.add('out');swapT=setTimeout(()=>{card.innerHTML=html(BEATS[k]);requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('out')))},320)}
+BEATS.forEach((b,i)=>{const t=document.createElement('button');t.textContent=b.n;t.setAttribute('aria-label',b.k);t.onclick=()=>goFrame(b.s+(i?6:0));nav.appendChild(t)});
+/* scroll -> frame */
+function prog(){const r=film.getBoundingClientRect(),run=film.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/run))}
+function goFrame(fr){const run=film.offsetHeight-innerHeight,y=film.offsetTop+run*fr/(N-1);lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:RM?'auto':'smooth'})}
+document.getElementById('replay').onclick=e=>{e.preventDefault();lenis?lenis.scrollTo(film.offsetTop,{duration:1.6}):scrollTo({top:film.offsetTop})};
+let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09});}
+addEventListener('resize',layout);layout();setBeat(0);
+function tick(t){lenis&&lenis.raf(t);const p=prog();target=p*(N-1);
+ const d=target-cur;cur=Math.abs(d)<.01?target:cur+d*(RM?1:.22);if(Math.abs(d)>.001)dirty=true;
+ let k=0;for(let i=0;i<BEATS.length;i++)if(cur>=BEATS[i].s-.5)k=i;setBeat(k);
+ hint.classList.toggle('off',p>.02);
+ want();if(dirty){if(draw())dirty=false}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
