@@ -1,13 +1,17 @@
 # Signature Space by Felipe Sayao Studio
 
-> Signature Space turns the photos and film a hotel or holiday home already has into a guided scroll film through the house, room by room, with a booking button in every room's chapter. As an option, one signature space becomes an explorable 3D space guests can step into. Built and directed by Felipe Sayao, Creative Alchemist & Director, Felipe Sayao Studio, Kleve, Germany.
+> Signature Space turns the photos and film a hotel or holiday home already has into a guided scroll film through the house, room by room, with a booking button in every room's chapter. As an option, one signature space becomes an explorable 3D space guests can step into. The client gets the finished website section, not only the film or the 3D file: creative direction, section design in the hotel's own look and branding, copywriting and development are included. Built and directed by Felipe Sayao, Creative Alchemist & Director, Felipe Sayao Studio, Kleve, Germany.
 
 The landing page is available in English and German. Prices are net and start "from" the amounts below.
 
 ## Pages
 
 - [Signature Space (English)](https://concepts.felipesayao.studio/signature-space/): the offer, a scroll film you can try, a 3D walk-through, options, process, FAQ and the free preview form
-- [Signature Space (Deutsch)](https://concepts.felipesayao.studio/signature-space/?lang=de): the same page in German
+- [Signature Space (Deutsch)](https://concepts.felipesayao.studio/signature-space/de/): the same page in German
+- [What a hotel virtual tour costs](https://concepts.felipesayao.studio/signature-space/hotel-virtual-tour-cost/): Signature Space prices with monthly costs included, beside public prices for 3D scans, 360° tours, tour software and hotel video
+- [Hotel virtual tours compared](https://concepts.felipesayao.studio/signature-space/hotel-virtual-tour-comparison/): 3D scan, 360° tour, video, scroll film and 3D space side by side, and when each one fits
+- [Was ein virtueller Hotelrundgang kostet](https://concepts.felipesayao.studio/signature-space/de/virtueller-rundgang-hotel-kosten/): the price page in German
+- [Virtuelle Hotelrundgänge im Vergleich](https://concepts.felipesayao.studio/signature-space/de/virtueller-rundgang-hotel-vergleich/): the comparison in German
 - [Options and prices](https://concepts.felipesayao.studio/signature-space/#options): Film and Explore compared
 - [How it works](https://concepts.felipesayao.studio/signature-space/#how): free preview, media check and storyboard, build and launch
 - [FAQ](https://concepts.felipesayao.studio/signature-space/#faq): speed, photoshoots, AI, booking engines, ownership, accessibility
@@ -15,15 +19,23 @@ The landing page is available in English and German. Prices are net and start "f
 
 ## Options
 
-- Film, from €4,500 plus Care from €149 per month: scroll film with up to 4 chapters (20 to 40 seconds), booking button and room details per chapter, works on every phone with a fixed camera path, live 3 to 4 weeks after storyboard sign-off.
-- Explore, from €8,900 plus Care Plus from €299 per month: everything in Film plus one explorable 3D space with up to 8 points of interest, the film as fallback for older phones, live 5 to 6 weeks after storyboard sign-off. Needs more photos of that one space.
+- Film, from €3,500 plus Care from €149 per month: the finished website section in the hotel's look, with a scroll film of up to 4 chapters (20 to 40 seconds), booking button and room details per chapter, works on every phone with a fixed camera path, live 3 to 4 weeks after storyboard sign-off.
+- Explore, from €6,900 plus Care Plus from €299 per month: everything in Film, the finished section included, plus one explorable 3D space with up to 8 points of interest, the film as fallback for older phones, live 5 to 6 weeks after storyboard sign-off. Needs more photos of that one space.
 - Care covers hosting of the film, monitoring, browser checks and small edits. The final files stay with the client if Care stops.
+
+## What the client gets
+
+- Creative direction: chapters, camera path and pace, agreed in a storyboard.
+- The film or the 3D space, made from existing photos and film.
+- Section design: type, colours, buttons and spacing follow the hotel's existing page and branding.
+- Copywriting: headlines, chapter texts and room details.
+- Development: integrated into the existing page, in any website system or CMS, for desktop and phone, with booking buttons and measurement connected. The rest of the website and the booking engine stay as they are.
 
 ## How it works
 
 1. Free preview scene: one chapter built from the hotel's public photos, sent as a private link. No cost, no obligation; reply within two working days.
 2. Media check and storyboard: €490, credited to the project.
-3. Build and launch: the client approves every scene; booking buttons and measurement are set up on launch.
+3. Build and launch: the section is designed, written and built in the hotel's look; the client approves every scene; booking buttons and measurement are set up on launch.
 
 ## What is included in both options
 
@@ -32,7 +44,7 @@ The landing page is available in English and German. Prices are net and start "f
 - Direct bookings: a booking button per room that opens the hotel's booking engine, and a contact dock.
 - Speed on every device: quality tiers, a still image as fallback, a frame budget per device.
 - Found by search and AI: real text, headings and structured data around the film.
-- One film, many uses: website hero, short social clips and stills. Built in Webflow so the team can edit the text.
+- One film, many uses: website hero, short social clips and stills.
 
 ## Principles
 
@@ -44,4 +56,4 @@ The landing page is available in English and German. Prices are net and start "f
 
 - Felipe Sayao Studio: [felipesayao.studio](https://felipesayao.studio/), hello@felipesayao.studio
 - LinkedIn: [Felipe Sayao](https://www.linkedin.com/in/felipe-g-sayao/)
-- Legal information: [Impressum](https://felipesayao.studio/legal-information)
+- Legal information: [Impressum and privacy](https://concepts.felipesayao.studio/signature-space/legal/), [Impressum und Datenschutz](https://concepts.felipesayao.studio/signature-space/de/legal/)
