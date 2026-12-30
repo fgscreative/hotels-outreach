@@ -82,18 +82,36 @@ html[data-btn=ink] .btn:not(.ghost){--hov:var(--ink)}
 .nav .btn{padding:10px 18px;font-size:14px}
 @media(max-width:860px){.nav nav a.l{display:none}}
 @media(max-width:1060px){.nav .btn{display:none}}
-.sbar{display:none}
-@media(max-width:1060px){
-.sbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 18px;border-radius:999px;color:var(--snow);
- background:rgba(15,24,29,.72);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(233,237,240,.14);
- transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.sbar.on{transform:none;opacity:1;pointer-events:auto}
-.sbar .sb-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.sbar b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbar small{font-size:12px;color:rgba(233,237,240,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbar .btn{flex:none;padding:12px 20px;font-size:15px}
-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
-@media(min-width:600px) and (max-width:1060px){.sbar{left:50%;right:auto;width:min(560px,calc(100% - 40px));transform:translate(-50%,calc(100% + 24px))}.sbar.on{transform:translate(-50%,0)}}
+/* sticky bar: name and rating stay, the middle text and the button follow the section, the ring shows how far the page is read */
+.sbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:min(1120px,calc(100% - 40px));display:flex;align-items:center;gap:22px;padding:9px 12px 9px 9px;border-radius:999px;line-height:1.25;color:var(--snow);background:rgba(15,24,29,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(233,237,240,.16);transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,visibility 0s .5s}
+.sbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.sbar .rg{flex:none;width:68px;height:68px;padding:3px;margin-right:-6px;border-radius:50%;background:conic-gradient(var(--ember) calc(var(--rd,0)*100%),rgba(233,237,240,.24) 0)}
+.sbar .rg img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #111b20}
+.sbar b{display:block;font-weight:500;font-size:17px}
+.sbar small{display:block;font-size:14px;color:rgba(233,237,240,.8)}
+.sbar .sb-n{flex:none;white-space:nowrap;padding-right:22px;border-right:1px solid rgba(233,237,240,.22)}
+.sbar .sb-m{flex:1;min-width:0;display:flex;align-items:center;gap:22px}
+.sbar .sb-t{flex:1;min-width:0;transition:opacity .16s}
+.sbar.sw .sb-t{opacity:0}
+.sbar .sb-g{flex:none;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.sbar .sb-g .g{width:24px;height:24px;flex:none}.sbar .sb-g .s{width:84px;height:16px;fill:#F2A93B;display:block;margin-bottom:3px}
+.sbar .sb-g .s1{display:none}
+.sbar .btn{flex:none;white-space:nowrap;justify-content:center;min-width:206px}
+#form{scroll-margin-top:30px}
+@media(max-width:1120px){.sbar,.sbar .sb-m{gap:16px}.sbar .sb-n{padding-right:16px}.sbar .btn{padding:14px 18px;min-width:186px;font-size:15px}}
+@media(max-width:1000px){.sbar .sb-n{display:none}.sbar .rg{margin-right:0}}
+@media(min-width:761px) and (max-height:700px){.sbar{bottom:12px}.sbar .rg{width:60px;height:60px}.sbar .rg img{width:54px;height:54px}}
+@media(max-width:760px){
+.sbar{width:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:11px;padding:7px 9px 7px 7px;transform:translateY(calc(100% + 24px))}.sbar.on{transform:none}
+.sbar .rg{width:56px;height:56px}.sbar .rg img{width:50px;height:50px;border-width:2px}
+.sbar .sb-m{display:block}.sbar .sb-t small{display:none}
+.sbar b{font-size:16px;white-space:nowrap}
+.sbar .sb-g{gap:5px;font-size:13px;margin-top:3px;color:rgba(233,237,240,.88)}.sbar .sb-g .g{width:15px;height:15px}.sbar .sb-g .s{display:none}.sbar .sb-g .s1{display:block;flex:none;width:14px;height:14px;fill:#F2A93B}.sbar .sb-g br{display:none}
+.sbar .btn{padding:14px 15px;font-size:15px;min-width:0}}
+@media(max-width:385px){.sbar{gap:9px}.sbar .rg{width:50px;height:50px}.sbar .rg img{width:44px;height:44px}.sbar .btn{padding:13px 12px;font-size:14.5px}.sbar b{font-size:15px}}
+@media(max-width:359px){.sbar{gap:7px}.sbar .rg{width:42px;height:42px}.sbar .rg img{width:36px;height:36px}.sbar .btn{padding:12px 10px;font-size:13.5px}.sbar b{font-size:14px}.sbar .sb-g{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.sbar,.sbar *{transition:none!important}}
+@media print{.sbar{display:none}}
 
 /* hero */
 .hero{background:var(--ink2);color:var(--snow);position:relative;overflow:hidden;padding:128px 0 84px}
@@ -149,8 +167,8 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 
 /* film */
 .film{background:var(--ink2);color:var(--snow);height:520vh;position:relative}
-.film .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(320px,410px) 1fr;gap:36px;align-items:center;padding:84px 28px 28px}
-.frame{position:relative;height:100%;max-height:calc(100svh - 112px);border-radius:var(--r);overflow:hidden;background:#0b1216;box-shadow:0 0 0 1px rgba(233,237,240,.18);cursor:pointer}
+.film .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(320px,410px) 1fr;gap:36px;align-items:center;padding:84px 28px calc(122px + env(safe-area-inset-bottom))}
+.frame{position:relative;height:100%;max-height:calc(100svh - 206px);border-radius:var(--r);overflow:hidden;background:#0b1216;box-shadow:0 0 0 1px rgba(233,237,240,.18);cursor:pointer}
 .frame canvas#cv,.frame .poster{position:absolute;inset:0;width:100%;height:100%}
 .frame .poster{background:url(../firn/i/poster.webp) center/cover;transition:opacity .5s;z-index:1;pointer-events:none}
 .frame .poster.off{opacity:0}
@@ -179,10 +197,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 .aside .open{margin-top:22px}
 @media(max-width:900px){
  .film{height:560vh}
- .film .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:70px 12px 14px;align-items:stretch}
+ .film .stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:70px 12px calc(94px + env(safe-area-inset-bottom));align-items:stretch}
  .aside{order:2}
  .aside .head{display:none}
- .frame{order:1;height:52svh;max-height:none}
+ .frame{order:1;height:auto;min-height:0;max-height:none}
  .note{min-height:150px}
  .note h3{font-size:21px}
  .note p{font-size:15px}
@@ -194,8 +212,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
  #live{top:10px;bottom:auto;right:10px;padding:8px 12px;font-size:12px}
  .chips{left:10px;right:auto;top:10px}
  .bar{margin-top:12px}
- .aside .open{margin-top:12px;padding:12px 18px;font-size:14px}
+ .aside .open{display:none}
 }
+@media(min-width:761px) and (max-width:900px){.film .stick{padding-bottom:calc(122px + env(safe-area-inset-bottom))}}
 
 /* sections */
 section.s{padding:110px 0;scroll-margin-top:60px}
@@ -707,7 +726,7 @@ footer a:hover{color:var(--snow)}
 </main>
 
 <div class="x3d" id="x3d" role="dialog" aria-modal="true" aria-label="Firn Suite 3D walk-through" hidden><button class="x3d-c" type="button" id="c3d" aria-label="Close the 3D view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<div class="sbar" id="sbar" aria-hidden="true"><div class="sb-t"><b data-i="sbT">Free preview chapter</b><small data-i="sbS">From your own photos, free</small></div><a class="btn" href="#preview" tabindex="-1" data-i="sbB">Get my preview</a></div>
+<div class="sbar" id="sbar"><span class="rg"><img src="felipe-bar.webp" width="68" height="68" alt="Felipe Sayao" decoding="async"></span><div class="sb-n"><b>Felipe Sayao</b><small>Creative Alchemist &amp; Director</small></div><div class="sb-m"><div class="sb-t"><b>One chapter of your house as a film, free</b><small>From your own photos. I reply within two working days.</small></div><div class="sb-g"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><svg class="s1" viewBox="0 0 22 22" aria-hidden="true"><use href="#st"/></svg><span><svg class="s" viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg>5/5 · <span data-i="sbR">54 reviews</span></span></div></div><a class="btn" href="#form">Get my free preview</a></div>
 <footer>
  <div class="wrap">
   <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
@@ -719,7 +738,7 @@ footer a:hover{color:var(--snow)}
 <script>
 (()=>{
 /* ---------- copy (DE) ---------- */
-const DE={prS:"54 Bewertungen bei Google",rqGB:"Bei der Reise durch unsere Website fesselt die Umsetzung enorm. Die visuellen Unterschiede unserer Angebote wurden mit dynamischen Bewegungen dargestellt, die Neugier wecken. Bei unserer Store-Power Website hat Felipe Schwung und Energie mit eingebracht. Erfrischend lebendig ist das Ergebnis.",rqTS:"Wir sind absolut begeistert! [Felipe] hat für uns eine fantastische Webseite erstellt, die Grafik gestaltet, das Logo entworfen und sich um alles gekümmert, was dazugehört. Er war jederzeit super gut erreichbar, hat mitgedacht und viele kreative Ideen eingebracht. Felipes Feingefühl und seine Professionalität haben uns beeindruckt.",rqFT:"Ich hatte das Vergnügen, mit Felipe zusammenzuarbeiten, und ich kann ihn nur wärmstens empfehlen. Er ist äußerst professionell, freundlich. Felipe sorgt stets dafür, dass man sich wohl und verstanden fühlt. Seine Arbeit ist von höchster Qualität, und er übertrifft die Erwartungen jedes Mal. Ob es um Beratung, Betreuung oder Service geht – Felipe ist engagiert und zuverlässig.",rqLR:"TOP Leistung, TOP Kommunikation &amp; TOP Qualität. Sehr erfolgreiche und unkomplizierte Zusammenarbeit. Das alles auch noch zu einem fairen Preis bei schneller Bearbeitung.",rqAS:"Sein Design und seine technische Umsetzung sind absolut erstklassig – alles wurde von ihm selbst programmiert und perfekt auf meine Bedürfnisse abgestimmt. Die Zusammenarbeit war professionell, effizient und das Ergebnis übertraf meine Erwartungen.",rqVH:"Top Dienstleister in Sachen Branding und Design. Felipe hat genau das richtige Auge für das gewisse \"Etwas\" und verknüpft die beiden Welten Design und Markenkommunikation perfekt. Der Erfolg seiner Kunden steht bei ihm an erster Stelle, deshalb eine absolute Empfehlung wert!",rqME:"Ich kann Felipe nur weiterempfehlen und werde ihn auch im kommenden Projekt wieder beauftragen. […] Einen solchen Webdesigner sollte man immer an seiner Seite haben.",hrT:"bei Google · 54 Bewertungen",rvK:"Kundenstimmen",rvH:"Was meine Kunden <em class=\"s\">sagen</em>.",rvS:"54 Bewertungen bei Google von Kunden meiner Branding- und Webprojekte",rvA:"Alle Bewertungen bei Google ↗",rvN:"Zitiert von Google. Wörter in [Klammern] sind von mir. Google kennzeichnet Bewertungen als nicht verifiziert.",rsT:"Google-Bewertung",rsO:"Google-Bewertung · auf Englisch verfasst",navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",sbT:"Gratis-Vorschaukapitel",sbS:"Aus Ihren Fotos, kostenlos",sbB:"Vorschau anfragen",
+const DE={prS:"54 Bewertungen bei Google",rqGB:"Bei der Reise durch unsere Website fesselt die Umsetzung enorm. Die visuellen Unterschiede unserer Angebote wurden mit dynamischen Bewegungen dargestellt, die Neugier wecken. Bei unserer Store-Power Website hat Felipe Schwung und Energie mit eingebracht. Erfrischend lebendig ist das Ergebnis.",rqTS:"Wir sind absolut begeistert! [Felipe] hat für uns eine fantastische Webseite erstellt, die Grafik gestaltet, das Logo entworfen und sich um alles gekümmert, was dazugehört. Er war jederzeit super gut erreichbar, hat mitgedacht und viele kreative Ideen eingebracht. Felipes Feingefühl und seine Professionalität haben uns beeindruckt.",rqFT:"Ich hatte das Vergnügen, mit Felipe zusammenzuarbeiten, und ich kann ihn nur wärmstens empfehlen. Er ist äußerst professionell, freundlich. Felipe sorgt stets dafür, dass man sich wohl und verstanden fühlt. Seine Arbeit ist von höchster Qualität, und er übertrifft die Erwartungen jedes Mal. Ob es um Beratung, Betreuung oder Service geht – Felipe ist engagiert und zuverlässig.",rqLR:"TOP Leistung, TOP Kommunikation &amp; TOP Qualität. Sehr erfolgreiche und unkomplizierte Zusammenarbeit. Das alles auch noch zu einem fairen Preis bei schneller Bearbeitung.",rqAS:"Sein Design und seine technische Umsetzung sind absolut erstklassig – alles wurde von ihm selbst programmiert und perfekt auf meine Bedürfnisse abgestimmt. Die Zusammenarbeit war professionell, effizient und das Ergebnis übertraf meine Erwartungen.",rqVH:"Top Dienstleister in Sachen Branding und Design. Felipe hat genau das richtige Auge für das gewisse \"Etwas\" und verknüpft die beiden Welten Design und Markenkommunikation perfekt. Der Erfolg seiner Kunden steht bei ihm an erster Stelle, deshalb eine absolute Empfehlung wert!",rqME:"Ich kann Felipe nur weiterempfehlen und werde ihn auch im kommenden Projekt wieder beauftragen. […] Einen solchen Webdesigner sollte man immer an seiner Seite haben.",hrT:"bei Google · 54 Bewertungen",rvK:"Kundenstimmen",rvH:"Was meine Kunden <em class=\"s\">sagen</em>.",rvS:"54 Bewertungen bei Google von Kunden meiner Branding- und Webprojekte",rvA:"Alle Bewertungen bei Google ↗",rvN:"Zitiert von Google. Wörter in [Klammern] sind von mir. Google kennzeichnet Bewertungen als nicht verifiziert.",rsT:"Google-Bewertung",rsO:"Google-Bewertung · auf Englisch verfasst",navFilm:"Ansehen",navOpt:"Optionen",navHow:"Ablauf",navCta:"Gratis-Vorschau",sbR:"54 Bewertungen",
 heroK:"Signature Space · für Hotels und Ferienhäuser",heroH:'Ihre Zimmer als Film, durch den Ihre Gäste <em class="s">scrollen</em>.',
 heroP:"Aus Ihren vorhandenen Fotos und Filmen mache ich eine geführte Reise durch Ihr Haus, Zimmer für Zimmer, bis zum Buchungsknopf. Als Scroll-Film für jedes Handy oder als 3D-Raum, den Ihre Gäste betreten.",
 heroB1:"Kostenlose Vorschau-Szene anfragen",heroB2:"Den Film ansehen",
@@ -878,10 +897,33 @@ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,anchors:{offset:-
  if(ph&&matchMedia('(pointer:fine)').matches)ph.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),a=(e.clientX-r.left-r.width/2)/innerWidth,f=(e.clientY-r.top-r.height/2)/innerHeight;tx=a*1.2;ty=f*.8;b.style.setProperty('--ox',(a*30).toFixed(1)+'deg');b.style.setProperty('--oy',(-f*24).toFixed(1)+'deg')});
  if(window.IntersectionObserver)new IntersectionObserver(es=>{on=es[0].isIntersecting;run()}).observe(b);else{on=true;run()}
  document.addEventListener('visibilitychange',run);new MutationObserver(run).observe(x,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(still)draw()});draw()})();
-(function(){const sb=document.getElementById('sbar'),a=sb.querySelector('a');if(!sb||!window.IntersectionObserver)return;let pastHero=false,atForm=false;
- const set=()=>{const on=pastHero&&!atForm;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',on?'false':'true');a.tabIndex=on?0:-1};
+(function(){const sb=document.getElementById('sbar');if(!sb||!window.IntersectionObserver)return;
+ const call='https://calendar.app.google/KugJdBdkAysxdA6m8',
+ // per section: title, line, button, then title and button for phones, then the target
+ B={en:{film:['One chapter of your house as a film, free','From your own photos. I reply within two working days.','Get my free preview','Your house next?','Free preview','#form'],
+  space:['Which room should guests walk into?','Explore puts one of your spaces in 3D, from €8,900.','Ask me about Explore','Your suite in 3D?','Ask me','#form'],
+  options:["Film or Explore? I'll help you choose",'Film from €4,500, Explore from €8,900.','Get my free preview','Film or Explore?','Free preview','#form'],
+  faq:['Is your question missing here?','Ask me directly: 30 minutes, on video.','Book a call ↗','Question missing?','Book a call',call]},
+ de:{film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','#form'],
+  space:['Welchen Raum sollen Gäste betreten?','Explore: ein Raum in 3D, ab 8.900 €.','Nach Explore fragen','Ihre Suite in 3D?','Fragen','#form'],
+  options:['Film oder Explore? Ich helfe Ihnen','Film ab 4.500 €, Explore ab 8.900 €.','Vorschau anfragen','Film oder Explore?','Vorschau','#form'],
+  faq:['Fehlt Ihre Frage hier?','Fragen Sie mich direkt: 30 Minuten, per Video.','Termin buchen ↗','Fehlt Ihre Frage?','Termin',call]}},
+ secs=[...document.querySelectorAll('section')],prev=document.getElementById('preview'),
+ kind={film:'film',inside:'space',reviews:'film',trustS:'film',faq:'faq'},
+ a=sb.querySelector('a'),tb=sb.querySelector('.sb-t b'),ts=sb.querySelector('.sb-t small'),mq=matchMedia('(max-width:760px)');
+ // phones: the text under the film gets the height of its longest note, so the bar never covers it
+ const nt=document.getElementById('note'),noteH=()=>{nt.style.minHeight=innerWidth<=900?Math.max(...[...nt.querySelectorAll('article')].map(n=>n.offsetHeight))+'px':''};
+ let pastHero=false,atForm=false,key='film',shown='',T=0,raf=0;
+ const id=()=>key+(document.documentElement.lang==='de'?'de':'en')+(mq.matches?3:0),
+ put=()=>{const t=B[document.documentElement.lang==='de'?'de':'en'][key],m=mq.matches;tb.textContent=t[m?3:0];ts.textContent=t[1];a.textContent=t[m?4:2];a.setAttribute('href',t[5]);if(t[5][0]==='#'){a.removeAttribute('target');a.removeAttribute('rel')}else{a.target='_blank';a.rel='noopener'}T=0;shown=id();sb.classList.remove('sw')},
+ text=()=>{if(T||shown===id())return;if(!sb.classList.contains('on')){put();return}sb.classList.add('sw');T=setTimeout(put,170)},
+ at=y=>secs.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}),
+ upd=()=>{raf=0;const H=innerHeight,s=at(H*.55);if(s&&s.id!=='top'&&s!==prev)key=kind[s.id]||'options';
+  sb.style.setProperty('--rd',Math.min(1,scrollY/Math.max(1,prev.offsetTop-H*.5)).toFixed(3));text()},
+ q2=()=>{if(!raf)raf=requestAnimationFrame(upd)},set=()=>sb.classList.toggle('on',pastHero&&!atForm);
+ addEventListener('scroll',q2,{passive:true});addEventListener('resize',()=>{noteH();q2()});new MutationObserver(()=>{noteH();text()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});noteH();if(document.fonts)document.fonts.ready.then(noteH);upd();
  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
- new IntersectionObserver(e=>{atForm=e[0].isIntersecting;set()},{rootMargin:'0px 0px -20% 0px'}).observe(document.getElementById('preview'))})();
+ new IntersectionObserver(e=>{atForm=e[0].isIntersecting;set()},{rootMargin:'0px 0px -20% 0px'}).observe(prev)})();
 function go(y){lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}
 
 /* ---------- nav ---------- */
