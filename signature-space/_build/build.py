@@ -4,9 +4,8 @@ each data-i key in de.json, then run this script. It writes
   index.html            only the FAQ part of the structured data, from the visible FAQ
   de/index.html         the same page with the German text in the HTML
   <guides>, de/<guides> the price and the comparison page (copy in pages.py)
-  legal/index.html      legal details and privacy notice (copy in legal.py)
-  ../sitemap.xml        all six addresses with their language pairs
-Parts between <!--en--> and <!--/en--> are English only: they are left out of the German page until they are translated."""
+  legal/, de/legal/     legal details and privacy notice (copy in legal.py)
+  ../sitemap.xml        all six addresses with their language pairs"""
 import re, json, html, pathlib, datetime
 from pages import COST, COMP
 from legal import LEGAL
@@ -32,7 +31,7 @@ def faq_ld(s):
 en = faq_ld((P / 'index.html').read_text()); (P / 'index.html').write_text(en)
 
 # ---------- German page
-de = json.loads((B / 'de.json').read_text()); s = re.sub(r'[ \t]*<!--en-->.*?<!--/en-->\n?', '', en, flags=re.S); used = set()
+de = json.loads((B / 'de.json').read_text()); s = en; used = set()
 def inner(m):
     k = m.group(3); used.add(k)
     if k not in de: raise SystemExit('no German text for ' + k)
@@ -42,9 +41,9 @@ s = re.sub(r'(<([a-z0-9]+)\b[^>]*\bdata-i="([^"]+)"[^>]*>)(?:.*?)</\2>', inner, 
 s = re.sub(r'placeholder="[^"]*" data-ip="([^"]+)"', lambda m: f'placeholder="{de[m[1]]}" data-ip="{m[1]}"', s)
 s = re.sub(r'alt="[^"]*" data-ia="([^"]+)"', lambda m: f'alt="{de[m[1]]}" data-ia="{m[1]}"', s)
 T = 'Virtueller Rundgang fürs Hotel aus Ihren Fotos · Signature Space'
-D = 'Ein virtueller Rundgang für Ihre Hotel-Website, gebaut aus den Fotos und Filmen, die Sie schon haben: ein geführter Scroll-Film mit Buchungsknopf in jedem Kapitel.'
+D = 'Ein virtueller Rundgang für Ihre Hotel-Website aus Ihren eigenen Fotos: Scroll-Film oder 3D, geliefert als fertiger Abschnitt mit Design, Text und Buchungsknopf.'
 OT = 'Signature Space: Ihre Hotelzimmer als Scroll-Film'
-OD = 'Ein geführter Scroll-Film durch Ihr Hotel, gebaut aus Ihren vorhandenen Fotos und Filmen, mit Buchungsknopf im Kapitel jedes Zimmers.'
+OD = 'Ein geführter Scroll-Film durch Ihr Hotel, gebaut aus Ihren eigenen Fotos und geliefert als fertiger Abschnitt im Look Ihrer Website.'
 s = swap(s, '<html lang="en">', '<html lang="de">')
 s = re.sub(r'<title>.*?</title>', f'<title>{T}</title>', s, count=1)
 s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + D, s, count=1)
@@ -73,20 +72,20 @@ s = swap(s, '<a class="btn" href="#form">Get my free preview</a>', '<a class="bt
 i = s.index('<script type="application/ld+json">') + 35; j = s.index('</script>', i); g = json.loads(s[i:j]); W, S, _, _, F = g['@graph']
 W.update({'@id': U + 'de/#page', 'url': U + 'de/', 'name': T, 'inLanguage': 'de', 'description': D, 'primaryImageOfPage': U + 'og-de.jpg'}); W['about']['@id'] = U + 'de/#service'
 S.update({'@id': U + 'de/#service', 'serviceType': 'Virtueller Hotelrundgang', 'alternateName': 'Scroll-Film für Hotel-Websites', 'areaServed': 'Europa',
-  'description': 'Ein geführter virtueller Rundgang durch ein Hotel als Scroll-Film, gebaut aus vorhandenen Fotos und Filmen, mit Buchungsknopf im Kapitel jedes Zimmers. Auf Wunsch mit einem begehbaren 3D-Raum.'})
+  'description': 'Ein geführter virtueller Rundgang durch ein Hotel als Scroll-Film, gebaut aus vorhandenen Fotos und Filmen. Geliefert als fertiger Abschnitt in der Website des Hotels: Creative Direction, Design im Look des Hotels, Texte, Entwicklung und ein Buchungsknopf in jedem Kapitel. Lässt sich in jedes Website-System und jedes CMS einbauen. Auf Wunsch mit einem begehbaren 3D-Raum.'})
 S['audience']['name'] = 'Hotels und Ferienhäuser'
-S['offers'][0]['description'] = 'Scroll-Film mit bis zu 4 Kapiteln und einem Buchungsknopf pro Kapitel, dazu Care ab 149 € pro Monat.'
-S['offers'][1]['description'] = 'Alles aus Film plus ein begehbarer 3D-Raum mit bis zu 8 Detailpunkten, dazu Care Plus ab 299 € pro Monat.'
+S['offers'][0]['description'] = 'Ein fertiger Website-Abschnitt im Look des Hotels, mit einem Scroll-Film aus bis zu 4 Kapiteln und einem Buchungsknopf pro Kapitel. Creative Direction, Design, Texte und Entwicklung enthalten. Dazu Care ab 149 € pro Monat.'
+S['offers'][1]['description'] = 'Alles aus Film, der fertige Abschnitt inklusive, plus ein begehbarer 3D-Raum mit bis zu 8 Detailpunkten. Dazu Care Plus ab 299 € pro Monat.'
 for o in S['offers']: o['url'] = U + 'de/#options'
 F['@id'] = U + 'de/#faq'; s = s[:i] + dump(g) + s[j:]
 s = faq_ld(s)
 # one folder deeper
 s = s.replace('../firn/', '../../firn/')
-s = s.replace('href="legal/', 'href="../legal/')
+s = swap(s, '"section-780.webp"', '"../section-de-780.webp"'); s = swap(s, '"section-1440.webp"', '"../section-de-1440.webp"')
 for f in ('favicon.svg', 'apple-touch-icon.png', 'felipe-bar.webp'): s = swap(s, f'"{f}"', f'"../{f}"')
 for p in (COST, COMP): s = s.replace(f'"{p["en"]["slug"]}"', f'"{p["de"]["slug"]}"')
 (P / 'de').mkdir(exist_ok=True); (P / 'de/index.html').write_text(s)
-extra = set(de) - used - {'fWebP', 'timgAlt'}
+extra = set(de) - used - {'fWebP', 'timgAlt', 'dvAlt'}
 if extra: print('German keys not on the page:', ' '.join(sorted(extra)))
 
 # ---------- guide pages: styles come from the landing page, so they stay one family
@@ -154,7 +153,7 @@ PH = PH.replace("['top','film','inside','options','how','reviews','trustS','faq'
 BAR = en[en.index('<div class="sbar"'):en.index('<footer>')].strip()
 STAR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + re.search(r'<path id="st"[^>]*/>', en)[0] + '</defs></svg>'
 i = en.index("(function(){const sb=document.getElementById('sbar')"); BJS = en[i:en.index('\n', en.index('.observe(prev)})();', i))]
-BJS = re.sub(r"kind=\{[^}]*\}", "kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',proof:'film',faq:'faq',legal:'film',privacy:'film'}", BJS)
+BJS = re.sub(r"kind=\{[^}]*\}", "kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',faq:'faq',legal:'film',privacy:'film'}", BJS)
 BJS = swap(BJS, "document.getElementById('preview')", "document.getElementById('end')")
 BDE = {'<b>One chapter of your house as a film, free</b><small>From your own photos. I reply within two working days.</small>': '<b>Ihr Haus als Film: ein Kapitel gratis</b><small>Aus Ihren Fotos. Antwort in zwei Werktagen.</small>', 'Get my free preview</a>': 'Vorschau anfragen</a>', '54 reviews': de['sbR']}
 def bar(root, home, lang, hide=True):
@@ -257,7 +256,7 @@ def guide(kind, lang):
 <footer>
  <div class="wrap">
   <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
-  <nav><a href="{home}">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="{root}legal/">Impressum</a><a href="{root}legal/#privacy">{x['priv']}</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
+  <nav><a href="{home}">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="../legal/">Impressum</a><a href="../legal/#privacy">{x['priv']}</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
  </div>
 </footer>
 <script>(()=>{{const n=document.getElementById('nav'),t=document.getElementById('top'),f=()=>n.classList.toggle('solid',scrollY>t.offsetHeight-70);addEventListener('scroll',f,{{passive:true}});f()}})()</script>
@@ -269,18 +268,22 @@ def guide(kind, lang):
 
 pairs = [(U, U + 'de/'), guide('cost', 'en'), guide('comparison', 'en')]; guide('cost', 'de'); guide('comparison', 'de')
 
-# ---------- legal page: English like the studio's own legal page, kept out of search and the sitemap
-g = (P / COST['en']['slug'] / 'index.html').read_text(); L = LEGAL
+# ---------- legal page, English and German: kept out of search and the sitemap
 def cut(s, a, b, new): i = s.index(a); return s[:i] + new + s[s.index(b, i):]
-g = re.sub(r'(<meta name="robots" content=")[^"]*', r'\1noindex, follow', g, count=1)
-g = re.sub(r'<title>.*?</title>', f"<title>{L['title']}</title>", g, count=1); g = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + L['desc'], g, count=1)
-g = re.sub(r'<link rel="alternate"[^>]*>\n', '', g); g = g.replace(U + COST['en']['slug'], U + 'legal/'); g = cut(g, '<meta property="og:type"', '<link rel="preload"', '')
-g = cut(g, '<script type="application/ld+json">', '<style>', '')
-g = swap(g, '</style>', '.lg{padding:64px 0 90px}.lg h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 22px;max-width:none}.lg h2:not(:first-child){margin-top:64px;scroll-margin-top:90px}.lg h3{margin:34px 0 8px}.lg p{max-width:760px;margin-bottom:12px}.lg address{font-style:normal;margin-bottom:14px}.top.lt{padding:128px 0 44px}.top.lt h1{margin-bottom:12px}footer{padding-bottom:130px}</style>')
-g = cut(g, '<section class="top"', '</main>', f'<section class="top lt" id="top">\n <div class="wrap">\n  <p class="cap">{L["k"]}</p>\n  <h1>{L["h1"]}</h1>\n  <p class="stamp">{L["stamp"]}</p>\n </div>\n</section>\n<section class="lg" id="legal">\n <div class="wrap">\n{L["body"]}\n </div>\n</section>\n')
-g = cut(g, '<section class="end"', '<footer>', ''); g = swap(g, '<footer>', '<footer id="end">')
-g = re.sub(r'  <a class="lang".*?</a>\n', '', g, count=1); g = cut(g, STAR, '<script>\n/* ---------- analytics', bar('../', '../', 'en', hide=False))
-(P / 'legal').mkdir(exist_ok=True); (P / 'legal/index.html').write_text(g)
+def legal(lang):
+    src = P / COST['en']['slug'] if lang == 'en' else P / 'de' / COST['de']['slug']; g = (src / 'index.html').read_text(); L = LEGAL[lang]
+    pre = U if lang == 'en' else U + 'de/'; root = '../' if lang == 'en' else '../../'
+    g = re.sub(r'(<meta name="robots" content=")[^"]*', r'\1noindex, follow', g, count=1)
+    g = re.sub(r'<title>.*?</title>', f"<title>{L['title']}</title>", g, count=1); g = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + L['desc'], g, count=1)
+    g = re.sub(r'<link rel="alternate"[^>]*>\n', '', g); g = g.replace(pre + COST[lang]['slug'], pre + 'legal/'); g = cut(g, '<meta property="og:type"', '<link rel="preload"', '')
+    g = cut(g, '<script type="application/ld+json">', '<style>', '')
+    g = swap(g, '</style>', '.lg{padding:64px 0 90px}.lg h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 22px;max-width:none}.lg h2:not(:first-child){margin-top:64px;scroll-margin-top:90px}.lg h3{margin:34px 0 8px}.lg p{max-width:760px;margin-bottom:12px}.lg address{font-style:normal;margin-bottom:14px}.top.lt{padding:128px 0 44px}.top.lt h1{margin-bottom:12px}footer{padding-bottom:130px}</style>')
+    g = cut(g, '<section class="top"', '</main>', f'<section class="top lt" id="top">\n <div class="wrap">\n  <p class="cap">{L["k"]}</p>\n  <h1>{L["h1"]}</h1>\n  <p class="stamp">{L["stamp"]}</p>\n </div>\n</section>\n<section class="lg" id="legal">\n <div class="wrap">\n{L["body"]}\n </div>\n</section>\n')
+    g = cut(g, '<section class="end"', '<footer>', ''); g = swap(g, '<footer>', '<footer id="end">')
+    g = re.sub(r'(<a class="lang" id="lang" href=")[^"]*', lambda m: m[1] + ('../de/legal/' if lang == 'en' else '../../legal/'), g, count=1)
+    g = cut(g, STAR, '<script>\n/* ---------- analytics', bar(root, '../', lang, hide=False))
+    d = P / ('legal' if lang == 'en' else 'de/legal'); d.mkdir(exist_ok=True); (d / 'index.html').write_text(g)
+legal('en'); legal('de')
 
 # ---------- sitemap
 x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

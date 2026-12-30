@@ -161,6 +161,7 @@ section.s h2{max-width:20ch}
   <a class="l" href="../#film">See it</a>
   <a class="l" href="../#options">Options</a>
   <a class="l" href="../#how">How it works</a>
+  <a class="lang" id="lang" href="../de/legal/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
   <a class="btn" href="../#preview">Free preview</a>
  </nav>
 </header>
@@ -218,12 +219,13 @@ section.s h2{max-width:20ch}
   section:['A finished section in the look of your page','Film or 3D, design, copy and build, all from me.','Get my free preview','In your look','Free preview','../#form'],
   options:["Film or Explore? I'll help you choose",'Film from €3,500, Explore from €6,900.','Get my free preview','Film or Explore?','Free preview','../#form'],
   faq:['Is your question missing here?','Ask me directly: 30 minutes, on video.','Book a call ↗','Question missing?','Book a call',call]},
- de:{film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','../#form'],
+ de:{section:['Ein fertiger Abschnitt im Look Ihrer Seite','Film oder 3D, Design, Text und Umsetzung von mir.','Vorschau anfragen','In Ihrem Look','Vorschau','../#form'],
+  film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','../#form'],
   space:['Welchen Raum sollen Gäste betreten?','Explore: ein Raum in 3D, ab 6.900 €.','Nach Explore fragen','Ihre Suite in 3D?','Fragen','../#form'],
   options:['Film oder Explore? Ich helfe Ihnen','Film ab 3.500 €, Explore ab 6.900 €.','Vorschau anfragen','Film oder Explore?','Vorschau','../#form'],
   faq:['Fehlt Ihre Frage hier?','Fragen Sie mich direkt: 30 Minuten, per Video.','Termin buchen ↗','Fehlt Ihre Frage?','Termin',call]}},
  secs=[...document.querySelectorAll('section')],prev=document.getElementById('end'),
- kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',proof:'film',faq:'faq',legal:'film',privacy:'film'},
+ kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',faq:'faq',legal:'film',privacy:'film'},
  a=sb.querySelector('a'),tb=sb.querySelector('.sb-t b'),ts=sb.querySelector('.sb-t small'),mq=matchMedia('(max-width:760px)');
  // phones: the text under the film gets the height of its longest note, so the bar never covers it
  const nt=document.getElementById('note'),noteH=()=>{if(nt)nt.style.minHeight=innerWidth<=900?Math.max(...[...nt.querySelectorAll('article')].map(n=>n.offsetHeight))+'px':''};

@@ -29,7 +29,7 @@ The landing page is available in English and German. Prices are net and start "f
 - The film or the 3D space, made from existing photos and film.
 - Section design: type, colours, buttons and spacing follow the hotel's existing page and branding.
 - Copywriting: headlines, chapter texts and room details.
-- Development: built into the existing page for desktop and phone, with booking buttons and measurement connected. The rest of the website and the booking engine stay as they are.
+- Development: integrated into the existing page, in any website system or CMS, for desktop and phone, with booking buttons and measurement connected. The rest of the website and the booking engine stay as they are.
 
 ## How it works
 
@@ -56,4 +56,4 @@ The landing page is available in English and German. Prices are net and start "f
 
 - Felipe Sayao Studio: [felipesayao.studio](https://felipesayao.studio/), hello@felipesayao.studio
 - LinkedIn: [Felipe Sayao](https://www.linkedin.com/in/felipe-g-sayao/)
-- Legal information: [Impressum and privacy](https://concepts.felipesayao.studio/signature-space/legal/)
+- Legal information: [Impressum and privacy](https://concepts.felipesayao.studio/signature-space/legal/), [Impressum und Datenschutz](https://concepts.felipesayao.studio/signature-space/de/legal/)

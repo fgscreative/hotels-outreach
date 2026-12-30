@@ -220,19 +220,12 @@ section.s h2{max-width:20ch}
   <p class="lead">Ask me these too. My answers are right here.</p>
   <dl class="ask">
    <div><dt>Who designs and builds the page around it?</dt><dd>I do. Creative direction, section design, copy and development are part of both options, in the look of your website.</dd></div>
-   <div><dt>Does it replace our website?</dt><dd>With Signature Space, no. It is one section inside your page. Your website and your booking engine stay.</dd></div>
+   <div><dt>Does it replace our website?</dt><dd>With Signature Space, no. It is one section inside your page, and it can be integrated into any website system or CMS. Your booking engine stays too.</dd></div>
    <div><dt>Where do the booking buttons lead?</dt><dd>To your own booking engine. Where the engine supports it, straight to the right room or rate.</dd></div>
    <div><dt>How fast is it on a phone?</dt><dd>The film loads in stages and in a size that fits the device. Visitors see a still image straight away.</dd></div>
    <div><dt>Who can change the text later?</dt><dd>Small edits are part of Care. What your team can change directly depends on your website system. I tell you in the media check.</dd></div>
    <div><dt>What do we keep if we stop?</dt><dd>The final film, the frames and the page content. They are yours, also for social media and print.</dd></div>
   </dl>
- </div>
-</section>
-<section class="s" id="proof">
- <div class="wrap">
-  <p class="cap eyebrow">What is proven</p>
-  <h2>Does a virtual tour bring more <em class="s">bookings</em>?</h2>
-  <div class="txt"><p>I can't promise that, and nobody else can either. The research does not give one clear answer. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299387" target="_blank" rel="noopener">A small study from 2024</a> asked young people in Peru about a boutique hotel. Those who saw ordinary photos were more likely to book than those who saw a 360° tour in a VR headset. The authors say more studies are needed.</p><p>So I measure it on your page: how long guests stay in each chapter, and how often they click each booking button. Then you decide on your own numbers.</p></div>
  </div>
 </section>
 <section class="s" id="faq">
@@ -272,12 +265,13 @@ section.s h2{max-width:20ch}
   section:['A finished section in the look of your page','Film or 3D, design, copy and build, all from me.','Get my free preview','In your look','Free preview','../#form'],
   options:["Film or Explore? I'll help you choose",'Film from €3,500, Explore from €6,900.','Get my free preview','Film or Explore?','Free preview','../#form'],
   faq:['Is your question missing here?','Ask me directly: 30 minutes, on video.','Book a call ↗','Question missing?','Book a call',call]},
- de:{film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','../#form'],
+ de:{section:['Ein fertiger Abschnitt im Look Ihrer Seite','Film oder 3D, Design, Text und Umsetzung von mir.','Vorschau anfragen','In Ihrem Look','Vorschau','../#form'],
+  film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','../#form'],
   space:['Welchen Raum sollen Gäste betreten?','Explore: ein Raum in 3D, ab 6.900 €.','Nach Explore fragen','Ihre Suite in 3D?','Fragen','../#form'],
   options:['Film oder Explore? Ich helfe Ihnen','Film ab 3.500 €, Explore ab 6.900 €.','Vorschau anfragen','Film oder Explore?','Vorschau','../#form'],
   faq:['Fehlt Ihre Frage hier?','Fragen Sie mich direkt: 30 Minuten, per Video.','Termin buchen ↗','Fehlt Ihre Frage?','Termin',call]}},
  secs=[...document.querySelectorAll('section')],prev=document.getElementById('end'),
- kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',proof:'film',faq:'faq',legal:'film',privacy:'film'},
+ kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',faq:'faq',legal:'film',privacy:'film'},
  a=sb.querySelector('a'),tb=sb.querySelector('.sb-t b'),ts=sb.querySelector('.sb-t small'),mq=matchMedia('(max-width:760px)');
  // phones: the text under the film gets the height of its longest note, so the bar never covers it
  const nt=document.getElementById('note'),noteH=()=>{if(nt)nt.style.minHeight=innerWidth<=900?Math.max(...[...nt.querySelectorAll('article')].map(n=>n.offsetHeight))+'px':''};
