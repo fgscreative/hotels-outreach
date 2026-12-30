@@ -13,6 +13,7 @@ B = pathlib.Path(__file__).resolve().parent; P = B.parent
 U = 'https://concepts.felipesayao.studio/signature-space/'
 STUDIO = 'https://felipesayao.studio/#studio'; ME = U + '#felipe'
 TODAY = datetime.date.today().isoformat()
+SITE = {"@type": "WebSite", "@id": "https://concepts.felipesayao.studio/#website", "name": "Signature Space by Felipe Sayao Studio", "url": "https://concepts.felipesayao.studio/", "publisher": {"@id": STUDIO}, "inLanguage": ["en", "de"]}
 strip = lambda t: html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', ' ', t))).strip()
 dump = lambda g: json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 qa = lambda pairs: [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(x)}} for q, x in pairs]
@@ -25,6 +26,7 @@ def faq_ld(s):
     pairs = re.findall(r'<summary data-i="q\d+">(.*?)</summary><p data-i="a\d+">(.*?)</p>', s)
     i = s.index('<script type="application/ld+json">') + 35; j = s.index('</script>', i)
     g = json.loads(s[i:j]); f = next(x for x in g['@graph'] if x['@type'] == 'FAQPage'); f['mainEntity'] = qa(pairs)
+    w = next(x for x in g['@graph'] if x['@type'] == 'WebPage'); w['dateModified'] = TODAY; w['isPartOf'] = SITE
     return s[:i] + dump(g) + s[j:]
 
 # ---------- English page
@@ -71,7 +73,7 @@ s = swap(s, '<a class="btn" href="#form">Get my free preview</a>', '<a class="bt
 # structured data
 i = s.index('<script type="application/ld+json">') + 35; j = s.index('</script>', i); g = json.loads(s[i:j]); W, S, _, _, F = g['@graph']
 W.update({'@id': U + 'de/#page', 'url': U + 'de/', 'name': T, 'inLanguage': 'de', 'description': D, 'primaryImageOfPage': U + 'og-de.jpg'}); W['about']['@id'] = U + 'de/#service'
-S.update({'@id': U + 'de/#service', 'serviceType': 'Virtueller Hotelrundgang', 'alternateName': 'Scroll-Film für Hotel-Websites', 'areaServed': 'Europa',
+S.update({'@id': U + 'de/#service', 'image': U + 'og-de.jpg', 'serviceType': ['Virtueller Rundgang für Hotels', 'Hotel-Webdesign'], 'alternateName': 'Scroll-Film für Hotel-Websites', 'areaServed': 'Europa',
   'description': 'Ein geführter virtueller Rundgang durch ein Hotel als Scroll-Film, gebaut aus vorhandenen Fotos und Filmen. Geliefert als fertiger Abschnitt in der Website des Hotels: Creative Direction, Design im Look des Hotels, Texte, Entwicklung und ein Buchungsknopf in jedem Kapitel. Lässt sich in jedes Website-System und jedes CMS einbauen. Auf Wunsch mit einem begehbaren 3D-Raum.'})
 S['audience']['name'] = 'Hotels und Ferienhäuser'
 S['offers'][0]['description'] = 'Ein fertiger Website-Abschnitt im Look des Hotels, mit einem Scroll-Film aus bis zu 4 Kapiteln und einem Buchungsknopf pro Kapitel. Creative Direction, Design, Texte und Entwicklung enthalten. Dazu Care ab 149 € pro Monat.'
@@ -189,12 +191,13 @@ def guide(kind, lang):
         if 'note' in q: body += f'  <p class="note">{q["note"].replace("@cost", costl)}</p>\n'
         body += ' </div>\n</section>\n'
     body += f'<section class="s" id="faq">\n <div class="wrap">\n  <p class="cap eyebrow">FAQ</p>\n  <h2>{p["faqH"]}</h2>\n  <div class="faq">\n' + ''.join(f'   <details><summary>{q}</summary><p>{t}</p></details>\n' for q, t in p['faq']) + f'  </div>\n  <a class="more" href="../{sib}">{p["more"][1]} →</a>\n </div>\n</section>\n'
+    src = (P / ('de/index.html' if lang == 'de' else 'index.html')).read_text(); i = src.index('<script type="application/ld+json">') + 35
+    node = {n['@type']: n for n in json.loads(src[i:src.index('</script>', i)])['@graph']}  # service, person and studio: the same facts as on the landing page
     ld = {"@context": "https://schema.org", "@graph": [
-      {"@type": "WebPage", "@id": url + '#page', "url": url, "name": p['title'], "headline": strip(p['h1']), "inLanguage": lang, "description": p['desc'], "dateModified": TODAY,
+      {"@type": "WebPage", "@id": url + '#page', "url": url, "name": p['title'], "headline": strip(p['h1']), "inLanguage": lang, "description": p['desc'], "dateModified": TODAY, "isPartOf": SITE,
        "author": {"@id": ME}, "publisher": {"@id": STUDIO}, "about": {"@id": U + ('de/' if lang == 'de' else '') + '#service'}, "breadcrumb": {"@id": url + '#crumbs'}, "primaryImageOfPage": U + f'og-{lang}.jpg'},
       {"@type": "BreadcrumbList", "@id": url + '#crumbs', "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Signature Space", "item": U + ('de/' if lang == 'de' else '')}, {"@type": "ListItem", "position": 2, "name": p['crumb'], "item": url}]},
-      {"@type": "Person", "@id": ME, "name": "Felipe Sayao", "jobTitle": "Creative Alchemist & Director", "url": "https://felipesayao.studio/", "sameAs": ["https://www.linkedin.com/in/felipe-g-sayao/"], "worksFor": {"@id": STUDIO}},
-      {"@type": "ProfessionalService", "@id": STUDIO, "name": "Felipe Sayao Studio", "url": "https://felipesayao.studio/", "address": {"@type": "PostalAddress", "addressLocality": "Kleve", "addressCountry": "DE"}},
+      node['Service'], node['Person'], node['ProfessionalService'],
       {"@type": "FAQPage", "@id": url + '#faq', "mainEntity": qa(p['faq'])}]}
     e = html.escape; n = x['nav']
     out = f'''<!DOCTYPE html>
