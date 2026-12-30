@@ -65,6 +65,37 @@ html[data-btn=ink] .btn:not(.ghost){--hov:var(--ink)}
 .nav .btn{padding:10px 18px;font-size:14px}
 @media(max-width:860px){.nav nav a.l{display:none}}
 @media(max-width:1060px){.nav .btn{display:none}}
+/* sticky bar: name and rating stay, the middle text and the button follow the section, the ring shows how far the page is read */
+.sbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:min(1120px,calc(100% - 40px));display:flex;align-items:center;gap:22px;padding:9px 12px 9px 9px;border-radius:999px;line-height:1.25;color:var(--snow);background:rgba(15,24,29,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(233,237,240,.16);transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s,visibility 0s .5s}
+.sbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.sbar .rg{flex:none;width:68px;height:68px;padding:3px;margin-right:-6px;border-radius:50%;background:conic-gradient(var(--ember) calc(var(--rd,0)*100%),rgba(233,237,240,.24) 0)}
+.sbar .rg img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #111b20}
+.sbar b{display:block;font-weight:500;font-size:17px}
+.sbar small{display:block;font-size:14px;color:rgba(233,237,240,.8)}
+.sbar .sb-n{flex:none;white-space:nowrap;padding-right:22px;border-right:1px solid rgba(233,237,240,.22)}
+.sbar .sb-m{flex:1;min-width:0;display:flex;align-items:center;gap:22px}
+.sbar .sb-t{flex:1;min-width:0;transition:opacity .16s}
+.sbar.sw .sb-t{opacity:0}
+.sbar .sb-g{flex:none;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.sbar .sb-g .g{width:24px;height:24px;flex:none}.sbar .sb-g .s{width:84px;height:16px;fill:#F2A93B;display:block;margin-bottom:3px}
+.sbar .sb-g .s1{display:none}
+.sbar .btn{flex:none;white-space:nowrap;justify-content:center;min-width:206px}
+#form{scroll-margin-top:30px}
+@media(max-width:1120px){.sbar,.sbar .sb-m{gap:16px}.sbar .sb-n{padding-right:16px}.sbar .btn{padding:14px 18px;min-width:186px;font-size:15px}}
+@media(max-width:1000px){.sbar .sb-n{display:none}.sbar .rg{margin-right:0}}
+@media(min-width:761px) and (max-height:700px){.sbar{bottom:12px}.sbar .rg{width:60px;height:60px}.sbar .rg img{width:54px;height:54px}}
+@media(max-width:760px){
+.sbar{width:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:11px;padding:7px 9px 7px 7px;transform:translateY(calc(100% + 24px))}.sbar.on{transform:none}
+.sbar .rg{width:56px;height:56px}.sbar .rg img{width:50px;height:50px;border-width:2px}
+.sbar .sb-m{display:block}.sbar .sb-t small{display:none}
+.sbar b{font-size:16px;white-space:nowrap}
+.sbar .sb-g{gap:5px;font-size:13px;margin-top:3px;color:rgba(233,237,240,.88)}.sbar .sb-g .g{width:15px;height:15px}.sbar .sb-g .s{display:none}.sbar .sb-g .s1{display:block;flex:none;width:14px;height:14px;fill:#F2A93B}.sbar .sb-g br{display:none}
+.sbar .btn{padding:14px 15px;font-size:15px;min-width:0}}
+@media(max-width:385px){.sbar{gap:9px}.sbar .rg{width:50px;height:50px}.sbar .rg img{width:44px;height:44px}.sbar .btn{padding:13px 12px;font-size:14.5px}.sbar b{font-size:15px}}
+@media(max-width:359px){.sbar{gap:7px}.sbar .rg{width:42px;height:42px}.sbar .rg img{width:36px;height:36px}.sbar .btn{padding:12px 10px;font-size:13.5px}.sbar b{font-size:14px}.sbar .sb-g{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.sbar,.sbar *{transition:none!important}}
+@media print{.sbar{display:none}}
+
 /* faq */
 .faq{margin-top:40px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -90,9 +121,9 @@ section{scroll-margin-top:60px}
 .top .stamp{margin-top:20px;font-size:14px;color:rgba(233,237,240,.72)}
 .top .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .top .cap a{text-decoration:none}
-.s{padding:96px 0 0}.s:last-of-type{padding-bottom:96px}
+section.s{padding:96px 0 0}section.s:last-of-type{padding-bottom:96px}
 .eyebrow{color:var(--slate);margin-bottom:18px}
-.s h2{max-width:20ch}
+section.s h2{max-width:20ch}
 .lead{font-size:20px;font-weight:300;color:var(--mute);max-width:660px;margin-top:20px}
 .note{font-size:14px;color:var(--mute);margin-top:20px;max-width:760px}
 .txt{margin-top:26px;max-width:700px;display:grid;gap:16px;font-size:18px;font-weight:350}
@@ -128,7 +159,7 @@ section{scroll-margin-top:60px}
  .tb .own{background:#fdf3e8}
  .tb td,.tb tbody th{padding:0 0 12px}.tb td:before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--slate);margin-bottom:2px}
 }
-@media(max-width:600px){.top{padding:112px 0 56px}.s{padding-top:72px}.s:last-of-type{padding-bottom:72px}.grid{grid-template-columns:1fr;gap:28px}.ask>div{grid-template-columns:1fr}.end .wrap{padding:72px 0}}
+@media(max-width:600px){.top{padding:112px 0 56px}section.s{padding-top:72px}section.s:last-of-type{padding-bottom:72px}.grid{grid-template-columns:1fr;gap:28px}.ask>div{grid-template-columns:1fr}.end .wrap{padding:72px 0}}
 </style>
 </head>
 <body>
@@ -162,8 +193,8 @@ section{scroll-margin-top:60px}
 <tr><th scope="row"><b>3D-Scan</b><small>Matterport</small></th><td data-l="Was Ihr Gast tut">Geht von Punkt zu Punkt, sieht den Grundriss und die echten Proportionen</td><td data-l="Was Sie brauchen">Jemand scannt Ihre Räume vor Ort</td><td data-l="Buchung">Je nach Anbieter. Fragen Sie nach Links in den Infopunkten</td><td data-l="Preis ab" class=p>550 € netto bis 100 m²</td></tr>
 <tr><th scope="row"><b>360°-Tour</b><small>Panoramafotos</small></th><td data-l="Was Ihr Gast tut">Steht an festen Punkten und schaut sich um</td><td data-l="Was Sie brauchen">Jemand macht Panoramafotos vor Ort</td><td data-l="Buchung">Oft möglich. 3DVista kann zum Beispiel ein Buchungssystem in der Tour öffnen</td><td data-l="Preis ab" class=p>3.300 € netto für 10 Standpunkte</td></tr>
 <tr><th scope="row"><b>Hotelvideo</b><small>Gedreht oder aus Fotos gemacht</small></th><td data-l="Was Ihr Gast tut">Schaut zu. Der Film gibt das Tempo vor</td><td data-l="Was Sie brauchen">Einen Drehtag, oder gute Fotos für einen KI-Dienst</td><td data-l="Buchung">Nicht im Video. Der Knopf steht daneben auf der Seite</td><td data-l="Preis ab" class=p>250 US$ für einen Clip, etwa 2.500 € für einen gedrehten Film</td></tr>
-<tr class="own"><th scope="row"><b>Scroll-Film</b><small>Signature Space Film</small></th><td data-l="Was Ihr Gast tut">Scrollt im eigenen Tempo durch das Haus, auf einem Weg, den ich mit Ihnen plane</td><td data-l="Was Sie brauchen">Die Fotos und Filme, die Sie schon haben</td><td data-l="Buchung">Ein Knopf in jedem Kapitel öffnet Ihre Buchungsmaschine</td><td data-l="Preis ab" class=p>4.500 € plus 149 € pro Monat</td></tr>
-<tr class="own"><th scope="row"><b>3D-Raum</b><small>Signature Space Explore</small></th><td data-l="Was Ihr Gast tut">Folgt dem Film, betritt dann einen Raum und schaut sich um</td><td data-l="Was Sie brauchen">Mehr Fotos von diesem einen Raum</td><td data-l="Buchung">Ein Knopf in jedem Kapitel und im Raum</td><td data-l="Preis ab" class=p>8.900 € plus 299 € pro Monat</td></tr>
+<tr class="own"><th scope="row"><b>Scroll-Film</b><small>Signature Space Film</small></th><td data-l="Was Ihr Gast tut">Scrollt im eigenen Tempo durch das Haus, auf einem Weg, den ich mit Ihnen plane</td><td data-l="Was Sie brauchen">Die Fotos und Filme, die Sie schon haben</td><td data-l="Buchung">Ein Knopf in jedem Kapitel öffnet Ihre Buchungsmaschine</td><td data-l="Preis ab" class=p>3.500 € plus 149 € pro Monat</td></tr>
+<tr class="own"><th scope="row"><b>3D-Raum</b><small>Signature Space Explore</small></th><td data-l="Was Ihr Gast tut">Folgt dem Film, betritt dann einen Raum und schaut sich um</td><td data-l="Was Sie brauchen">Mehr Fotos von diesem einen Raum</td><td data-l="Buchung">Ein Knopf in jedem Kapitel und im Raum</td><td data-l="Preis ab" class=p>6.900 € plus 299 € pro Monat</td></tr>
 </tbody></table>
   <p class="note">Die Preise stammen von den öffentlichen Seiten der Anbieter, gelesen am 30. Dezember 2026. <a href="../virtueller-rundgang-hotel-kosten/">Alle Preise, Quellen und Summen für drei Jahre</a>.</p>
  </div>
@@ -226,10 +257,40 @@ section{scroll-margin-top:60px}
 <footer>
  <div class="wrap">
   <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
-  <nav><a href="../">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Impressum</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Datenschutz</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
+  <nav><a href="../">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="../../legal/">Impressum</a><a href="../../legal/#privacy">Datenschutz</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
  </div>
 </footer>
 <script>(()=>{const n=document.getElementById('nav'),t=document.getElementById('top'),f=()=>n.classList.toggle('solid',scrollY>t.offsetHeight-70);addEventListener('scroll',f,{passive:true});f()})()</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="st" d="M11 1.2l2.9 6.4 7 .7-5.3 4.7 1.5 6.9L11 16.3l-6.1 3.6 1.5-6.9L1.1 8.3l7-.7z"/></defs></svg>
+<div class="sbar" id="sbar"><span class="rg"><img src="../../felipe-bar.webp" width="68" height="68" alt="Felipe Sayao" decoding="async"></span><div class="sb-n"><b>Felipe Sayao</b><small>Creative Alchemist &amp; Director</small></div><div class="sb-m"><div class="sb-t"><b>Ihr Haus als Film: ein Kapitel gratis</b><small>Aus Ihren Fotos. Antwort in zwei Werktagen.</small></div><div class="sb-g"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><svg class="s1" viewBox="0 0 22 22" aria-hidden="true"><use href="#st"/></svg><span><svg class="s" viewBox="0 0 120 22" aria-hidden="true"><use href="#st" x="0"/><use href="#st" x="24.5"/><use href="#st" x="49"/><use href="#st" x="73.5"/><use href="#st" x="98"/></svg>5/5 · <span data-i="sbR">54 Bewertungen</span></span></div></div><a class="btn" href="../#form">Vorschau anfragen</a></div>
+<script>(function(){const sb=document.getElementById('sbar');if(!sb||!window.IntersectionObserver)return;
+ const call='https://calendar.app.google/KugJdBdkAysxdA6m8',
+ // per section: title, line, button, then title and button for phones, then the target
+ B={en:{film:['One chapter of your house as a film, free','From your own photos. I reply within two working days.','Get my free preview','Your house next?','Free preview','../#form'],
+  space:['Which room should guests walk into?','Explore puts one of your spaces in 3D, from €6,900.','Ask me about Explore','Your suite in 3D?','Ask me','../#form'],
+  section:['A finished section in the look of your page','Film or 3D, design, copy and build, all from me.','Get my free preview','In your look','Free preview','../#form'],
+  options:["Film or Explore? I'll help you choose",'Film from €3,500, Explore from €6,900.','Get my free preview','Film or Explore?','Free preview','../#form'],
+  faq:['Is your question missing here?','Ask me directly: 30 minutes, on video.','Book a call ↗','Question missing?','Book a call',call]},
+ de:{film:['Ihr Haus als Film: ein Kapitel gratis','Aus Ihren Fotos. Antwort in zwei Werktagen.','Vorschau anfragen','Auch Ihr Haus?','Vorschau','../#form'],
+  space:['Welchen Raum sollen Gäste betreten?','Explore: ein Raum in 3D, ab 6.900 €.','Nach Explore fragen','Ihre Suite in 3D?','Fragen','../#form'],
+  options:['Film oder Explore? Ich helfe Ihnen','Film ab 3.500 €, Explore ab 6.900 €.','Vorschau anfragen','Film oder Explore?','Vorschau','../#form'],
+  faq:['Fehlt Ihre Frage hier?','Fragen Sie mich direkt: 30 Minuten, per Video.','Termin buchen ↗','Fehlt Ihre Frage?','Termin',call]}},
+ secs=[...document.querySelectorAll('section')],prev=document.getElementById('end'),
+ kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',proof:'film',faq:'faq',legal:'film',privacy:'film'},
+ a=sb.querySelector('a'),tb=sb.querySelector('.sb-t b'),ts=sb.querySelector('.sb-t small'),mq=matchMedia('(max-width:760px)');
+ // phones: the text under the film gets the height of its longest note, so the bar never covers it
+ const nt=document.getElementById('note'),noteH=()=>{if(nt)nt.style.minHeight=innerWidth<=900?Math.max(...[...nt.querySelectorAll('article')].map(n=>n.offsetHeight))+'px':''};
+ let pastHero=false,atForm=false,key='film',shown='',T=0,raf=0;
+ const id=()=>key+(document.documentElement.lang==='de'?'de':'en')+(mq.matches?3:0),
+ put=()=>{const t=B[document.documentElement.lang==='de'?'de':'en'][key],m=mq.matches;tb.textContent=t[m?3:0];ts.textContent=t[1];a.textContent=t[m?4:2];a.setAttribute('href',t[5]);if(t[5]!==call){a.removeAttribute('target');a.removeAttribute('rel')}else{a.target='_blank';a.rel='noopener'}T=0;shown=id();sb.classList.remove('sw')},
+ text=()=>{if(T||shown===id())return;if(!sb.classList.contains('on')){put();return}sb.classList.add('sw');T=setTimeout(put,170)},
+ at=y=>secs.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}),
+ upd=()=>{raf=0;const H=innerHeight,s=at(H*.55);if(s&&s.id!=='top'&&s!==prev)key=kind[s.id]||'options';
+  sb.style.setProperty('--rd',Math.min(1,scrollY/Math.max(1,prev.offsetTop-H*.5)).toFixed(3));text()},
+ q2=()=>{if(!raf)raf=requestAnimationFrame(upd)},set=()=>sb.classList.toggle('on',pastHero&&!atForm);
+ addEventListener('scroll',q2,{passive:true});addEventListener('resize',()=>{noteH();q2()});new MutationObserver(()=>{noteH();text()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});noteH();if(document.fonts)document.fonts.ready.then(noteH);upd();
+ new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;set()},{rootMargin:'-30% 0px 0px 0px'}).observe(document.getElementById('top'));
+ new IntersectionObserver(e=>{atForm=e[0].isIntersecting;set()},{rootMargin:'0px 0px -20% 0px'}).observe(prev)})();</script>
 <script>
 /* ---------- analytics: PostHog (EU servers), cookieless ----------
    No cookies, no local or session storage, so no consent banner is needed; visitors are counted
@@ -253,7 +314,7 @@ section{scroll-margin-top:60px}
  /* which sections people actually see (once each per visit) */
  const seen=new Set();
  if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen.has(id)){seen.add(id);io.unobserve(en.target);__ph('section_view',{section:id})}}),{rootMargin:'0px 0px -45% 0px'});
-  document.querySelectorAll('section[id]').forEach(el=>io.observe(el))}
+  ['top','film','inside','deliver','options','how','reviews','trustS','faq','preview'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
  /* scroll depth 25/50/75/100 */
  const marks=[25,50,75,100];let sd=0,st=0;
  addEventListener('scroll',()=>{if(st)return;st=setTimeout(()=>{st=0;const h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;const pc=scrollY/h*100;

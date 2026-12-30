@@ -4,9 +4,12 @@ each data-i key in de.json, then run this script. It writes
   index.html            only the FAQ part of the structured data, from the visible FAQ
   de/index.html         the same page with the German text in the HTML
   <guides>, de/<guides> the price and the comparison page (copy in pages.py)
-  ../sitemap.xml        all six addresses with their language pairs"""
+  legal/index.html      legal details and privacy notice (copy in legal.py)
+  ../sitemap.xml        all six addresses with their language pairs
+Parts between <!--en--> and <!--/en--> are English only: they are left out of the German page until they are translated."""
 import re, json, html, pathlib, datetime
 from pages import COST, COMP
+from legal import LEGAL
 B = pathlib.Path(__file__).resolve().parent; P = B.parent
 U = 'https://concepts.felipesayao.studio/signature-space/'
 STUDIO = 'https://felipesayao.studio/#studio'; ME = U + '#felipe'
@@ -29,7 +32,7 @@ def faq_ld(s):
 en = faq_ld((P / 'index.html').read_text()); (P / 'index.html').write_text(en)
 
 # ---------- German page
-de = json.loads((B / 'de.json').read_text()); s = en; used = set()
+de = json.loads((B / 'de.json').read_text()); s = re.sub(r'[ \t]*<!--en-->.*?<!--/en-->\n?', '', en, flags=re.S); used = set()
 def inner(m):
     k = m.group(3); used.add(k)
     if k not in de: raise SystemExit('no German text for ' + k)
@@ -79,6 +82,7 @@ F['@id'] = U + 'de/#faq'; s = s[:i] + dump(g) + s[j:]
 s = faq_ld(s)
 # one folder deeper
 s = s.replace('../firn/', '../../firn/')
+s = s.replace('href="legal/', 'href="../legal/')
 for f in ('favicon.svg', 'apple-touch-icon.png', 'felipe-bar.webp'): s = swap(s, f'"{f}"', f'"../{f}"')
 for p in (COST, COMP): s = s.replace(f'"{p["en"]["slug"]}"', f'"{p["de"]["slug"]}"')
 (P / 'de').mkdir(exist_ok=True); (P / 'de/index.html').write_text(s)
@@ -88,7 +92,7 @@ if extra: print('German keys not on the page:', ' '.join(sorted(extra)))
 # ---------- guide pages: styles come from the landing page, so they stay one family
 css = en[en.index('<style>') + 7:en.index('</style>')]
 def take(a, b): i = css.index(a); return css[i:css.index(b, i)]
-CSS = take('@font-face', '/* glass:') + take('/* nav */', '/* sticky bar:') + take('/* faq */', '/* preview request */') + take('footer{', 'footer a:hover') + '''footer a:hover{color:var(--snow)}
+CSS = take('@font-face', '/* glass:') + take('/* nav */', '/* hero */') + take('/* faq */', '/* preview request */') + take('footer{', 'footer a:hover') + '''footer a:hover{color:var(--snow)}
 section{scroll-margin-top:60px}
 .top{background:var(--ink2);color:var(--snow);position:relative;overflow:hidden;padding:138px 0 78px}
 .top:before{content:"";position:absolute;inset:0;background:url(@firn/i/poster.webp) center/cover;opacity:.3;filter:saturate(.8)}
@@ -99,9 +103,9 @@ section{scroll-margin-top:60px}
 .top .stamp{margin-top:20px;font-size:14px;color:rgba(233,237,240,.72)}
 .top .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .top .cap a{text-decoration:none}
-.s{padding:96px 0 0}.s:last-of-type{padding-bottom:96px}
+section.s{padding:96px 0 0}section.s:last-of-type{padding-bottom:96px}
 .eyebrow{color:var(--slate);margin-bottom:18px}
-.s h2{max-width:20ch}
+section.s h2{max-width:20ch}
 .lead{font-size:20px;font-weight:300;color:var(--mute);max-width:660px;margin-top:20px}
 .note{font-size:14px;color:var(--mute);margin-top:20px;max-width:760px}
 .txt{margin-top:26px;max-width:700px;display:grid;gap:16px;font-size:18px;font-weight:350}
@@ -137,7 +141,7 @@ section{scroll-margin-top:60px}
  .tb .own{background:#fdf3e8}
  .tb td,.tb tbody th{padding:0 0 12px}.tb td:before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--slate);margin-bottom:2px}
 }
-@media(max-width:600px){.top{padding:112px 0 56px}.s{padding-top:72px}.s:last-of-type{padding-bottom:72px}.grid{grid-template-columns:1fr;gap:28px}.ask>div{grid-template-columns:1fr}.end .wrap{padding:72px 0}}
+@media(max-width:600px){.top{padding:112px 0 56px}section.s{padding-top:72px}section.s:last-of-type{padding-bottom:72px}.grid{grid-template-columns:1fr;gap:28px}.ask>div{grid-template-columns:1fr}.end .wrap{padding:72px 0}}
 '''
 X = {'en': dict(nav=['See it', 'Options', 'How it works', 'Free preview'], faq='Questions about', priv='Privacy', cta='Request a free preview scene', see='Scroll the film',
       eh='See your own house as a <em class="s">film</em>.', ep='Send me your website. I build one chapter from your public photos and send you a private link. No cost, no obligation.', eb='Get my free preview', call='Book a call ↗', other='DE', oname='Deutsch', home='Signature Space'),
@@ -146,9 +150,24 @@ X = {'en': dict(nav=['See it', 'Options', 'How it works', 'Free preview'], faq='
 PH = en[en.index('<script>\n/* ---------- analytics'):en.index('</body>')]
 PH = PH.replace("['top','film','inside','options','how','reviews','trustS','faq','preview'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})", "document.querySelectorAll('section[id]').forEach(el=>io.observe(el))")
 
+# ---------- sticky bar for the other pages: the landing page's own bar, with links back to its form and the section names of these pages
+BAR = en[en.index('<div class="sbar"'):en.index('<footer>')].strip()
+STAR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + re.search(r'<path id="st"[^>]*/>', en)[0] + '</defs></svg>'
+i = en.index("(function(){const sb=document.getElementById('sbar')"); BJS = en[i:en.index('\n', en.index('.observe(prev)})();', i))]
+BJS = re.sub(r"kind=\{[^}]*\}", "kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',proof:'film',faq:'faq',legal:'film',privacy:'film'}", BJS)
+BJS = swap(BJS, "document.getElementById('preview')", "document.getElementById('end')")
+BDE = {'<b>One chapter of your house as a film, free</b><small>From your own photos. I reply within two working days.</small>': '<b>Ihr Haus als Film: ein Kapitel gratis</b><small>Aus Ihren Fotos. Antwort in zwei Werktagen.</small>', 'Get my free preview</a>': 'Vorschau anfragen</a>', '54 reviews': de['sbR']}
+def bar(root, home, lang, hide=True):
+    b, j = BAR, BJS.replace("'#form'", f"'{home}#form'")
+    b = swap(swap(b, 'href="#form"', f'href="{home}#form"'), '"felipe-bar.webp"', f'"{root}felipe-bar.webp"')
+    if lang == 'de':
+        for x, y in BDE.items(): b = swap(b, x, y)
+    if not hide: j = swap(j, 'atForm=e[0].isIntersecting', 'atForm=false')
+    return STAR + '\n' + b + '\n<script>' + j + '</script>\n'
+
 def table(t):
     own = lambda r: ' class="own"' if 'Signature Space' in r[0] or t['cls'] == 'num' and 'Film</b>' in r[0] else ''
-    pc = {'num': (1, 2, 3, 4), 'src': (1,), 'cmp': (4,)}[t['cls']]
+    pc = {'num': (1, 2, 3, 4), 'src': (1,), 'cmp': (len(t['head']) - 1,)}[t['cls']]
     h = f'<table class="tb {t["cls"]}"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in t['head']) + '</tr></thead><tbody>\n'
     for r in t['rows']:
         h += f'<tr{own(r) if t["cls"] != "num" else ""}><th scope="row">{r[0]}</th>' + ''.join(f'<td data-l="{t["head"][i]}"{" class=p" if i in pc else ""}>{c}</td>' for i, c in enumerate(r) if i) + '</tr>\n'
@@ -238,17 +257,30 @@ def guide(kind, lang):
 <footer>
  <div class="wrap">
   <span>© 2026 Felipe Sayao Studio · Kleve, Germany</span>
-  <nav><a href="{home}">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">Impressum</a><a href="https://felipesayao.studio/legal-information" target="_blank" rel="noopener">{x['priv']}</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
+  <nav><a href="{home}">Signature Space</a><a href="https://felipesayao.studio/" target="_blank" rel="noopener">felipesayao.studio</a><a href="{root}legal/">Impressum</a><a href="{root}legal/#privacy">{x['priv']}</a><a href="mailto:hello@felipesayao.studio">hello@felipesayao.studio</a></nav>
  </div>
 </footer>
 <script>(()=>{{const n=document.getElementById('nav'),t=document.getElementById('top'),f=()=>n.classList.toggle('solid',scrollY>t.offsetHeight-70);addEventListener('scroll',f,{{passive:true}});f()}})()</script>
-{PH}</body>
+{bar(root, home, lang)}{PH}</body>
 </html>
 '''
     f = P / ('de' if lang == 'de' else '') / p['slug'] / 'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(out)
     return eu, du
 
 pairs = [(U, U + 'de/'), guide('cost', 'en'), guide('comparison', 'en')]; guide('cost', 'de'); guide('comparison', 'de')
+
+# ---------- legal page: English like the studio's own legal page, kept out of search and the sitemap
+g = (P / COST['en']['slug'] / 'index.html').read_text(); L = LEGAL
+def cut(s, a, b, new): i = s.index(a); return s[:i] + new + s[s.index(b, i):]
+g = re.sub(r'(<meta name="robots" content=")[^"]*', r'\1noindex, follow', g, count=1)
+g = re.sub(r'<title>.*?</title>', f"<title>{L['title']}</title>", g, count=1); g = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + L['desc'], g, count=1)
+g = re.sub(r'<link rel="alternate"[^>]*>\n', '', g); g = g.replace(U + COST['en']['slug'], U + 'legal/'); g = cut(g, '<meta property="og:type"', '<link rel="preload"', '')
+g = cut(g, '<script type="application/ld+json">', '<style>', '')
+g = swap(g, '</style>', '.lg{padding:64px 0 90px}.lg h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 22px;max-width:none}.lg h2:not(:first-child){margin-top:64px;scroll-margin-top:90px}.lg h3{margin:34px 0 8px}.lg p{max-width:760px;margin-bottom:12px}.lg address{font-style:normal;margin-bottom:14px}.top.lt{padding:128px 0 44px}.top.lt h1{margin-bottom:12px}footer{padding-bottom:130px}</style>')
+g = cut(g, '<section class="top"', '</main>', f'<section class="top lt" id="top">\n <div class="wrap">\n  <p class="cap">{L["k"]}</p>\n  <h1>{L["h1"]}</h1>\n  <p class="stamp">{L["stamp"]}</p>\n </div>\n</section>\n<section class="lg" id="legal">\n <div class="wrap">\n{L["body"]}\n </div>\n</section>\n')
+g = cut(g, '<section class="end"', '<footer>', ''); g = swap(g, '<footer>', '<footer id="end">')
+g = re.sub(r'  <a class="lang".*?</a>\n', '', g, count=1); g = cut(g, STAR, '<script>\n/* ---------- analytics', bar('../', '../', 'en', hide=False))
+(P / 'legal').mkdir(exist_ok=True); (P / 'legal/index.html').write_text(g)
 
 # ---------- sitemap
 x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
