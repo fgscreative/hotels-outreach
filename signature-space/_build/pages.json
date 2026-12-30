@@ -7,7 +7,7 @@
    "desc": "What a virtual tour for a hotel costs: 3D scan, 360° tour, hotel video and scroll film side by side, with sources, monthly costs and totals for one and three years.",
    "k": "Signature Space · Prices",
    "h1": "What a virtual tour of your hotel <em class=\"s\">costs</em>.",
-   "sub": "A virtual hotel tour starts at about €550 for a 3D scan of one small area. A 360° tour with ten viewpoints starts at about €3,300. My scroll film, built from the photos you already have, starts at €3,500. That price includes the finished section around it: direction, design, copy and build. Here is what each price covers, and what comes on top each month.",
+   "sub": "A virtual hotel tour starts at about €550 for a 3D scan of one small area. A 360° tour with ten viewpoints starts at about €3,300. My scroll film, built from the photos you already have, starts at €3,500. That price includes the finished section around it: direction, design, copy, build and the optimisation for Google and AI search. Here is what each price covers, and what comes on top each month.",
    "stamp": "By Felipe Sayao. Prices read on the providers' own pages on 30 December 2026.",
    "secs": [
     {
@@ -26,7 +26,7 @@
       ],
       "rows": [
        [
-        "<b>Film</b><small>The finished section in your look, with a scroll film of up to 4 chapters and a booking button in each</small>",
+        "<b>Film</b><small>The finished section in your look, optimised for Google and AI search, with a scroll film of up to 4 chapters and a booking button in each</small>",
         "from €3,500",
         "€149 per month",
         "from €5,288",
@@ -47,7 +47,7 @@
      "id": "included",
      "k": "What you get",
      "h": "A finished section, not just a <em class=\"s\">file</em>.",
-     "lead": "You get the whole section that holds the film or the 3D space, designed for the page you already have. This is part of both options.",
+     "lead": "You get the whole section that holds the film or the 3D space, designed for the page you already have and optimised for Google and AI search. This is part of both options.",
      "grid": [
       [
        "Creative direction",
@@ -66,8 +66,8 @@
        "Headlines, chapter texts and room details, written in the tone of your house."
       ],
       [
-       "Development",
-       "Built into your page in any website system or CMS, for desktop and phone. The rest of your website stays as it is."
+       "Development and search optimisation",
+       "Built into your page in any website system or CMS, for desktop and phone. With real text and structured data that Google and AI assistants such as ChatGPT can read (SEO and AEO). The rest of your website stays as it is."
       ],
       [
        "Booking and measurement",
@@ -165,11 +165,11 @@
    "faq": [
     [
      "Why does a scroll film cost more than a 3D scan?",
-     "A scan records a room as it stands. With a scroll film you get a finished section for your website. I plan the chapters and the camera path, build the motion from your photos and check every scene against the real place. Then I design the section in your look, write the text, build it into your page and connect the booking buttons."
+     "A scan records a room as it stands. With a scroll film you get a finished section for your website. I plan the chapters and the camera path, build the motion from your photos and check every scene against the real place. Then I design the section in your look, write the text, build it into your page, optimise it for Google and AI search and connect the booking buttons."
     ],
     [
      "Is the hotel website design included?",
-     "For this section, yes. Design, copy and development are in the price, so you need no extra designer or developer for it. I integrate the section into the website system or CMS you already use."
+     "For this section, yes. Design, copy, development and search optimisation are in the price, so you need no extra designer or developer for it. I integrate the section into the website system or CMS you already use."
     ],
     [
      "Do I have to take Care?",
@@ -181,7 +181,7 @@
     ],
     [
      "How long does it take?",
-     "Film is live 3 to 4 weeks after you sign off the storyboard, Explore after 5 to 6 weeks."
+     "Film is live 1 to 3 weeks after you sign off the storyboard, Explore after 2 to 4 weeks."
     ]
    ],
    "more": [
@@ -195,15 +195,15 @@
    "title": "Virtueller Rundgang Hotel: Kosten im Vergleich · Signature Space",
    "desc": "Was ein virtueller Rundgang fürs Hotel kostet: 3D-Scan, 360°-Tour, Hotelvideo und Scroll-Film im Vergleich, mit Quellen, monatlichen Kosten und Summen für ein und drei Jahre.",
    "k": "Signature Space · Preise",
-   "h1": "Was ein virtueller Rundgang durch Ihr Hotel <em class=\"s\">kostet</em>.",
-   "sub": "Ein virtueller Hotelrundgang beginnt bei etwa 550 € für den 3D-Scan einer kleinen Fläche. Eine 360°-Tour mit zehn Standpunkten beginnt bei etwa 3.300 €. Mein Scroll-Film aus Ihren vorhandenen Fotos beginnt bei 3.500 €. Darin steckt auch der fertige Abschnitt darum herum: Regie, Design, Text und Umsetzung. Hier sehen Sie, was jeder Preis enthält und was jeden Monat dazukommt.",
+   "h1": "Was ein virtueller Rundgang durch dein Hotel <em class=\"s\">kostet</em>.",
+   "sub": "Ein virtueller Hotelrundgang beginnt bei etwa 550 € für den 3D-Scan einer kleinen Fläche. Eine 360°-Tour mit zehn Standpunkten beginnt bei etwa 3.300 €. Mein Scroll-Film aus deinen vorhandenen Fotos beginnt bei 3.500 €. Darin steckt auch der fertige Abschnitt darum herum: Regie, Design, Text, Umsetzung und die Optimierung für Google und KI-Suche. Hier siehst du, was jeder Preis enthält und was jeden Monat dazukommt.",
    "stamp": "Von Felipe Sayao. Preise am 30. Dezember 2026 auf den Seiten der Anbieter gelesen.",
    "secs": [
     {
      "id": "prices",
      "k": "Signature Space",
      "h": "Meine Preise, mit den monatlichen Kosten <em class=\"s\">eingerechnet</em>.",
-     "lead": "Ein Startpreis hilft nur, wenn Sie auch die laufenden Kosten sehen. Die Summen gelten, wenn Sie Care die ganze Zeit behalten.",
+     "lead": "Ein Startpreis hilft nur, wenn du auch die laufenden Kosten siehst. Die Summen gelten, wenn du Care die ganze Zeit behältst.",
      "table": {
       "cls": "num",
       "head": [
@@ -215,7 +215,7 @@
       ],
       "rows": [
        [
-        "<b>Film</b><small>Der fertige Abschnitt in Ihrem Look, mit einem Scroll-Film aus bis zu 4 Kapiteln und einem Buchungsknopf in jedem</small>",
+        "<b>Film</b><small>Der fertige Abschnitt in deinem Look, optimiert für Google und KI-Suche, mit einem Scroll-Film aus bis zu 4 Kapiteln und einem Buchungsknopf in jedem</small>",
         "ab 3.500 €",
         "149 € pro Monat",
         "ab 5.288 €",
@@ -230,37 +230,37 @@
        ]
       ]
      },
-     "note": "Alle Preise netto. Die Vorschau-Szene ist kostenlos. Der Material-Check mit Storyboard kostet 490 € und wird auf Ihr Projekt angerechnet. Care umfasst Hosting des Films, Überwachung, Browser-Checks und kleine Änderungen. Beenden Sie Care, bleiben die finalen Dateien bei Ihnen."
+     "note": "Alle Preise netto. Die Vorschau-Szene ist kostenlos. Der Material-Check mit Storyboard kostet 490 € und wird auf dein Projekt angerechnet. Care umfasst Hosting des Films, Überwachung, Browser-Checks und kleine Änderungen. Beendest du Care, bleiben die finalen Dateien bei dir."
     },
     {
      "id": "included",
-     "k": "Was Sie bekommen",
+     "k": "Was du bekommst",
      "h": "Ein fertiger Abschnitt, nicht nur eine <em class=\"s\">Datei</em>.",
-     "lead": "Sie bekommen den ganzen Abschnitt, in dem der Film oder der 3D-Raum sitzt, gestaltet für die Seite, die Sie schon haben. Das gehört zu beiden Optionen.",
+     "lead": "Du bekommst den ganzen Abschnitt, in dem der Film oder der 3D-Raum sitzt, gestaltet für die Seite, die du schon hast, und optimiert für Google und KI-Suche. Das gehört zu beiden Optionen.",
      "grid": [
       [
        "Creative Direction",
-       "Kapitel, Kameraweg und Tempo, für Ihr Haus geplant und im Storyboard mit Ihnen abgestimmt."
+       "Kapitel, Kameraweg und Tempo, für deine Property geplant und im Storyboard mit dir abgestimmt."
       ],
       [
        "Der Film oder der 3D-Raum",
-       "Aus den Fotos und Filmen, die Sie schon haben. Sie geben jede Szene frei."
+       "Aus den Fotos und Filmen, die du schon hast. Du gibst jede Szene frei."
       ],
       [
        "Design des Abschnitts",
-       "Schrift, Farben, Knöpfe und Abstände folgen Ihrer bestehenden Seite und Ihrer Marke."
+       "Schrift, Farben, Knöpfe und Abstände folgen deiner bestehenden Seite und deiner Marke."
       ],
       [
        "Texte",
-       "Überschriften, Kapiteltexte und Zimmerdetails, im Ton Ihres Hauses geschrieben."
+       "Überschriften, Kapiteltexte und Zimmerdetails, im Ton deines Brandings geschrieben."
       ],
       [
-       "Entwicklung",
-       "In Ihre Seite eingebaut, in jedem Website-System und jedem CMS, für Computer und Handy. Der Rest Ihrer Website bleibt, wie er ist."
+       "Entwicklung und Suchoptimierung",
+       "In deine Seite eingebaut, in jedem Website-System und jedem CMS, für Computer und Handy. Mit echtem Text und strukturierten Daten, die Google und KI-Assistenten wie ChatGPT lesen können (SEO und AEO). Der Rest deiner Website bleibt, wie er ist."
       ],
       [
        "Buchung und Messung",
-       "Jedes Kapitel führt zu Ihrer eigenen Buchungsmaschine, und Sie sehen, wo Ihre Gäste verweilen."
+       "Jedes Kapitel führt zu deiner eigenen Buchungsmaschine, und du siehst, wo deine Gäste verweilen."
       ]
      ]
     },
@@ -268,7 +268,7 @@
      "id": "market",
      "k": "Der Markt",
      "h": "Was andere <em class=\"s\">Formate</em> kosten.",
-     "lead": "Ich habe öffentliche Preise nachgesehen, damit Sie vergleichen können, ohne fünf Angebote einzuholen. Es sind Beispiele einzelner Anbieter, keine Durchschnittswerte. Jeder Preis gilt für den Rundgang, die Software oder den Clip. Fragen Sie, wer die Seite darum herum gestaltet, textet und baut.",
+     "lead": "Ich habe öffentliche Preise nachgesehen, damit du vergleichen kannst, ohne fünf Angebote einzuholen. Es sind Beispiele einzelner Anbieter, keine Durchschnittswerte. Jeder Preis gilt für den Rundgang, die Software oder den Clip. Frag nach, wer die Seite darum herum gestaltet, textet und baut.",
      "table": {
       "cls": "src",
       "head": [
@@ -293,19 +293,19 @@
        [
         "<b>Virtueller Rundgang</b><small>Großbritannien</small>",
         "ab etwa 750 £ + MwSt.",
-        "Ein Standort, Link und Code für Ihre Website. Hosting 60 £ + MwSt. pro Jahr.",
+        "Ein Standort, Link und Code für deine Website. Hosting 60 £ + MwSt. pro Jahr.",
         "<a href=\"https://scene3d.co.uk/hotel-and-event-space-virtual-tours/\" target=\"_blank\" rel=\"noopener\">Scene3D</a>"
        ],
        [
-        "<b>Tour-Software</b><small>Sie bauen selbst</small>",
+        "<b>Tour-Software</b><small>Du baust selbst</small>",
         "499 € einmalig",
-        "Nur die Software. Hosting ist freiwillig, ab 99 € pro Jahr. Die 360°-Fotos machen Sie selbst.",
+        "Nur die Software. Hosting ist freiwillig, ab 99 € pro Jahr. Die 360°-Fotos machst du selbst.",
         "<a href=\"https://www.3dvista.com/en/products/virtualtour\" target=\"_blank\" rel=\"noopener\">3DVista</a>"
        ],
        [
         "<b>KI-Video aus Fotos</b><small>Ein fertiger Clip</small>",
         "250 US$",
-        "Ein Film mit 45 Sekunden für Ihre Website. Acht Videos kosten 992 US$.",
+        "Ein Film mit 45 Sekunden für deine Website. Acht Videos kosten 992 US$.",
         "<a href=\"https://hotelvideo.ai/ai-hotel-video\" target=\"_blank\" rel=\"noopener\">hotelvideo.ai</a>"
        ],
        [
@@ -316,7 +316,7 @@
        ]
       ]
      },
-     "note": "Ein Scan-Preis für 100 m² ist der Preis für eine kleine Fläche. Fragen Sie nach einem Preis für Zimmer, Spa und Restaurant zusammen, bevor Sie vergleichen."
+     "note": "Ein Scan-Preis für 100 m² ist der Preis für eine kleine Fläche. Frag nach einem Preis für Zimmer, Spa und Restaurant zusammen, bevor du vergleichst."
     },
     {
      "id": "why",
@@ -325,7 +325,7 @@
      "grid": [
       [
        "Aufnahme vor Ort",
-       "Für einen Scan oder eine 360°-Tour muss jemand in Ihr Haus, in Zimmer, die an diesem Tag frei sind. Ich arbeite mit Ihren vorhandenen Fotos und Filmen. Ein Drehtag entfällt."
+       "Für einen Scan oder eine 360°-Tour muss jemand in dein Haus, in Zimmer, die an diesem Tag frei sind. Ich arbeite mit deinen vorhandenen Fotos und Filmen. Ein Drehtag entfällt."
       ],
       [
        "Wie viel gezeigt wird",
@@ -337,15 +337,15 @@
       ],
       [
        "Der Weg zur Buchung",
-       "Eine Videodatei hat keinen Buchungsknopf. Im Scroll-Film hat jedes Kapitel einen, und er öffnet Ihre eigene Buchungsmaschine."
+       "Eine Videodatei hat keinen Buchungsknopf. Im Scroll-Film hat jedes Kapitel einen, und er öffnet deine eigene Buchungsmaschine."
       ],
       [
        "Fehlende Fotos",
-       "Gibt es von einem Zimmer kein brauchbares Foto, braucht es ein neues. Das erfahren Sie im Material-Check, bevor Sie die Umsetzung beauftragen."
+       "Gibt es von einem Zimmer kein brauchbares Foto, braucht es ein neues. Das erfährst du im Material-Check, bevor du die Umsetzung beauftragst."
       ],
       [
-       "Was Ihnen bleibt",
-       "Fragen Sie jeden Anbieter, was mit dem Rundgang passiert, wenn Sie nicht mehr zahlen. Bei mir bleiben die finalen Dateien bei Ihnen."
+       "Was dir bleibt",
+       "Frag jeden Anbieter, was mit dem Rundgang passiert, wenn du nicht mehr zahlst. Bei mir bleiben die finalen Dateien bei dir."
       ]
      ]
     }
@@ -354,23 +354,23 @@
    "faq": [
     [
      "Warum kostet ein Scroll-Film mehr als ein 3D-Scan?",
-     "Ein Scan nimmt einen Raum auf, wie er ist. Beim Scroll-Film bekommen Sie einen fertigen Abschnitt für Ihre Website. Ich plane Kapitel und Kameraweg, baue die Bewegung aus Ihren Fotos und prüfe jede Szene gegen den echten Ort. Dann gestalte ich den Abschnitt in Ihrem Look, schreibe den Text, baue ihn in Ihre Seite ein und verbinde die Buchungsknöpfe."
+     "Ein Scan nimmt einen Raum auf, wie er ist. Beim Scroll-Film bekommst du einen fertigen Abschnitt für deine Website. Ich plane Kapitel und Kameraweg, baue die Bewegung aus deinen Fotos und prüfe jede Szene gegen den echten Ort. Dann gestalte ich den Abschnitt in deinem Look, schreibe den Text, baue ihn in deine Seite ein, optimiere ihn für Google und KI-Suche und verbinde die Buchungsknöpfe."
     ],
     [
      "Ist das Hotel-Webdesign im Preis enthalten?",
-     "Für diesen Abschnitt ja. Design, Text und Entwicklung sind enthalten. Sie brauchen dafür keine weiteren Designer oder Entwickler. Ich baue den Abschnitt in das Website-System oder CMS ein, das Sie schon nutzen."
+     "Für diesen Abschnitt ja. Design, Text, Entwicklung und Suchoptimierung sind enthalten. Du brauchst dafür keine weiteren Designer oder Entwickler. Ich baue den Abschnitt in das Website-System oder CMS ein, das du schon nutzt."
     ],
     [
      "Muss ich Care nehmen?",
-     "Care umfasst Hosting des Films, Überwachung, Browser-Checks und kleine Änderungen. Beenden Sie es, bleiben der fertige Film, die Bilder und die Seiteninhalte bei Ihnen."
+     "Care umfasst Hosting des Films, Überwachung, Browser-Checks und kleine Änderungen. Beendest du es, bleiben der fertige Film, die Bilder und die Seiteninhalte bei dir."
     ],
     [
      "Woher weiß ich, dass es sich lohnt?",
-     "Sie sehen es vorher. Ich baue ein Kapitel aus Ihren öffentlichen Fotos und sende Ihnen einen privaten Link. Kostenlos und unverbindlich."
+     "Du siehst es vorher. Ich baue ein Kapitel aus deinen öffentlichen Fotos und sende dir einen privaten Link. Kostenlos und unverbindlich."
     ],
     [
      "Wie lange dauert es?",
-     "Film ist 3 bis 4 Wochen nach Freigabe des Storyboards live, Explore nach 5 bis 6 Wochen."
+     "Film ist 1 bis 3 Wochen nach Freigabe des Storyboards live, Explore nach 2 bis 4 Wochen."
     ]
    ],
    "more": [
@@ -387,7 +387,7 @@
    "desc": "Which virtual tour fits your hotel? 3D scan, 360° tour, hotel video and scroll film compared: what guests can do, what you need, booking, price and limits.",
    "k": "Signature Space · Comparison",
    "h1": "Which virtual tour fits your <em class=\"s\">hotel</em>?",
-   "sub": "If guests need to check every corner, take a 3D scan or a 360° tour. If you need a clip for social media, take a video. If guests should feel your house room by room and book on the way, take a scroll film. With mine you also get the finished section it sits in, designed for your page. Here is what each one does well, and where it stops.",
+   "sub": "If guests need to check every corner, take a 3D scan or a 360° tour. If you need a clip for social media, take a video. If guests should feel your house room by room and book on the way, take a scroll film. With mine you also get the finished section it sits in, designed for your page and optimised for Google and AI search. Here is what each one does well, and where it stops.",
    "stamp": "By Felipe Sayao. I build scroll films, so I also say when something else is the better choice.",
    "secs": [
     {
@@ -433,7 +433,7 @@
         "<b>Scroll film</b><small>Signature Space Film</small>",
         "Scrolls through the house at their own pace, on a path I plan with you",
         "The photos and film you already have",
-        "The finished section in your look: direction, design, copy, film and build",
+        "The finished section in your look: direction, design, copy, film and build, optimised for Google and AI search",
         "A button in every chapter opens your booking engine",
         "€3,500 plus €149 per month"
        ],
@@ -488,7 +488,7 @@
      "steps": [
       [
        "Who designs and builds the page around it?",
-       "I do. Creative direction, section design, copy and development are part of both options, in the look of your website."
+       "I do. Creative direction, section design, copy and development are part of both options, in the look of your website. So is the optimisation for Google and AI search (SEO and AEO)."
       ],
       [
        "Does it replace our website?",
@@ -545,10 +545,10 @@
    "slug": "virtueller-rundgang-hotel-vergleich/",
    "crumb": "Rundgänge im Vergleich",
    "title": "Virtueller Rundgang fürs Hotel: 3D-Scan, 360° oder Scroll-Film",
-   "desc": "Welcher virtuelle Rundgang passt zu Ihrem Hotel? 3D-Scan, 360°-Tour, Hotelvideo und Scroll-Film im Vergleich: was Gäste tun, was Sie brauchen, Buchung, Preis und Grenzen.",
+   "desc": "Welcher virtuelle Rundgang passt zu deinem Hotel? 3D-Scan, 360°-Tour, Hotelvideo und Scroll-Film im Vergleich: was Gäste tun, was du brauchst, Buchung, Preis und Grenzen.",
    "k": "Signature Space · Vergleich",
-   "h1": "Welcher virtuelle Rundgang passt zu Ihrem <em class=\"s\">Hotel</em>?",
-   "sub": "Sollen Gäste jede Ecke prüfen, nehmen Sie einen 3D-Scan oder eine 360°-Tour. Brauchen Sie einen Clip für Social Media, nehmen Sie ein Video. Sollen Gäste Ihr Haus Zimmer für Zimmer spüren und unterwegs buchen, nehmen Sie einen Scroll-Film. Bei mir bekommen Sie auch den fertigen Abschnitt dazu, gestaltet für Ihre Seite. Hier sehen Sie, was jedes Format gut kann und wo es aufhört.",
+   "h1": "Welcher virtuelle Rundgang passt zu deinem <em class=\"s\">Hotel</em>?",
+   "sub": "Sollen Gäste jede Ecke prüfen, nimm einen 3D-Scan oder eine 360°-Tour. Brauchst du einen Clip für Social Media, nimm ein Video. Sollen Gäste dein Haus Zimmer für Zimmer spüren und unterwegs buchen, nimm einen Scroll-Film. Bei mir bekommst du auch den fertigen Abschnitt dazu, gestaltet für deine Seite und optimiert für Google und KI-Suche. Hier siehst du, was jedes Format gut kann und wo es aufhört.",
    "stamp": "Von Felipe Sayao. Ich baue Scroll-Filme. Deshalb sage ich auch, wann etwas anderes besser passt.",
    "secs": [
     {
@@ -559,9 +559,9 @@
       "cls": "cmp",
       "head": [
        "Format",
-       "Was Ihr Gast tut",
-       "Was Sie brauchen",
-       "Was Sie bekommen",
+       "Was dein Gast tut",
+       "Was du brauchst",
+       "Was du bekommst",
        "Buchung",
        "Preis ab"
       ],
@@ -569,9 +569,9 @@
        [
         "<b>3D-Scan</b><small>Matterport</small>",
         "Geht von Punkt zu Punkt, sieht den Grundriss und die echten Proportionen",
-        "Jemand scannt Ihre Räume vor Ort",
+        "Jemand scannt deine Räume vor Ort",
         "Einen Rundgang zum Verlinken oder Einbetten",
-        "Je nach Anbieter. Fragen Sie nach Links in den Infopunkten",
+        "Je nach Anbieter. Frag nach Links in den Infopunkten",
         "550 € netto bis 100 m²"
        ],
        [
@@ -586,16 +586,16 @@
         "<b>Hotelvideo</b><small>Gedreht oder aus Fotos gemacht</small>",
         "Schaut zu. Der Film gibt das Tempo vor",
         "Einen Drehtag, oder gute Fotos für einen KI-Dienst",
-        "Eine Videodatei für Ihre Seite",
+        "Eine Videodatei für deine Seite",
         "Nicht im Video. Der Knopf steht daneben auf der Seite",
         "250 US$ für einen Clip, etwa 2.500 € für einen gedrehten Film"
        ],
        [
         "<b>Scroll-Film</b><small>Signature Space Film</small>",
-        "Scrollt im eigenen Tempo durch das Haus, auf einem Weg, den ich mit Ihnen plane",
-        "Die Fotos und Filme, die Sie schon haben",
-        "Den fertigen Abschnitt in Ihrem Look: Regie, Design, Text, Film und Umsetzung",
-        "Ein Knopf in jedem Kapitel öffnet Ihre Buchungsmaschine",
+        "Scrollt im eigenen Tempo durch das Haus, auf einem Weg, den ich mit dir plane",
+        "Die Fotos und Filme, die du schon hast",
+        "Den fertigen Abschnitt in deinem Look: Regie, Design, Text, Film und Umsetzung, optimiert für Google und KI-Suche",
+        "Ein Knopf in jedem Kapitel öffnet deine Buchungsmaschine",
         "3.500 € plus 149 € pro Monat"
        ],
        [
@@ -616,28 +616,28 @@
      "h": "Wann welches Format <em class=\"s\">passt</em>.",
      "grid": [
       [
-       "Nehmen Sie einen 3D-Scan,",
-       "wenn Sie Tagungsräume, Hochzeiten oder lange Aufenthalte verkaufen und Gäste nach Größe, Aufteilung und Zugang fragen. Das beantwortet ein Scan besser als jeder Film."
+       "Nimm einen 3D-Scan,",
+       "wenn du Tagungsräume, Hochzeiten oder lange Aufenthalte verkaufst und Gäste nach Größe, Aufteilung und Zugang fragen. Das beantwortet ein Scan besser als jeder Film."
       ],
       [
-       "Nehmen Sie eine 360°-Tour,",
-       "wenn Sie viele verschiedene Zimmer haben, die Gäste einzeln vergleichen sollen, und wenn Sie die Zimmer für die Fotos frei halten können."
+       "Nimm eine 360°-Tour,",
+       "wenn du viele verschiedene Zimmer hast, die Gäste einzeln vergleichen sollen, und wenn du die Zimmer für die Fotos frei halten kannst."
       ],
       [
-       "Nehmen Sie ein Hotelvideo,",
-       "wenn Sie kurze Clips für Social Media und Anzeigen brauchen. KI-Dienste machen sie heute für ein paar hundert Dollar aus Ihren Fotos."
+       "Nimm ein Hotelvideo,",
+       "wenn du kurze Clips für Social Media und Anzeigen brauchst. KI-Dienste machen sie heute für ein paar hundert Dollar aus deinen Fotos."
       ],
       [
-       "Nehmen Sie einen Scroll-Film,",
-       "wenn die Atmosphäre Ihr Haus verkauft, Ihre Fotos gut sind und Ihre Website Gäste zur Buchung führen soll statt zu einem Portal."
+       "Nimm einen Scroll-Film,",
+       "wenn die Atmosphäre dein Haus verkauft, deine Fotos gut sind und deine Website Gäste zur Buchung führen soll statt zu einem Portal."
       ],
       [
-       "Nehmen Sie Explore,",
+       "Nimm Explore,",
        "wenn Gäste wegen einer Suite, eines Spas oder eines Ausblicks kommen und sich genau dort umsehen sollen."
       ],
       [
-       "Warten Sie noch,",
-       "wenn Ihre Fotos alt sind oder der Umbau noch läuft. Neue Fotos kommen zuerst, egal welches Format Sie wählen."
+       "Warte noch,",
+       "wenn deine Fotos alt sind oder der Umbau noch läuft. Neue Fotos kommen zuerst, egal welches Format du wählst."
       ]
      ]
     },
@@ -645,19 +645,19 @@
      "id": "ask",
      "k": "Vor der Unterschrift",
      "h": "Sechs Fragen an <em class=\"s\">jeden</em> Anbieter.",
-     "lead": "Stellen Sie sie auch mir. Meine Antworten stehen gleich hier.",
+     "lead": "Stell sie auch mir. Meine Antworten stehen gleich hier.",
      "steps": [
       [
        "Wer gestaltet und baut die Seite darum herum?",
-       "Ich. Creative Direction, Design, Text und Entwicklung gehören zu beiden Optionen, im Look Ihrer Website."
+       "Ich. Creative Direction, Design, Text und Entwicklung gehören zu beiden Optionen, im Look deiner Website. Die Optimierung für Google und KI-Suche (SEO und AEO) auch."
       ],
       [
        "Ersetzt das unsere Website?",
-       "Bei Signature Space nicht. Es ist ein Abschnitt in Ihrer Seite und lässt sich in jedes Website-System und jedes CMS einbauen. Auch Ihre Buchungsmaschine bleibt."
+       "Bei Signature Space nicht. Es ist ein Abschnitt in deiner Seite und lässt sich in jedes Website-System und jedes CMS einbauen. Auch deine Buchungsmaschine bleibt."
       ],
       [
        "Wohin führen die Buchungsknöpfe?",
-       "Zu Ihrer eigenen Buchungsmaschine. Wo die Maschine es unterstützt, direkt zum richtigen Zimmer oder zur richtigen Rate."
+       "Zu deiner eigenen Buchungsmaschine. Wo die Maschine es unterstützt, direkt zum richtigen Zimmer oder zur richtigen Rate."
       ],
       [
        "Wie schnell ist es auf dem Handy?",
@@ -665,11 +665,11 @@
       ],
       [
        "Wer kann die Texte später ändern?",
-       "Kleine Änderungen gehören zu Care. Was Ihr Team selbst ändern kann, hängt von Ihrem Website-System ab. Das sage ich Ihnen im Material-Check."
+       "Kleine Änderungen gehören zu Care. Was dein Team selbst ändern kann, hängt von deinem Website-System ab. Das sage ich dir im Material-Check."
       ],
       [
        "Was behalten wir, wenn wir aufhören?",
-       "Den fertigen Film, die Bilder und die Seiteninhalte. Sie gehören Ihnen, auch für Social Media und Print."
+       "Den fertigen Film, die Bilder und die Seiteninhalte. Sie gehören dir, auch für Social Media und Print."
       ]
      ]
     }
@@ -678,11 +678,11 @@
    "faq": [
     [
      "Was ist ein Scroll-Film?",
-     "Ein Film, den Ihr Gast durch Scrollen bewegt. Die Kamera fährt auf einem geplanten Weg durch Ihr Haus, Kapitel für Kapitel. Neben dem Bild stehen echter Text und ein Buchungsknopf."
+     "Ein Film, den dein Gast durch Scrollen bewegt. Die Kamera fährt auf einem geplanten Weg durch dein Haus, Kapitel für Kapitel. Neben dem Bild stehen echter Text und ein Buchungsknopf."
     ],
     [
      "Was ist eine gute Matterport-Alternative für ein Hotel?",
-     "Das hängt davon ab, was Ihre Gäste brauchen. Für genaue Proportionen und einen Grundriss ist ein 3D-Scan wie Matterport das richtige Werkzeug. Für Atmosphäre, eine Geschichte und einen Buchungsknopf in jedem Kapitel passt ein Scroll-Film besser, und niemand muss dafür vor Ort scannen."
+     "Das hängt davon ab, was deine Gäste brauchen. Für genaue Proportionen und einen Grundriss ist ein 3D-Scan wie Matterport das richtige Werkzeug. Für Atmosphäre, eine Geschichte und einen Buchungsknopf in jedem Kapitel passt ein Scroll-Film besser, und niemand muss dafür vor Ort scannen."
     ],
     [
      "Können wir unseren 3D-Scan behalten?",
@@ -690,11 +690,11 @@
     ],
     [
      "Brauchen wir für einen Scroll-Film ein neues Fotoshooting?",
-     "Meist nicht. Ich starte mit den Fotos und Filmen, die Sie schon nutzen. Braucht ein Kapitel mehr Material, sage ich es im Material-Check, bevor Sie die Umsetzung beauftragen."
+     "Meist nicht. Ich starte mit den Fotos und Filmen, die du schon nutzt. Braucht ein Kapitel mehr Material, sage ich es im Material-Check, bevor du die Umsetzung beauftragst."
     ],
     [
-     "Fügen Sie Dinge hinzu, die es nicht gibt?",
-     "Nein. Keine zusätzlichen Zimmer, Ausblicke, Pools oder Möbel. Sie geben jede Szene frei, und KI-Bewegung wird auf Ihrer Seite gekennzeichnet."
+     "Fügst du Dinge hinzu, die es nicht gibt?",
+     "Nein. Keine zusätzlichen Zimmer, Ausblicke, Pools oder Möbel. Du gibst jede Szene frei, und KI-Bewegung wird auf deiner Seite gekennzeichnet."
     ]
    ],
    "more": [
