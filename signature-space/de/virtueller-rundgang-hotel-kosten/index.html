@@ -61,7 +61,8 @@ html[data-btn=ink] .btn:not(.ghost){--hov:var(--ink)}
 .nav nav{display:flex;align-items:center;gap:22px;font-size:15px}
 .nav nav a.l{text-decoration:none;opacity:.85}
 .nav nav a.l:hover{opacity:1}
-.lang{text-decoration:none;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;font:inherit;line-height:normal;font-size:13px;padding:5px 11px;cursor:pointer;opacity:.85}
+.lang{text-decoration:none;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;font:inherit;line-height:normal;font-size:13px;padding:5px 11px;cursor:pointer;opacity:.85;display:inline-flex;align-items:center;gap:6px}
+.lang svg{width:18px;height:12px;border-radius:2px;flex:none}
 .nav .btn{padding:10px 18px;font-size:14px}
 @media(max-width:860px){.nav nav a.l{display:none}}
 @media(max-width:1060px){.nav .btn{display:none}}
@@ -170,7 +171,7 @@ section.s h2{max-width:20ch}
   <a class="l" href="../#film">Ansehen</a>
   <a class="l" href="../#options">Optionen</a>
   <a class="l" href="../#how">Ablauf</a>
-  <a class="lang" id="lang" href="../../hotel-virtual-tour-cost/" hreflang="en" lang="en" aria-label="English">EN</a>
+  <a class="lang" id="lang" href="../../hotel-virtual-tour-cost/" hreflang="en" lang="en" aria-label="English"><svg viewBox="7.5 0 45 30" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>EN</a>
   <a class="btn" href="../#preview">Gratis-Vorschau</a>
  </nav>
 </header>
