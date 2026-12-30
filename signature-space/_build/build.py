@@ -3,13 +3,14 @@
 each data-i key in de.json, then run this script. It writes
   index.html            only the FAQ part of the structured data, from the visible FAQ
   de/index.html         the same page with the German text in the HTML
-  <guides>, de/<guides> the price and the comparison page (copy in pages.py)
-  legal/, de/legal/     legal details and privacy notice (copy in legal.py)
-  ../sitemap.xml        all six addresses with their language pairs"""
+  <guides>, de/<guides> the price and the comparison page (copy in pages.json)
+  legal/, de/legal/     legal details and privacy notice (copy in legal.json)
+  ../sitemap.xml        all six addresses with their language pairs
+Labels of the guide pages are in ui.json. texts.py reads and writes single texts in all of these files."""
 import re, json, html, pathlib, datetime
-from pages import COST, COMP
-from legal import LEGAL
+from texts import region
 B = pathlib.Path(__file__).resolve().parent; P = B.parent
+COST, COMP = json.loads((B / 'pages.json').read_text()).values(); LEGAL = json.loads((B / 'legal.json').read_text())
 U = 'https://concepts.felipesayao.studio/signature-space/'
 STUDIO = 'https://felipesayao.studio/#studio'; ME = U + '#felipe'
 TODAY = datetime.date.today().isoformat()
@@ -34,32 +35,42 @@ def faq_ld(s):
     return s[:i] + dump(g) + s[j:]
 
 # ---------- English page
-en = faq_ld((P / 'index.html').read_text()); (P / 'index.html').write_text(en)
+def first(s, lang):  # first state of the card on the film and of the sticky bar: the script writes the same texts
+    k, h, b = region(s, 'HC', lang)[:3]; t, l, a = region(s, 'B', lang, "film:[")[:3]; e = lambda x: html.escape(x, False)
+    s = one(r'(id="hk">)[^<]*', e(k), s); s = one(r'(id="hh">)[^<]*', e(h), s); s = one(r'(<a id="hb"[^>]*>)[^<]*', e(b), s)
+    s = one(r'(<div class="sb-t"><b>)[^<]*', e(t), s); s = one(r'(<div class="sb-t"><b>[^<]*</b><small>)[^<]*', e(l), s)
+    return one(r'(<div class="sbar".*?<a class="btn" href="#form">)[^<]*', e(a), s)
+def one(p, new, s):
+    s, n = re.subn(p, lambda m: m[1] + new, s, flags=re.S); assert n == 1, (n, p); return s
+def meta(s):  # structured data of the page repeats its title and description
+    i = s.index('<script type="application/ld+json">') + 35; j = s.index('</script>', i); g = json.loads(s[i:j]); w = next(x for x in g['@graph'] if x['@type'] == 'WebPage')
+    w['name'] = html.unescape(re.search(r'<title>(.*?)</title>', s)[1]); w['description'] = html.unescape(re.search(r'<meta name="description" content="([^"]*)', s)[1])
+    return s[:i] + dump(g) + s[j:]
+de = json.loads((B / 'de.json').read_text())
+en = meta(faq_ld(first((P / 'index.html').read_text(), 'en'))); (P / 'index.html').write_text(en)
 
 # ---------- German page
-de = json.loads((B / 'de.json').read_text()); s = en; used = set()
+s = en; used = set()
 def inner(m):
     k = m.group(3); used.add(k)
     if k not in de: raise SystemExit('no German text for ' + k)
     return m.group(1) + de[k] + '</' + m.group(2) + '>'
 # an element with data-i holds text and inline tags only, never another element of its own kind (except span)
 s = re.sub(r'(<([a-z0-9]+)\b[^>]*\bdata-i="([^"]+)"[^>]*>)(?:.*?)</\2>', inner, s)
-s = re.sub(r'placeholder="[^"]*" data-ip="([^"]+)"', lambda m: f'placeholder="{de[m[1]]}" data-ip="{m[1]}"', s)
-s = re.sub(r'alt="[^"]*" data-ia="([^"]+)"', lambda m: f'alt="{de[m[1]]}" data-ia="{m[1]}"', s)
-T = 'Virtueller Rundgang fürs Hotel aus Ihren Fotos · Signature Space'
-D = 'Ein virtueller Rundgang für Ihre Hotel-Website aus Ihren eigenen Fotos: Scroll-Film oder 3D, geliefert als fertiger Abschnitt mit Design, Text und Buchungsknopf.'
-OT = 'Signature Space: Ihre Hotelzimmer als Scroll-Film'
-OD = 'Ein geführter Scroll-Film durch Ihr Hotel, gebaut aus Ihren eigenen Fotos und geliefert als fertiger Abschnitt im Look Ihrer Website.'
+s = re.sub(r'placeholder="[^"]*" data-ip="([^"]+)"', lambda m: f'placeholder="{html.escape(de[m[1]])}" data-ip="{m[1]}"', s)
+s = re.sub(r'alt="[^"]*" data-ia="([^"]+)"', lambda m: f'alt="{html.escape(de[m[1]])}" data-ia="{m[1]}"', s)
+T, D, OT, OD = (de[k] for k in ('mT', 'mD', 'mOT', 'mOD'))
 s = swap(s, '<html lang="en">', '<html lang="de">')
-s = re.sub(r'<title>.*?</title>', f'<title>{T}</title>', s, count=1)
-s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + D, s, count=1)
-s = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m[1] + OT, s)
-s = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m[1] + OD, s)
+e = html.escape
+s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(T, False)}</title>', s, count=1)
+s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(D), s, count=1)
+s = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m[1] + e(OT), s)
+s = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m[1] + e(OD), s)
 s = swap(s, f'<link rel="canonical" href="{U}">', f'<link rel="canonical" href="{U}de/">')
 s = swap(s, f'<meta property="og:url" content="{U}">', f'<meta property="og:url" content="{U}de/">')
 s = swap(s, f'<meta property="og:image" content="{U}og-en.jpg">', f'<meta property="og:image" content="{U}og-de.jpg">')
 s = swap(s, f'<meta name="twitter:image" content="{U}og-en.jpg">', f'<meta name="twitter:image" content="{U}og-de.jpg">')
-s = re.sub(r'(og:image:alt" content=")[^"]*', lambda m: m[1] + 'Eine Suite mit Steinkamin und Glaswand zu verschneiten Gipfeln, mit der Zeile: Ihre Zimmer als Film, durch den Ihre Gäste scrollen.', s)
+s = re.sub(r'(og:image:alt" content=")[^"]*', lambda m: m[1] + e(de['mAlt']), s)
 s = swap(s, '<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="de_DE">', '<meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_GB">')
 s = re.sub(r'<script>/\* links from before.*?</script>\n', '', s, count=1)
 s = swap(s, '<a class="lang" id="lang" href="de/" hreflang="de" lang="de" aria-label="Deutsch">' + FLAG['DE'] + 'DE</a>', '<a class="lang" id="lang" href="../" hreflang="en" lang="en" aria-label="English">' + FLAG['EN'] + 'EN</a>')
@@ -69,19 +80,15 @@ for a, b in [('Scroll film: Firn', 'Scroll-Film: Firn'), ('Open the full Firn si
   ('Next month', 'Nächster Monat'), ('Firn Suite 3D walk-through', '3D-Rundgang durch die Firn Suite'), ('Close the 3D view', '3D-Ansicht schließen')]:
     s = swap(s, f'aria-label="{a}"', f'aria-label="{b}"')
 s = swap(s, "fr.title='Firn Suite 3D walk-through'", "fr.title='3D-Rundgang durch die Firn Suite'")
-# first state of the card on the film and of the sticky bar (the script writes the same text)
-s = swap(s, 'id="hk">01 · Arrive<', 'id="hk">01 · Ankommen<'); s = swap(s, 'id="hh">The road ends in the snow.<', 'id="hh">Die Straße endet im Schnee.<')
-s = swap(s, 'rel="noopener">Check dates</a>', 'rel="noopener">Termine prüfen</a>')
-s = swap(s, '<b>One chapter of your house as a film, free</b><small>From your own photos. I reply within two working days.</small>', '<b>Ihr Haus als Film: ein Kapitel gratis</b><small>Aus Ihren Fotos. Antwort in zwei Werktagen.</small>')
-s = swap(s, '<a class="btn" href="#form">Get my free preview</a>', '<a class="btn" href="#form">Vorschau anfragen</a>')
+s = first(s, 'de')
 # structured data
 i = s.index('<script type="application/ld+json">') + 35; j = s.index('</script>', i); g = json.loads(s[i:j]); W, S, _, _, F = g['@graph']
 W.update({'@id': U + 'de/#page', 'url': U + 'de/', 'name': T, 'inLanguage': 'de', 'description': D, 'primaryImageOfPage': U + 'og-de.jpg'}); W['about']['@id'] = U + 'de/#service'
 S.update({'@id': U + 'de/#service', 'image': U + 'og-de.jpg', 'serviceType': ['Virtueller Rundgang für Hotels', 'Hotel-Webdesign'], 'alternateName': 'Scroll-Film für Hotel-Websites', 'areaServed': 'Europa',
-  'description': 'Ein geführter virtueller Rundgang durch ein Hotel als Scroll-Film, gebaut aus vorhandenen Fotos und Filmen. Geliefert als fertiger Abschnitt in der Website des Hotels: Creative Direction, Design im Look des Hotels, Texte, Entwicklung und ein Buchungsknopf in jedem Kapitel. Lässt sich in jedes Website-System und jedes CMS einbauen. Auf Wunsch mit einem begehbaren 3D-Raum.'})
+  'description': de['ldS']})
 S['audience']['name'] = 'Hotels und Ferienhäuser'
-S['offers'][0]['description'] = 'Ein fertiger Website-Abschnitt im Look des Hotels, mit einem Scroll-Film aus bis zu 4 Kapiteln und einem Buchungsknopf pro Kapitel. Creative Direction, Design, Texte und Entwicklung enthalten. Dazu Care ab 149 € pro Monat.'
-S['offers'][1]['description'] = 'Alles aus Film, der fertige Abschnitt inklusive, plus ein begehbarer 3D-Raum mit bis zu 8 Detailpunkten. Dazu Care Plus ab 299 € pro Monat.'
+S['offers'][0]['description'] = de['ldF']
+S['offers'][1]['description'] = de['ldE']
 for o in S['offers']: o['url'] = U + 'de/#options'
 F['@id'] = U + 'de/#faq'; s = s[:i] + dump(g) + s[j:]
 s = faq_ld(s)
@@ -91,7 +98,7 @@ s = swap(s, '"section-780.webp"', '"../section-de-780.webp"'); s = swap(s, '"sec
 for f in ('favicon.svg', 'apple-touch-icon.png', 'felipe-bar.webp'): s = swap(s, f'"{f}"', f'"../{f}"')
 for p in (COST, COMP): s = s.replace(f'"{p["en"]["slug"]}"', f'"{p["de"]["slug"]}"')
 (P / 'de').mkdir(exist_ok=True); (P / 'de/index.html').write_text(s)
-extra = set(de) - used - {'fWebP', 'timgAlt', 'dvAlt'}
+extra = set(de) - used - {'fWebP', 'timgAlt', 'dvAlt', 'mT', 'mD', 'mOT', 'mOD', 'mAlt', 'ldS', 'ldF', 'ldE'}
 if extra: print('German keys not on the page:', ' '.join(sorted(extra)))
 
 # ---------- guide pages: styles come from the landing page, so they stay one family
@@ -148,10 +155,7 @@ section.s h2{max-width:20ch}
 }
 @media(max-width:600px){.top{padding:112px 0 56px}section.s{padding-top:72px}section.s:last-of-type{padding-bottom:72px}.grid{grid-template-columns:1fr;gap:28px}.ask>div{grid-template-columns:1fr}.end .wrap{padding:72px 0}}
 '''
-X = {'en': dict(nav=['See it', 'Options', 'How it works', 'Free preview'], faq='Questions about', priv='Privacy', cta='Request a free preview scene', see='Scroll the film',
-      eh='See your own house as a <em class="s">film</em>.', ep='Send me your website. I build one chapter from your public photos and send you a private link. No cost, no obligation.', eb='Get my free preview', call='Book a call ↗', other='DE', oname='Deutsch', home='Signature Space'),
-     'de': dict(nav=['Ansehen', 'Optionen', 'Ablauf', 'Gratis-Vorschau'], priv='Datenschutz', cta='Kostenlose Vorschau-Szene anfragen', see='Den Film ansehen',
-      eh='Sehen Sie Ihr eigenes Haus als <em class="s">Film</em>.', ep='Schicken Sie mir Ihre Website. Ich baue ein Kapitel aus Ihren öffentlichen Fotos und sende Ihnen einen privaten Link. Kostenlos und unverbindlich.', eb='Vorschau anfragen', call='Termin buchen ↗', other='EN', oname='English', home='Signature Space')}
+X = json.loads((B / 'ui.json').read_text())
 PH = en[en.index('<script>\n/* ---------- analytics'):en.index('</body>')]
 PH = PH.replace("['top','film','inside','options','how','reviews','trustS','faq','preview'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})", "document.querySelectorAll('section[id]').forEach(el=>io.observe(el))")
 
@@ -161,12 +165,15 @@ STAR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><
 i = en.index("(function(){const sb=document.getElementById('sbar')"); BJS = en[i:en.index('\n', en.index('.observe(prev)})();', i))]
 BJS = re.sub(r"kind=\{[^}]*\}", "kind={prices:'options',included:'section',market:'film',why:'film',compare:'options',choose:'options',ask:'faq',faq:'faq',legal:'film',privacy:'film'}", BJS)
 BJS = swap(BJS, "document.getElementById('preview')", "document.getElementById('end')")
-BDE = {'<b>One chapter of your house as a film, free</b><small>From your own photos. I reply within two working days.</small>': '<b>Ihr Haus als Film: ein Kapitel gratis</b><small>Aus Ihren Fotos. Antwort in zwei Werktagen.</small>', 'Get my free preview</a>': 'Vorschau anfragen</a>', '54 reviews': de['sbR']}
+def first_bar(b):
+    t, l, a = region(en, 'B', 'de', "film:[")[:3]; e = lambda x: html.escape(x, False)
+    b = one(r'(<div class="sb-t"><b>)[^<]*', e(t), b); b = one(r'(<div class="sb-t"><b>[^<]*</b><small>)[^<]*', e(l), b)
+    return one(r'(<span data-i="sbR">)[^<]*', de['sbR'], one(r'(<a class="btn"[^>]*>)[^<]*', e(a), b))
 def bar(root, home, lang, hide=True):
     b, j = BAR, BJS.replace("'#form'", f"'{home}#form'")
     b = swap(swap(b, 'href="#form"', f'href="{home}#form"'), '"felipe-bar.webp"', f'"{root}felipe-bar.webp"')
     if lang == 'de':
-        for x, y in BDE.items(): b = swap(b, x, y)
+        b = first_bar(b)
     if not hide: j = swap(j, 'atForm=e[0].isIntersecting', 'atForm=false')
     return STAR + '\n' + b + '\n<script>' + j + '</script>\n'
 
@@ -210,7 +217,7 @@ def guide(kind, lang):
 <meta charset="utf-8">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{p['title']}</title>
+<title>{e(p['title'], False)}</title>
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{eu}">
@@ -281,11 +288,11 @@ def legal(lang):
     src = P / COST['en']['slug'] if lang == 'en' else P / 'de' / COST['de']['slug']; g = (src / 'index.html').read_text(); L = LEGAL[lang]
     pre = U if lang == 'en' else U + 'de/'; root = '../' if lang == 'en' else '../../'
     g = re.sub(r'(<meta name="robots" content=")[^"]*', r'\1noindex, follow', g, count=1)
-    g = re.sub(r'<title>.*?</title>', f"<title>{L['title']}</title>", g, count=1); g = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + L['desc'], g, count=1)
+    g = re.sub(r'<title>.*?</title>', lambda m: f"<title>{html.escape(L['title'], False)}</title>", g, count=1); g = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + html.escape(L['desc']), g, count=1)
     g = re.sub(r'<link rel="alternate"[^>]*>\n', '', g); g = g.replace(pre + COST[lang]['slug'], pre + 'legal/'); g = cut(g, '<meta property="og:type"', '<link rel="preload"', '')
     g = cut(g, '<script type="application/ld+json">', '<style>', '')
     g = swap(g, '</style>', '.lg{padding:64px 0 90px}.lg h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 22px;max-width:none}.lg h2:not(:first-child){margin-top:64px;scroll-margin-top:90px}.lg h3{margin:34px 0 8px}.lg p{max-width:760px;margin-bottom:12px}.lg address{font-style:normal;margin-bottom:14px}.top.lt{padding:128px 0 44px}.top.lt h1{margin-bottom:12px}footer{padding-bottom:130px}</style>')
-    g = cut(g, '<section class="top"', '</main>', f'<section class="top lt" id="top">\n <div class="wrap">\n  <p class="cap">{L["k"]}</p>\n  <h1>{L["h1"]}</h1>\n  <p class="stamp">{L["stamp"]}</p>\n </div>\n</section>\n<section class="lg" id="legal">\n <div class="wrap">\n{L["body"]}\n </div>\n</section>\n')
+    g = cut(g, '<section class="top"', '</main>', f'<section class="top lt" id="top">\n <div class="wrap">\n  <p class="cap">{L["k"]}</p>\n  <h1>{L["h1"]}</h1>\n  <p class="stamp">{L["stamp"]}</p>\n </div>\n</section>\n<section class="lg" id="legal">\n <div class="wrap">\n{chr(10).join(f"<{t}{a}>{b}</{t}>" for t, a, b in L["body"])}\n </div>\n</section>\n')
     g = cut(g, '<section class="end"', '<footer>', ''); g = swap(g, '<footer>', '<footer id="end">')
     g = re.sub(r'(<a class="lang" id="lang" href=")[^"]*', lambda m: m[1] + ('../de/legal/' if lang == 'en' else '../../legal/'), g, count=1)
     g = cut(g, STAR, '<script>\n/* ---------- analytics', bar(root, '../', lang, hide=False))
