@@ -18,6 +18,10 @@ strip = lambda t: html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', ' ',
 dump = lambda g: json.dumps(g, ensure_ascii=False, separators=(',', ':'))
 qa = lambda pairs: [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(x)}} for q, x in pairs]
 
+# flags of the language button: it shows the language it leads to
+FLAG = {'DE': '<svg viewBox="0 0 45 30" aria-hidden="true"><path d="M0 0h45v10H0z"/><path fill="#d00" d="M0 10h45v10H0z"/><path fill="#ffce00" d="M0 20h45v10H0z"/></svg>',
+  'EN': '<svg viewBox="7.5 0 45 30" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>'}
+
 def swap(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}x, expected {n}: {a[:80]}'
     return s.replace(a, b)
@@ -58,7 +62,7 @@ s = swap(s, f'<meta name="twitter:image" content="{U}og-en.jpg">', f'<meta name=
 s = re.sub(r'(og:image:alt" content=")[^"]*', lambda m: m[1] + 'Eine Suite mit Steinkamin und Glaswand zu verschneiten Gipfeln, mit der Zeile: Ihre Zimmer als Film, durch den Ihre Gäste scrollen.', s)
 s = swap(s, '<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="de_DE">', '<meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_GB">')
 s = re.sub(r'<script>/\* links from before.*?</script>\n', '', s, count=1)
-s = swap(s, '<a class="lang" id="lang" href="de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>', '<a class="lang" id="lang" href="../" hreflang="en" lang="en" aria-label="English">EN</a>')
+s = swap(s, '<a class="lang" id="lang" href="de/" hreflang="de" lang="de" aria-label="Deutsch">' + FLAG['DE'] + 'DE</a>', '<a class="lang" id="lang" href="../" hreflang="en" lang="en" aria-label="English">' + FLAG['EN'] + 'EN</a>')
 for a, b in [('Scroll film: Firn', 'Scroll-Film: Firn'), ('Open the full Firn site in a new tab', 'Die ganze Firn-Seite in neuem Tab öffnen'),
   ('Firn, a chalet hotel at blue hour under two snowy summits', 'Firn, ein Chalet-Hotel zur blauen Stunde unter zwei verschneiten Gipfeln'), ('Chapters', 'Kapitel'),
   ('The seven stops of the walk', 'Die sieben Stationen des Rundgangs'), ('Open the 3D walk-through', 'Den 3D-Rundgang öffnen'), ('Previous month', 'Vorheriger Monat'),
@@ -234,7 +238,7 @@ def guide(kind, lang):
   <a class="l" href="{home}#film">{n[0]}</a>
   <a class="l" href="{home}#options">{n[1]}</a>
   <a class="l" href="{home}#how">{n[2]}</a>
-  <a class="lang" id="lang" href="{other}" hreflang="{'de' if lang == 'en' else 'en'}" lang="{'de' if lang == 'en' else 'en'}" aria-label="{x['oname']}">{x['other']}</a>
+  <a class="lang" id="lang" href="{other}" hreflang="{'de' if lang == 'en' else 'en'}" lang="{'de' if lang == 'en' else 'en'}" aria-label="{x['oname']}">{FLAG[x['other']]}{x['other']}</a>
   <a class="btn" href="{home}#preview">{n[3]}</a>
  </nav>
 </header>
