@@ -7,7 +7,11 @@ The landing page is available in English and German. Prices are net and start "f
 ## Pages
 
 - [Signature Space (English)](https://concepts.felipesayao.studio/signature-space/): the offer, a scroll film you can try, a 3D walk-through, options, process, FAQ and the free preview form
-- [Signature Space (Deutsch)](https://concepts.felipesayao.studio/signature-space/?lang=de): the same page in German
+- [Signature Space (Deutsch)](https://concepts.felipesayao.studio/signature-space/de/): the same page in German
+- [What a hotel virtual tour costs](https://concepts.felipesayao.studio/signature-space/hotel-virtual-tour-cost/): Signature Space prices with monthly costs included, beside public prices for 3D scans, 360° tours, tour software and hotel video
+- [Hotel virtual tours compared](https://concepts.felipesayao.studio/signature-space/hotel-virtual-tour-comparison/): 3D scan, 360° tour, video, scroll film and 3D space side by side, and when each one fits
+- [Was ein virtueller Hotelrundgang kostet](https://concepts.felipesayao.studio/signature-space/de/virtueller-rundgang-hotel-kosten/): the price page in German
+- [Virtuelle Hotelrundgänge im Vergleich](https://concepts.felipesayao.studio/signature-space/de/virtueller-rundgang-hotel-vergleich/): the comparison in German
 - [Options and prices](https://concepts.felipesayao.studio/signature-space/#options): Film and Explore compared
 - [How it works](https://concepts.felipesayao.studio/signature-space/#how): free preview, media check and storyboard, build and launch
 - [FAQ](https://concepts.felipesayao.studio/signature-space/#faq): speed, photoshoots, AI, booking engines, ownership, accessibility
