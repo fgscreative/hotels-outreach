@@ -1,0 +1,36 @@
+{
+ "en": {
+  "nav": [
+   "See it",
+   "Options",
+   "How it works",
+   "Free preview"
+  ],
+  "priv": "Privacy",
+  "cta": "Request a free preview scene",
+  "see": "Scroll the film",
+  "eh": "See your own house as a <em class=\"s\">film</em>.",
+  "ep": "Send me your website. I build one chapter from your public photos and send you a private link. No cost, no obligation.",
+  "eb": "Get my free preview",
+  "call": "Book a call ↗",
+  "other": "DE",
+  "oname": "Deutsch"
+ },
+ "de": {
+  "nav": [
+   "Ansehen",
+   "Optionen",
+   "Ablauf",
+   "Gratis-Vorschau"
+  ],
+  "priv": "Datenschutz",
+  "cta": "Kostenlose Vorschau-Szene anfragen",
+  "see": "Den Film ansehen",
+  "eh": "Sehen Sie Ihr eigenes Haus als <em class=\"s\">Film</em>.",
+  "ep": "Schicken Sie mir Ihre Website. Ich baue ein Kapitel aus Ihren öffentlichen Fotos und sende Ihnen einen privaten Link. Kostenlos und unverbindlich.",
+  "eb": "Vorschau anfragen",
+  "call": "Termin buchen ↗",
+  "other": "EN",
+  "oname": "English"
+ }
+}
