@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="a/poster.webp">
+<link rel="preload" as="image" href="a/open.webp" media="(min-aspect-ratio: 6/5)">
+<link rel="preload" as="image" href="a/open-m.webp" media="(max-aspect-ratio: 6/5)">
 <style>
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}
 :root{--night:#17232A;--deep:#0f181d;--snow:#E9EDF0;--ember:#E39A4E;--line:rgba(233,237,240,.16);--line2:rgba(233,237,240,.3);--mute:rgba(233,237,240,.68);--rail:clamp(150px,15vw,230px);color-scheme:dark}
@@ -18,8 +19,14 @@ body{margin:0;background:var(--deep);color:var(--snow);font:16px/1.55 Jost,syste
 a{color:inherit}button{font:inherit;color:inherit}
 .cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 #stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:pan-y}
-#poster{position:fixed;inset:0;background:var(--deep) url(a/poster.webp) center/cover;transition:opacity 1.2s;filter:saturate(.9)}
-#poster.off{opacity:0;pointer-events:none}
+/* the opening photo is the first camera view, so it can sharpen while the room loads and then melt into it */
+#poster{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--deep) url(a/open.webp) center/cover;transition:opacity 1.2s,filter .5s linear,transform .5s linear;filter:blur(calc(var(--b,0)*1px));transform:scale(calc(1 + var(--b,0)*.004))}
+@media (max-aspect-ratio:6/5){#poster{background-image:url(a/open-m.webp)}}
+#poster.off{opacity:0}
+.note{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:6;border-radius:18px;padding:14px 16px 14px 20px;width:max-content;max-width:min(560px,calc(100vw - 32px));display:none;align-items:center;gap:16px;font-size:15px;line-height:1.4}
+body.still .note{display:flex}body.still #stage,body.still #look,body.still .intro .hint,body.still .intro .ld{display:none}
+.note .btn{flex:none;min-height:40px;padding:0 16px}
+@media (max-width:480px){.note{top:72px;width:calc(100vw - 24px);padding:8px 8px 8px 14px;gap:10px;font-size:13px;line-height:1.35}.note .btn{padding:0 12px;font-size:10px;letter-spacing:.12em}body.still .mini{display:none}}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(10,16,20,.55)),linear-gradient(180deg,rgba(10,16,20,.55),transparent 18%,transparent 70%,rgba(10,16,20,.7))}
 /* fine grid lines */
 .grid{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -139,6 +146,7 @@ html.embed header .rt{padding-right:clamp(70px,6vw,96px)}
 </head>
 <body>
 <div id="poster" role="img" aria-label="The Firn Suite: fireplace, leather armchair and glass wall with snowy peaks"></div>
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('poster').style.setProperty('--b',18)</script>
 <canvas id="stage" aria-label="3D walk-through of the Firn Suite"></canvas>
 <div class="vig"></div>
 <div class="grid" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
@@ -204,6 +212,7 @@ html.embed header .rt{padding-right:clamp(70px,6vw,96px)}
 <div class="look glass" id="look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span class="lt" id="lookT" data-t="look">Drag to look left, right, up, down</span><button type="button" id="center" aria-label="Center view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span data-t="center">Center</span></button></div>
 <div class="prog" id="prog" aria-hidden="true"><b id="progb"></b></div>
 <div class="err glass" id="err" data-t="err">This walk-through needs WebGL. Please open it in a current browser.</div>
+<div class="note glass" id="note" role="status"><span data-t="still"></span><button class="btn ghost" type="button" id="retry" data-t="retry"></button></div>
 <div id="scroll"></div>
 
 <script src="js/lenis.min.js"></script>
@@ -212,9 +221,9 @@ const $=id=>document.getElementById(id);
 const WALK=[{"p": [1.4, 0.92, -0.59], "y": 1.8326, "x": -0.1047, "f": 60, "k": 0}, {"p": [1.2, 0.86, -0.3], "y": 1.9548, "x": -0.0873, "f": 60, "k": 0}, {"p": [0.96, 0.86, 0.11], "y": 2.234, "x": -0.1047, "f": 60, "k": 0}, {"p": [0.3, 0.86, 0.75], "y": 2.4435, "x": -0.1745, "f": 58, "k": 1}, {"p": [0.4, 0.86, 1.05], "y": 1.9199, "x": -0.2094, "f": 58, "k": 0}, {"p": [0.42, 0.86, 1.1], "y": 1.3963, "x": -0.3665, "f": 62, "k": 2}, {"p": [-0.4, 0.86, 1.4], "y": 1.5359, "x": -0.1396, "f": 60, "k": 0}, {"p": [-1.0, 0.86, 0.6], "y": 1.6057, "x": -0.0698, "f": 62, "k": 0}, {"p": [-1.2, 0.86, -0.1], "y": 1.5708, "x": -0.0175, "f": 66, "k": 3}, {"p": [-2.0, 0.86, 0.1], "y": 1.7977, "x": -0.2094, "f": 58, "k": 8}, {"p": [-1.35, 0.86, -0.6], "y": 1.7453, "x": -0.1745, "f": 60, "k": 0}, {"p": [-0.6, 0.86, -1.55], "y": 1.6581, "x": -0.2793, "f": 58, "k": 5}, {"p": [-0.5, 0.86, -1.0], "y": 2.8798, "x": -0.1745, "f": 62, "k": 0}, {"p": [-0.35, 0.9, -0.65], "y": -1.9199, "x": -0.1396, "f": 62, "k": 0}, {"p": [-0.25, 0.92, -0.4], "y": -0.9599, "x": -0.1745, "f": 62, "k": 4}, {"p": [0.09, 0.95, -0.5], "y": -1.1519, "x": -0.0524, "f": 60, "k": 0}, {"p": [0.56, 1.02, -0.73], "y": -1.1519, "x": -0.0524, "f": 58, "k": 0}, {"p": [1.12, 1.16, -1.0], "y": -1.1345, "x": -0.0349, "f": 58, "k": 7}];const SRC={"hi": "s/suite-hi.spz", "lo": "s/suite-lo.spz", "rail": "a/rail.webp", "bench": "a/bench.webp", "bg": "a/bg.jpg", "deck": "a/deck.jpg"};const PROXY={"C": [1.24, 0.79, 0.11], "glassX": -2.72, "railX": -3.7, "railY": 0.74, "deckY": 0.0, "Y0": -10, "Y1": 190, "P0": -40, "P1": 35, "glassB": [-2.45, 2.4, 0.0, 2.15], "cornerX": -9, "bg": {"Y0": 10, "Y1": 180, "P0": -12, "P1": 33}, "post": [-2.79, -2.64, 0.745, 0.825], "post2": [-2.79, -2.6, -1.01, -0.72], "bath": [-1.952, -1.623, 0.82, 0.82, 0.465, 0.8], "near": [2.1536, -0.3542, 0.6357]};const N=WALK.length;
 // WALK = the guest's path; points with k>0 are stops (plan numbers), k=0 points are walked through without a halt
 const SI=WALK.map((w,i)=>i===0||w.k>0?i:-1).filter(i=>i>=0),NS=SI.length;
-const T={en:{hSuite:"The Firn Suite",hMeta:"64 m² + 16 m² balcony · Level 2",back:"Firn home",railT:"The walk · 7 stops",d1a:"Altitude",d2a:"Suite",d3a:"Balcony",d4a:"Adults only",inEy:"Walk-through · Level 2",inH1:"The Firn",inH2:"Suite",inP:"Seven stops, from the fire to the rain shower. The same room as the film, now yours to walk.",loading:"Loading the suite",hint:"Scroll to walk · drag to look around",look:"Drag to look left, right, up, down",lookT:"Swipe sideways to look around",center:"Center",stopW:"Stop",book:"Book this suite",next:"Next stop",again:"Walk again",miniT:"Floor plan",dockB:"1:1 Call with Felipe",err:"This walk-through needs WebGL. Please open it in a current browser.",
+const T={en:{hSuite:"The Firn Suite",hMeta:"64 m² + 16 m² balcony · Level 2",back:"Firn home",railT:"The walk · 7 stops",d1a:"Altitude",d2a:"Suite",d3a:"Balcony",d4a:"Adults only",inEy:"Walk-through · Level 2",inH1:"The Firn",inH2:"Suite",inP:"Seven stops, from the fire to the rain shower. The same room as the film, now yours to walk.",loading:"Loading the suite",hint:"Scroll to walk · drag to look around",look:"Drag to look left, right, up, down",lookT:"Swipe sideways to look around",center:"Center",stopW:"Stop",book:"Book this suite",next:"Next stop",again:"Walk again",miniT:"Floor plan",dockB:"1:1 Call with Felipe",err:"This walk-through needs WebGL. Please open it in a current browser.",still:"3D is not available right now. Here is the suite as a photo.",retry:"Try 3D again",
  s:[["Fire","Open granite fireplace with a log niche"],["Tea by the glass","Leather armchair, oak table, first light"],["The glass wall","Eight metres of glass facing the two summits"],["Bed","King-size, facing the mountain"],["Granite bath","Freestanding, in the glass corner"],["Sauna","Private larch sauna with a glass front"],["Rain shower","Next to the sauna, for the cold part"],["Balcony","Bench with sheepskins, logs for the fire"]]},
-de:{hSuite:"Die Firn Suite",hMeta:"64 m² + 16 m² Balkon · Ebene 2",back:"Firn Startseite",railT:"Der Weg · 7 Halte",d1a:"Höhe",d2a:"Suite",d3a:"Balkon",d4a:"Nur Erwachsene",inEy:"Rundgang · Ebene 2",inH1:"Die Firn",inH2:"Suite",inP:"Sieben Halte, vom Kamin bis zur Regendusche. Derselbe Raum wie im Film, jetzt zum Selbergehen.",loading:"Die Suite lädt",hint:"Scrollen zum Gehen · ziehen zum Umsehen",look:"Ziehen: nach links, rechts, oben, unten schauen",lookT:"Seitlich wischen zum Umsehen",center:"Mitte",stopW:"Halt",book:"Diese Suite buchen",next:"Nächster Halt",again:"Noch einmal",miniT:"Grundriss",dockB:"1:1 Call mit Felipe",err:"Dieser Rundgang braucht WebGL. Bitte in einem aktuellen Browser öffnen.",
+de:{hSuite:"Die Firn Suite",hMeta:"64 m² + 16 m² Balkon · Ebene 2",back:"Firn Startseite",railT:"Der Weg · 7 Halte",d1a:"Höhe",d2a:"Suite",d3a:"Balkon",d4a:"Nur Erwachsene",inEy:"Rundgang · Ebene 2",inH1:"Die Firn",inH2:"Suite",inP:"Sieben Halte, vom Kamin bis zur Regendusche. Derselbe Raum wie im Film, jetzt zum Selbergehen.",loading:"Die Suite lädt",hint:"Scrollen zum Gehen · ziehen zum Umsehen",look:"Ziehen: nach links, rechts, oben, unten schauen",lookT:"Seitlich wischen zum Umsehen",center:"Mitte",stopW:"Halt",book:"Diese Suite buchen",next:"Nächster Halt",again:"Noch einmal",miniT:"Grundriss",dockB:"1:1 Call mit Felipe",err:"Dieser Rundgang braucht WebGL. Bitte in einem aktuellen Browser öffnen.",still:"3D ist gerade nicht verfügbar. Hier ist die Suite als Foto.",retry:"3D neu laden",
  s:[["Kamin","Offener Granitkamin mit Holznische"],["Tee am Glas","Ledersessel, Eichentisch, erstes Licht"],["Die Glaswand","Acht Meter Glas zu den zwei Gipfeln"],["Bett","Kingsize, mit Blick auf den Berg"],["Granitwanne","Freistehend, in der Glasecke"],["Sauna","Private Lärchensauna mit Glasfront"],["Regendusche","Neben der Sauna, für den kalten Teil"],["Balkon","Bank mit Schaffellen, Holz für den Kamin"]]}};
 let L='en';
 const pad=n=>String(n).padStart(2,'0');
@@ -254,25 +263,58 @@ function ui(p,force){const t=p*(NS-1),k=Math.round(t),near=Math.abs(t-k)<.3;
  if(show&&(k!==shown||force)){shown=k;const s=T[L].s[WALK[SI[k]].k-1];$('cnum').textContent=pad(k);$('cpos').textContent=pad(k)+' / '+pad(NS-1);$('ctit').textContent=s[0];$('csub').textContent=s[1];$('next').textContent=k===NS-1?T[L].again:T[L].next;
   document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px')}}
 setLang(new URLSearchParams(location.search).get('lang')==='de'?'de':'en');
+// the opening photo: blurred at first, sharper with every megabyte that really arrived (reduced motion: sharp from the start)
+const poster=$('poster'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const blur=b=>poster.style.setProperty('--b',calm?0:b.toFixed(2));
+// after a graphics crash the page reloads itself once (with the light file) and comes back to the same place;
+// a second crash within ten minutes, or no way to remember the first one, shows the opening photo instead
+const RK='walk-recover:'+location.pathname;
+const rec=(()=>{try{const r=JSON.parse(sessionStorage.getItem(RK));return r&&Date.now()-r.t<6e5?r:null}catch(e){return null}})();
+let ready=false,lost=false,loop=false,dx=rec&&rec.dx||0,dy=rec&&rec.dy||0;
+function stillMode(e){ready=false;lost=true;if(e)console.warn('3D stopped:',e);blur(0);poster.classList.remove('off');document.body.classList.add('ready','still');uiLoop()}
+// without the 3D loop the texts, stops and floor plan still follow the scroll
+function uiLoop(){if(loop)return;loop=true;(function u(now){requestAnimationFrame(u);lenis.raf(now);ui(cur=Math.max(0,Math.min(1,lenis.scroll/Math.max(1,maxY()))))})(performance.now())}
+$('retry').addEventListener('click',()=>{try{sessionStorage.removeItem(RK)}catch(e){}location.reload()});
+function onLost(){if(lost)return;lost=true;ready=false;
+ let kept=false;if(!rec)try{sessionStorage.setItem(RK,JSON.stringify({t:Date.now(),p:cur,dx,dy,l:L}));kept=!!sessionStorage.getItem(RK)}catch(e){}
+ if(!kept)return stillMode('graphics context lost');
+ // the picture is gone already: show the photo until the page is back; ?stop=k must not walk the visitor away again
+ blur(0);poster.classList.remove('off');
+ try{const u=new URL(location.href);u.searchParams.delete('stop');history.replaceState(null,'',u)}catch(e){}
+ const go=()=>location.reload();if(document.hidden)document.addEventListener('visibilitychange',go,{once:true});else setTimeout(go,300)}
+if(rec){if(rec.l&&rec.l!==L&&T[rec.l])setLang(rec.l);try{history.scrollRestoration='manual'}catch(e){}lenis.scrollTo(rec.p*maxY(),{immediate:true,force:true})}
 // 3D
-let THREE,SplatMesh,SparkRenderer;
-const fail=(e,why)=>{const b=$('err');b.style.display='block';$('intro').style.visibility='hidden';const s=document.createElement('small');s.style.cssText='display:block;margin-top:8px;opacity:.6;font-size:12px';s.textContent=why+': '+((e&&e.message)||e);b.appendChild(s);console.error(e)};
-try{THREE=await import('./js/lib/three.module.js');({SplatMesh,SparkRenderer}=await import('./js/lib/spark.module.js'))}catch(e){fail(e,'libraries');throw e}
+let THREE,SplatMesh,SparkRenderer,Governor,createTickClock,targetInterval;
+const fail=(e,why)=>{blur(0);uiLoop();const b=$('err');b.style.display='block';$('intro').style.visibility='hidden';const s=document.createElement('small');s.style.cssText='display:block;margin-top:8px;opacity:.6;font-size:12px';s.textContent=why+': '+((e&&e.message)||e);b.appendChild(s);console.error(e)};
+try{THREE=await import('./js/lib/three.module.js');({SplatMesh,SparkRenderer}=await import('./js/lib/spark.module.js'));({Governor,createTickClock,targetInterval}=await import('./js/lib/governor.js'))}catch(e){fail(e,'libraries');throw e}
 const canvas=$('stage');let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})}catch(e){try{renderer=new THREE.WebGLRenderer({canvas,antialias:false})}catch(e2){fail(e2,'webgl');throw e2}}
-canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();fail('the graphics card dropped the page, please reload','webgl')});
-const low=matchMedia('(max-width:900px)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
-let pr=Math.min(devicePixelRatio,low?1:1.5);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);
+canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();onLost()});
+const low=!!rec||matchMedia('(max-width:900px)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const MAXPR=low?1:1.5,MINPR=.6,basePr=()=>Math.min(devicePixelRatio||1,MAXPR);
+// the engine's tested governor (src/core/governor.js), set so that nobody loses picture quality without need: it acts only
+// on real stutter (below about 24 frames a second for two seconds), restores the size when that did not help, and a change
+// is applied while the picture stands still, never in the middle of a move. Frames up to a second count, because very slow
+// machines need it most (pauses never reach it: only frames drawn back to back are fed in)
+const gov=new Governor({minScale:.6,maxFrameMs:1000,deferApply:true,checkWithinMs:10000}),clock=createTickClock(),STUTTER=38;
+function applySize(){const r=basePr();renderer.setPixelRatio(Math.min(r,Math.max(MINPR,r*gov.scale)));renderer.setSize(innerWidth,innerHeight,false)}
+applySize();
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.03,200);
 const spark=new SparkRenderer({renderer});scene.add(spark);
-const src=low?SRC.lo:SRC.hi;
-async function fetchBytes(u){const r=await fetch(u);const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let n=0;
- for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(tot)$('bar').style.width=(n/tot*100)+'%'}
+// one file per visitor, complete before the room shows: a sharper room fading in later breaks the illusion
+async function fetchBytes(u,onP){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(onP)onP(tot?Math.min(1,n/tot):1-Math.exp(-n/5e6))}
  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
 // the splat ships inside a stored (uncompressed) zip: read the first entry
 function unzipFirst(z){const v=new DataView(z.buffer,z.byteOffset,z.byteLength);if(v.getUint32(0,true)!==0x04034b50)return z;
  const size=v.getUint32(18,true),nl=v.getUint16(26,true),xl=v.getUint16(28,true);return z.subarray(30+nl+xl,30+nl+xl+size)}
-const raw=await fetchBytes(src);const splat=new SplatMesh({fileBytes:unzipFirst(raw),fileType:'spz',fileName:'suite.spz'});scene.add(splat);
+async function loadRoom(u,onP){const m=new SplatMesh({fileBytes:unzipFirst(await fetchBytes(u,onP)),fileType:'spz',fileName:'suite.spz'});await m.initialized;return m}
+// loaded is not yet visible, Spark sorts first: this tells when the room is really on screen
+const onScreen=m=>spark.activeSplats>0&&spark.display.numSplats===m.numSplats;
+let splat;
+try{splat=await loadRoom(low?SRC.lo:SRC.hi,f=>{$('bar').style.width=(f*100)+'%';blur(2+16*(1-f))})}catch(e){stillMode(e);throw e}
+if(lost)throw new Error('3D stopped while loading');
+scene.add(splat);
 let wmat=null,wvis=null,wf=0;const fru=new THREE.Frustum(),pm=new THREE.Matrix4(),wsp=new THREE.Sphere();
 // the view outside: panorama on a proxy (deck, railing, sky at infinity), seen only through the glass
 {const G=PROXY;const ld=u=>{const t=new THREE.TextureLoader().load(u,()=>{settle=40});t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;return t};const rtex=ld(SRC.rail),ntex=ld(SRC.bench),btex=ld(SRC.bg),dtex=ld(SRC.deck);rtex.anisotropy=8;ntex.anisotropy=8;dtex.wrapS=THREE.RepeatWrapping;dtex.anisotropy=8;const BG=G.bg;
@@ -349,7 +391,7 @@ const oriC=new THREE.CatmullRomCurve3(WALK.map((w,i)=>new THREE.Vector3(Yu[i],w.
 const _o=new THREE.Vector3();
 function pose(p){const u=seg(p)/(N-1);posC.getPoint(u,cam.position);oriC.getPoint(u,_o);return{y:_o.x,x:_o.y,f:_o.z}}
 // look around: dx/dy = where the guest turned (drag, kept until Center), hx/hy = a small follow of the mouse
-let lx=0,ly=0,dx=0,dy=0,hx=0,hy=0,drag=null;
+let lx=0,ly=0,hx=0,hy=0,drag=null;
 const clampL=(v,a)=>Math.max(-a,Math.min(a,v));
 addEventListener('pointermove',e=>{if(drag){dx=clampL(drag.x0+(e.clientX-drag.x)/innerWidth*2.4,1.6);dy=clampL(drag.y0+(e.clientY-drag.y)/innerHeight*2.2,1.1);lookUI()}else if(e.pointerType==='mouse'){hx=(e.clientX/innerWidth*2-1)*.12;hy=(e.clientY/innerHeight*2-1)*.07}});
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,x0:dx,y0:dy};canvas.style.cursor='grabbing'});
@@ -372,32 +414,37 @@ function routeUI(u,yaw){const f=Math.max(0,Math.min(1,u))*RS,i=Math.min(RS-1,Mat
  rt1.setAttribute('stroke-dasharray',`${L.toFixed(1)} ${RL}`);const q=toPlan(cam.position);
  // plan direction of the view: world forward (-sin yaw, -cos yaw) -> plan (+s sin yaw, +s cos yaw)
  me.setAttribute('transform',`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(Math.atan2(Math.cos(yaw),Math.sin(yaw))*180/Math.PI).toFixed(1)})`)}
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();settle=40});
+addEventListener('resize',()=>{applySize();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();settle=40});
 window.__setP=v=>{forceP=v;settle=window.__still?10:40};window.__cam=()=>({m:Array.from(cam.matrixWorld.elements),fov:cam.fov,asp:cam.aspect});window.__look=(a,b)=>{dx=a;dy=b;settle=40};
-let settle=60,ready=false,lastT=performance.now(),slow=0,fast=0,pc=0;
-function frame(now){requestAnimationFrame(frame);lenis.raf(now);const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+let settle=60,lastT=performance.now(),pc=0,shown3d=false,drew=false,busyUntil=0,movedAt=0;
+if(rec){pc=rec.p;lookUI()}
+function frame(now){requestAnimationFrame(frame);lenis.raf(now);const raw=now-lastT,dt=Math.min(.1,raw/1000);lastT=now;const was=drew;drew=false;
  const p=forceP!==null?forceP:Math.max(0,Math.min(1,lenis.scroll/Math.max(1,maxY())));
  if(Math.abs(p-cur)>1e-5){cur=p;settle=40}ui(cur);
- if(!ready||document.hidden)return;
+ if(!ready||document.hidden)return;clock.tick(now,was);
  // the camera follows the scroll with its own soft inertia, so stops and turns flow into each other
- const npc=forceP!==null?cur:pc+(cur-pc)*(1-Math.exp(-dt*3.2));if(Math.abs(npc-pc)>1e-6)settle=40;pc=npc;
+ const npc=forceP!==null?cur:pc+(cur-pc)*(1-Math.exp(-dt*3.2));if(Math.abs(npc-pc)>1e-6)settle=40;if(Math.abs(npc-pc)>2e-5)movedAt=now;pc=npc;
  const tx=dx+hx,ty=dy+hy;
- const nlx=lx+(tx-lx)*Math.min(1,dt*5),nly=ly+(ty-ly)*Math.min(1,dt*5);if(Math.abs(nlx-lx)>1e-4||Math.abs(nly-ly)>1e-4)settle=40;lx=nlx;ly=nly;
+ const nlx=lx+(tx-lx)*Math.min(1,dt*5),nly=ly+(ty-ly)*Math.min(1,dt*5);if(Math.abs(nlx-lx)>1e-4||Math.abs(nly-ly)>1e-4)settle=40;if(Math.abs(nlx-lx)>1e-3||Math.abs(nly-ly)>1e-3)movedAt=now;lx=nlx;ly=nly;
+ // no movement the eye can see for a third of a second: now a new size may be drawn
+ if(gov.pending&&!drag&&now-movedAt>333){applySize();gov.applied(now);settle=Math.max(settle,2)}
+ if(!shown3d)settle=Math.max(settle,1);
+ if(window.__still)settle=Math.min(settle,10);
  // the water keeps moving: while the bath is in view the picture is redrawn at about half the frame rate
  if(settle<=0){if(window.__still||!(wmat&&wvis&&wvis()))return;if((wf++)%(low?3:2))return}else settle--;
  if(wmat)wmat.uniforms.tm.value=now/1000;
  const o=pose(pc);eul.set(Math.max(-1.2,Math.min(1.2,o.x-ly*.42)),o.y-lx*.7,0);cam.quaternion.setFromEuler(eul);routeUI(seg(pc)/(N-1),o.y-lx*.7);
  const asp=innerWidth/innerHeight;let fv=o.f;if(asp<1.2){const h=2*Math.atan(Math.tan(fv/2*Math.PI/180)*16/9*.72);fv=Math.min(92,2*Math.atan(Math.tan(h/2)/asp)*180/Math.PI)}
  if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}
- renderer.render(scene,cam);window.__P=cur;
- // governor: lower the pixel ratio when frames run slow, raise it back when there is headroom
- if(forceP===null){if(dt>.042){slow++;fast=0}else if(dt<.02){fast++;slow=0}
-  if(slow>24&&pr>.6){pr=Math.max(.6,pr-.2);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);slow=0}
-  if(fast>240&&pr<Math.min(devicePixelRatio,low?1:1.5)){pr=Math.min(pr+.1,low?1:1.5);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);fast=0}}}
-requestAnimationFrame(frame);
-await splat.initialized;ready=true;settle=60;window.__ready=true;document.body.classList.add('ready');
+ renderer.render(scene,cam);window.__P=cur;drew=true;
+ if(!shown3d&&onScreen(splat))reveal(now);
+ // governor: only the time between two frames drawn back to back counts, never a pause
+ if(was&&forceP===null){gov.setTarget(Math.max(STUTTER,targetInterval(clock.ms)));gov.sample(raw,now,{busy:now<busyUntil,canLower:basePr()*gov.lower>=MINPR})}}
+loop=true;requestAnimationFrame(frame);
+// the room is on screen: the photo turns fully sharp, then melts into it
+function reveal(now){shown3d=true;busyUntil=now+1500;blur(0);setTimeout(()=>{if(!lost)poster.classList.add('off')},calm?0:550)}
+ready=true;settle=window.__still?10:60;window.__gov=gov;window.__ready=true;document.body.classList.add('ready');
 {const s=+new URLSearchParams(location.search).get('stop');if(s>0&&s<NS)setTimeout(()=>goStop(s),500)}  // ?stop=k walks straight to stop k
-setTimeout(()=>$('poster').classList.add('off'),900);
 </script>
 </body>
 </html>
